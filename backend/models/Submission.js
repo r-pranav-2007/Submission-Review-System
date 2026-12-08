@@ -29,8 +29,16 @@ const submissionSchema = new mongoose.Schema(
     reviewedAt: { type: Date, default: null },
     history: [historySchema],
   },
-  { timestamps: true }
+  { timestamps: true, toJSON: { virtuals: true } }
 );
+
+submissionSchema.virtual('remainingResubmissions').get(function () {
+  return this.maxResubmissions - this.resubmissionCount;
+});
+
+submissionSchema.virtual('canResubmit').get(function () {
+  return this.status === 'REJECTED' && this.resubmissionCount < this.maxResubmissions;
+});
 
 submissionSchema.index({ contributor: 1, createdAt: -1 });
 submissionSchema.index({ status: 1, createdAt: -1 });

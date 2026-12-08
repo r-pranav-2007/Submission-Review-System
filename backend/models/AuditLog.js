@@ -30,4 +30,31 @@ const auditLogSchema = new mongoose.Schema(
 
 auditLogSchema.index({ submission: 1, timestamp: 1 });
 
+// Only inserts are allowed: every Mongoose path that changes or removes entries throws.
+// (Code that bypasses Mongoose and uses the raw collection is not covered.)
+const rejectChange = () => {
+  throw new Error('Audit logs are append-only');
+};
+
+auditLogSchema.pre(
+  [
+    'updateOne',
+    'updateMany',
+    'findOneAndUpdate',
+    'findOneAndReplace',
+    'replaceOne',
+    'deleteOne',
+    'deleteMany',
+    'findOneAndDelete',
+  ],
+  { document: false, query: true },
+  rejectChange
+);
+auditLogSchema.pre(['updateOne', 'deleteOne'], { document: true, query: false }, rejectChange);
+auditLogSchema.pre('bulkWrite', rejectChange);
+// save() on an entry that already exists would be an update.
+auditLogSchema.pre('save', function () {
+  if (!this.isNew) rejectChange();
+});
+
 export default mongoose.model('AuditLog', auditLogSchema);
