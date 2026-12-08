@@ -1,0 +1,70 @@
+import { useState } from 'react'
+import { Link, useNavigate } from 'react-router-dom'
+import { getErrorMessage } from '../api/axios.js'
+import Field from '../components/Field.jsx'
+import PasswordInput from '../components/PasswordInput.jsx'
+import { useAuth } from '../context/useAuth.js'
+import { dashboardPath } from '../routes/paths.js'
+
+export default function Login() {
+  const { login } = useAuth()
+  const navigate = useNavigate()
+  const [form, setForm] = useState({ email: '', password: '' })
+  const [error, setError] = useState('')
+  const [submitting, setSubmitting] = useState(false)
+
+  const handleChange = ({ target }) => setForm((f) => ({ ...f, [target.name]: target.value }))
+
+  const handleSubmit = async (event) => {
+    event.preventDefault()
+    setError('')
+    setSubmitting(true)
+    try {
+      const user = await login({ email: form.email.trim(), password: form.password })
+      navigate(dashboardPath(user.role), { replace: true })
+    } catch (err) {
+      setError(getErrorMessage(err))
+      setSubmitting(false)
+    }
+  }
+
+  return (
+    <div className="card narrow">
+      <h1>Sign in</h1>
+      {error && (
+        <p className="alert" role="alert">
+          {error}
+        </p>
+      )}
+      <form onSubmit={handleSubmit}>
+        <Field id="email" label="Email">
+          <input
+            id="email"
+            name="email"
+            type="email"
+            autoComplete="email"
+            value={form.email}
+            onChange={handleChange}
+            required
+          />
+        </Field>
+        <Field id="password" label="Password">
+          <PasswordInput
+            id="password"
+            name="password"
+            autoComplete="current-password"
+            value={form.password}
+            onChange={handleChange}
+            required
+          />
+        </Field>
+        <button type="submit" className="button button-block" disabled={submitting}>
+          {submitting ? 'Signing in...' : 'Sign in'}
+        </button>
+      </form>
+      <p className="muted">
+        New here? <Link to="/register">Create an account</Link>
+      </p>
+    </div>
+  )
+}

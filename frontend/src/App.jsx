@@ -1,4 +1,6 @@
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
+import Login from './pages/Login.jsx'
+import Register from './pages/Register.jsx'
 import HomeRedirect from './routes/HomeRedirect.jsx'
 import ProtectedRoute from './routes/ProtectedRoute.jsx'
 import PublicOnlyRoute from './routes/PublicOnlyRoute.jsx'
@@ -9,8 +11,8 @@ function App() {
       <Routes>
         <Route path="/" element={<HomeRedirect />} />
         <Route element={<PublicOnlyRoute />}>
-          <Route path="/login" element={<h1>Sign in</h1>} />
-          <Route path="/register" element={<h1>Register</h1>} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/register" element={<Register />} />
         </Route>
         <Route element={<ProtectedRoute roles={['CONTRIBUTOR']} />}>
           <Route path="/contributor" element={<h1>Contributor</h1>} />

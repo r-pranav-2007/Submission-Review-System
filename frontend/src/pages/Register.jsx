@@ -1,0 +1,104 @@
+import { useState } from 'react'
+import { Link, useNavigate } from 'react-router-dom'
+import { getErrorMessage } from '../api/axios.js'
+import Field from '../components/Field.jsx'
+import PasswordInput from '../components/PasswordInput.jsx'
+import { useAuth } from '../context/useAuth.js'
+import { dashboardPath } from '../routes/paths.js'
+import { validateRegistration } from './registerValidation.js'
+
+const EMPTY_FORM = {
+  name: '',
+  email: '',
+  password: '',
+  confirmPassword: '',
+  role: 'CONTRIBUTOR',
+  inviteCode: '',
+}
+
+export default function Register() {
+  const { register } = useAuth()
+  const navigate = useNavigate()
+  const [form, setForm] = useState(EMPTY_FORM)
+  const [fieldErrors, setFieldErrors] = useState({})
+  const [error, setError] = useState('')
+  const [submitting, setSubmitting] = useState(false)
+  const isReviewer = form.role === 'REVIEWER'
+
+  const handleChange = ({ target }) => {
+    setForm((f) => ({ ...f, [target.name]: target.value }))
+    setFieldErrors((errors) => ({ ...errors, [target.name]: undefined }))
+  }
+
+  const handleSubmit = async (event) => {
+    event.preventDefault()
+    setError('')
+
+    const errors = validateRegistration(form)
+    setFieldErrors(errors)
+    if (Object.keys(errors).length > 0) return
+
+    const { name, email, password, role, inviteCode } = form
+    setSubmitting(true)
+    try {
+      const user = await register({
+        name: name.trim(),
+        email: email.trim(),
+        password,
+        role,
+        ...(isReviewer && { inviteCode }),
+      })
+      navigate(dashboardPath(user.role), { replace: true })
+    } catch (err) {
+      setError(getErrorMessage(err))
+      // Show the backend's per-field validation messages next to their inputs.
+      const details = err.response?.data?.errors ?? []
+      setFieldErrors(Object.fromEntries(details.map((d) => [d.field, d.message])))
+      setSubmitting(false)
+    }
+  }
+
+  const inputProps = (name) => ({ id: name, name, value: form[name], onChange: handleChange })
+
+  return (
+    <div className="card narrow">
+      <h1>Create an account</h1>
+      {error && (
+        <p className="alert" role="alert">
+          {error}
+        </p>
+      )}
+      <form onSubmit={handleSubmit} noValidate>
+        <Field id="name" label="Name" error={fieldErrors.name}>
+          <input {...inputProps('name')} autoComplete="name" />
+        </Field>
+        <Field id="email" label="Email" error={fieldErrors.email}>
+          <input {...inputProps('email')} type="email" autoComplete="email" />
+        </Field>
+        <Field id="password" label="Password" error={fieldErrors.password}>
+          <PasswordInput {...inputProps('password')} autoComplete="new-password" />
+        </Field>
+        <Field id="confirmPassword" label="Confirm password" error={fieldErrors.confirmPassword}>
+          <PasswordInput {...inputProps('confirmPassword')} autoComplete="new-password" />
+        </Field>
+        <Field id="role" label="Role" error={fieldErrors.role}>
+          <select {...inputProps('role')}>
+            <option value="CONTRIBUTOR">Contributor</option>
+            <option value="REVIEWER">Reviewer</option>
+          </select>
+        </Field>
+        {isReviewer && (
+          <Field id="inviteCode" label="Invite code" error={fieldErrors.inviteCode}>
+            <input {...inputProps('inviteCode')} autoComplete="off" />
+          </Field>
+        )}
+        <button type="submit" className="button button-block" disabled={submitting}>
+          {submitting ? 'Creating account...' : 'Create account'}
+        </button>
+      </form>
+      <p className="muted">
+        Already registered? <Link to="/login">Sign in</Link>
+      </p>
+    </div>
+  )
+}
