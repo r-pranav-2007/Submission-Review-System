@@ -9,8 +9,19 @@ const sendAuth = (res, statusCode, user) => {
     .json({ success: true, token: generateToken(user), user: { id, name, email, role } });
 };
 
+// An unset code disables reviewer registration altogether.
+const isValidInviteCode = (code) => {
+  const expected = process.env.REVIEWER_INVITE_CODE;
+  return Boolean(expected) && code === expected;
+};
+
 export const register = asyncHandler(async (req, res) => {
-  const { name, email, password, role } = req.body;
+  const { name, email, password, role, inviteCode } = req.body;
+
+  // Checked first, so callers without the code learn nothing about existing emails.
+  if (role === 'REVIEWER' && !isValidInviteCode(inviteCode)) {
+    return res.status(403).json({ success: false, message: 'Invalid reviewer invite code' });
+  }
 
   if (await User.exists({ email })) {
     return res.status(409).json({ success: false, message: 'Email already registered' });

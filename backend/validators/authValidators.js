@@ -47,6 +47,7 @@ export const registerRules = [
     .bail()
     .isIn(ROLES)
     .withMessage(`Role must be one of: ${ROLES.join(', ')}`),
+  body('inviteCode').optional().isString().withMessage('Invite code must be a string'),
 ];
 
 export const loginRules = [
