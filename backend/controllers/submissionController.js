@@ -62,17 +62,22 @@ export const getSubmissionById = asyncHandler(async (req, res) => {
 
 export const reviewSubmission = asyncHandler(async (req, res) => {
   const { id } = req.params;
-  const { decision, comment } = req.body;
+  const { decision, comment, version } = req.body;
   const reviewComment = comment || null;
   const alreadyReviewed = 'Submission has already been reviewed';
+  const outdated = 'Submission has changed since you loaded it, please refresh';
+  // Without a version, the review applies to whatever attempt is current.
+  const isOutdated = (doc) => version !== undefined && doc.resubmissionCount !== version - 1;
 
   const current = await Submission.findById(id);
   if (!current) return fail(res, 404, 'Submission not found');
+  if (isOutdated(current)) return fail(res, 409, outdated);
   if (current.status !== 'PENDING') return fail(res, 400, alreadyReviewed);
 
   // history[n] is the attempt made after n resubmissions. Keeping the count in the
   // filter guarantees that this index still points at the latest attempt.
-  const { resubmissionCount } = current;
+  // With a version, the filter pins the attempt the reviewer actually saw.
+  const resubmissionCount = version !== undefined ? version - 1 : current.resubmissionCount;
   const submission = await Submission.findOneAndUpdate(
     { _id: id, status: 'PENDING', resubmissionCount },
     {
@@ -89,8 +94,9 @@ export const reviewSubmission = asyncHandler(async (req, res) => {
   );
 
   if (!submission) {
-    const exists = await Submission.exists({ _id: id });
-    return exists ? fail(res, 400, alreadyReviewed) : fail(res, 404, 'Submission not found');
+    const latest = await Submission.findById(id);
+    if (!latest) return fail(res, 404, 'Submission not found');
+    return isOutdated(latest) ? fail(res, 409, outdated) : fail(res, 400, alreadyReviewed);
   }
 
   await logAction({

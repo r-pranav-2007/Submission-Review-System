@@ -30,6 +30,11 @@ export const contentRules = [
 ];
 
 export const reviewRules = [
+  // The attempt number the reviewer was looking at (resubmissionCount + 1).
+  body('version')
+    .optional()
+    .custom((value) => Number.isInteger(value) && value >= 1)
+    .withMessage('Version must be an integer of at least 1'),
   body('decision')
     .isString()
     .withMessage('Decision is required')
