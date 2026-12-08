@@ -20,12 +20,7 @@ const submissionSchema = new mongoose.Schema(
     title: { type: String, required: true, trim: true },
     description: { type: String, required: true, trim: true },
     category: { type: String, trim: true },
-    contributor: {
-      type: mongoose.Schema.Types.ObjectId,
-      ref: 'User',
-      required: true,
-      index: true,
-    },
+    contributor: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true },
     status: { type: String, enum: SUBMISSION_STATUSES, default: 'PENDING' },
     resubmissionCount: { type: Number, default: 0, min: 0, max: MAX_RESUBMISSIONS },
     maxResubmissions: { type: Number, default: MAX_RESUBMISSIONS, immutable: true },
