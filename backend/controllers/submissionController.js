@@ -1,4 +1,4 @@
-import Submission from '../models/Submission.js';
+import Submission, { MAX_RESUBMISSIONS } from '../models/Submission.js';
 import asyncHandler from '../utils/asyncHandler.js';
 import { logAction } from '../utils/audit.js';
 
@@ -100,6 +100,85 @@ export const reviewSubmission = asyncHandler(async (req, res) => {
     fromStatus: 'PENDING',
     toStatus: decision,
     message: reviewComment ?? undefined,
+  });
+
+  res.json({ success: true, submission });
+});
+
+// Explains why the atomic resubmit matched nothing.
+const rejectResubmit = async (req, res) => {
+  const submission = await Submission.findById(req.params.id);
+  if (!submission) return fail(res, 404, 'Submission not found');
+  if (!submission.contributor.equals(req.user.id)) {
+    return fail(res, 403, 'You can only resubmit your own submissions');
+  }
+  if (submission.status !== 'REJECTED') {
+    return fail(res, 400, 'Only rejected submissions can be resubmitted');
+  }
+  if (submission.resubmissionCount >= MAX_RESUBMISSIONS) {
+    await logAction({
+      action: 'BLOCKED',
+      performedBy: req.user.id,
+      submission: submission._id,
+      fromStatus: 'REJECTED',
+      toStatus: 'REJECTED',
+      message: 'Resubmission limit reached',
+    });
+    return fail(res, 400, `Maximum resubmission limit reached (${MAX_RESUBMISSIONS})`);
+  }
+  return fail(res, 409, 'Submission was modified, please refresh');
+};
+
+export const resubmitSubmission = asyncHandler(async (req, res) => {
+  const { id } = req.params;
+  const { title, description, category } = req.body;
+
+  const current = await Submission.findById(id);
+  if (!current) return fail(res, 404, 'Submission not found');
+  const count = current.resubmissionCount;
+
+  // Ownership, status and the limit are all enforced by this single atomic filter.
+  // $eq pins the count that was read, so the history version cannot go stale.
+  const submission = await Submission.findOneAndUpdate(
+    {
+      _id: id,
+      contributor: req.user.id,
+      status: 'REJECTED',
+      resubmissionCount: { $eq: count, $lt: MAX_RESUBMISSIONS },
+    },
+    {
+      $set: {
+        title,
+        description,
+        // An omitted category keeps the previous one; "" clears it.
+        ...(category !== undefined && { category }),
+        status: 'PENDING',
+        reviewedBy: null,
+        reviewComment: null,
+        reviewedAt: null,
+      },
+      $inc: { resubmissionCount: 1 },
+      $push: {
+        history: {
+          version: count + 2,
+          title,
+          description,
+          status: 'PENDING',
+          submittedAt: new Date(),
+        },
+      },
+    },
+    { returnDocument: 'after', runValidators: true }
+  );
+
+  if (!submission) return rejectResubmit(req, res);
+
+  await logAction({
+    action: 'RESUBMIT',
+    performedBy: req.user.id,
+    submission: submission._id,
+    fromStatus: 'REJECTED',
+    toStatus: 'PENDING',
   });
 
   res.json({ success: true, submission });
