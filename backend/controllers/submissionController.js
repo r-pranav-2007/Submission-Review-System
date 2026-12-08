@@ -59,3 +59,48 @@ export const getSubmissionById = asyncHandler(async (req, res) => {
 
   res.json({ success: true, submission });
 });
+
+export const reviewSubmission = asyncHandler(async (req, res) => {
+  const { id } = req.params;
+  const { decision, comment } = req.body;
+  const reviewComment = comment || null;
+  const alreadyReviewed = 'Submission has already been reviewed';
+
+  const current = await Submission.findById(id);
+  if (!current) return fail(res, 404, 'Submission not found');
+  if (current.status !== 'PENDING') return fail(res, 400, alreadyReviewed);
+
+  // history[n] is the attempt made after n resubmissions. Keeping the count in the
+  // filter guarantees that this index still points at the latest attempt.
+  const { resubmissionCount } = current;
+  const submission = await Submission.findOneAndUpdate(
+    { _id: id, status: 'PENDING', resubmissionCount },
+    {
+      $set: {
+        status: decision,
+        reviewedBy: req.user.id,
+        reviewComment,
+        reviewedAt: new Date(),
+        [`history.${resubmissionCount}.status`]: decision,
+        [`history.${resubmissionCount}.reviewComment`]: reviewComment,
+      },
+    },
+    { returnDocument: 'after', runValidators: true }
+  );
+
+  if (!submission) {
+    const exists = await Submission.exists({ _id: id });
+    return exists ? fail(res, 400, alreadyReviewed) : fail(res, 404, 'Submission not found');
+  }
+
+  await logAction({
+    action: decision === 'APPROVED' ? 'APPROVE' : 'REJECT',
+    performedBy: req.user.id,
+    submission: submission._id,
+    fromStatus: 'PENDING',
+    toStatus: decision,
+    message: reviewComment ?? undefined,
+  });
+
+  res.json({ success: true, submission });
+});
