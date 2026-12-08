@@ -20,7 +20,7 @@ export const errorHandler = (err, req, res, next) => {
   } else if (err.code === 11000) {
     statusCode = 409;
     const field = Object.keys(err.keyValue || {})[0] || 'field';
-    message = `Duplicate value for ${field}`;
+    message = field === 'email' ? 'Email already registered' : `Duplicate value for ${field}`;
   }
 
   if (statusCode >= 500) {
