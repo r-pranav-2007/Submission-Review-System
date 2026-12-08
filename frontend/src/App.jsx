@@ -1,6 +1,10 @@
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
+import ContributorDashboard from './pages/ContributorDashboard.jsx'
 import Login from './pages/Login.jsx'
+import NotFound from './pages/NotFound.jsx'
 import Register from './pages/Register.jsx'
+import ReviewerDashboard from './pages/ReviewerDashboard.jsx'
+import Unauthorized from './pages/Unauthorized.jsx'
 import HomeRedirect from './routes/HomeRedirect.jsx'
 import ProtectedRoute from './routes/ProtectedRoute.jsx'
 import PublicOnlyRoute from './routes/PublicOnlyRoute.jsx'
@@ -15,13 +19,13 @@ function App() {
           <Route path="/register" element={<Register />} />
         </Route>
         <Route element={<ProtectedRoute roles={['CONTRIBUTOR']} />}>
-          <Route path="/contributor" element={<h1>Contributor</h1>} />
+          <Route path="/contributor" element={<ContributorDashboard />} />
         </Route>
         <Route element={<ProtectedRoute roles={['REVIEWER']} />}>
-          <Route path="/reviewer" element={<h1>Reviewer</h1>} />
+          <Route path="/reviewer" element={<ReviewerDashboard />} />
         </Route>
-        <Route path="/unauthorized" element={<h1>Unauthorized</h1>} />
-        <Route path="*" element={<h1>Page not found</h1>} />
+        <Route path="/unauthorized" element={<Unauthorized />} />
+        <Route path="*" element={<NotFound />} />
       </Routes>
     </BrowserRouter>
   )
