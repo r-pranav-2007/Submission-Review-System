@@ -1,9 +1,10 @@
 import { useCallback, useState } from 'react'
-import { getAllSubmissions } from '../api/submissionApi.js'
+import { getAllSubmissions, getErrorMessage, reviewSubmission } from '../api/submissionApi.js'
 import Alert from '../components/Alert.jsx'
 import EmptyState from '../components/EmptyState.jsx'
 import FilterTabs from '../components/FilterTabs.jsx'
 import Modal from '../components/Modal.jsx'
+import ReviewForm from '../components/ReviewForm.jsx'
 import Spinner from '../components/Spinner.jsx'
 import StatsBar from '../components/StatsBar.jsx'
 import StatusBadge from '../components/StatusBadge.jsx'
@@ -11,7 +12,7 @@ import SubmissionDetails from '../components/SubmissionDetails.jsx'
 import { useAuth } from '../context/useAuth.js'
 import { useSubmissions } from '../hooks/useSubmissions.js'
 import { formatDate } from '../utils/format.js'
-import { currentVersion, STATUS_LABELS } from '../utils/submissions.js'
+import { currentVersion, isFinalRejection, STATUS_LABELS } from '../utils/submissions.js'
 
 const emptyMessage = (status) => {
   if (status === 'PENDING') return 'No pending submissions 🎉'
@@ -19,13 +20,59 @@ const emptyMessage = (status) => {
   return 'No submissions yet.'
 }
 
+const STALE_MESSAGE = 'This submission changed since you loaded it. The list has been refreshed.'
+const noop = () => {}
+
 export default function ReviewerDashboard() {
   const { user } = useAuth()
   const [status, setStatus] = useState('PENDING')
   const { all, list, loading, error, hasData, reload } = useSubmissions(getAllSubmissions, status)
   const [viewing, setViewing] = useState(null)
+  // null or { submission, decision }
+  const [review, setReview] = useState(null)
+  const [reviewing, setReviewing] = useState(false)
+  const [notice, setNotice] = useState(null)
+  // No new action may start while a review is sending or the list is refreshing.
+  const actionsDisabled = reviewing || loading
 
   const closeDetails = useCallback(() => setViewing(null), [])
+  const closeReview = useCallback(() => setReview(null), [])
+
+  const openReview = (submission, decision) => {
+    setNotice(null)
+    setReview({ submission, decision })
+  }
+
+  const handleReview = async (comment) => {
+    const { submission, decision } = review
+    setReviewing(true)
+    try {
+      await reviewSubmission(submission.id, {
+        decision,
+        comment: comment || undefined,
+        // The attempt this reviewer saw; the backend answers 409 if it is outdated.
+        version: currentVersion(submission),
+      })
+    } catch (err) {
+      setReviewing(false)
+      if (!isFinalRejection(err)) throw err
+      // Stale or already reviewed: say why and show what the backend now holds.
+      setReview(null)
+      setNotice({
+        type: 'error',
+        text: err.response.status === 409 ? STALE_MESSAGE : getErrorMessage(err),
+      })
+      reload()
+      return
+    }
+    setReviewing(false)
+    setReview(null)
+    setNotice({
+      type: 'success',
+      text: `"${submission.title}" was ${decision === 'APPROVED' ? 'approved' : 'rejected'}.`,
+    })
+    reload()
+  }
 
   const renderTable = () => {
     if (loading && !hasData) return <Spinner label="Loading submissions..." />
@@ -80,6 +127,26 @@ export default function ReviewerDashboard() {
                     >
                       View
                     </button>
+                    {submission.status === 'PENDING' && (
+                      <>
+                        <button
+                          type="button"
+                          className="button button-approve button-small"
+                          disabled={actionsDisabled}
+                          onClick={() => openReview(submission, 'APPROVED')}
+                        >
+                          Approve
+                        </button>
+                        <button
+                          type="button"
+                          className="button button-reject button-small"
+                          disabled={actionsDisabled}
+                          onClick={() => openReview(submission, 'REJECTED')}
+                        >
+                          Reject
+                        </button>
+                      </>
+                    )}
                   </div>
                 </td>
               </tr>
@@ -98,6 +165,11 @@ export default function ReviewerDashboard() {
           <p className="muted">Welcome, {user.name}</p>
         </div>
       </div>
+      {notice && (
+        <Alert type={notice.type} onDismiss={() => setNotice(null)}>
+          {notice.text}
+        </Alert>
+      )}
       <StatsBar submissions={all} />
       <FilterTabs value={status} onChange={setStatus} />
       {renderTable()}
@@ -105,6 +177,20 @@ export default function ReviewerDashboard() {
       {viewing && (
         <Modal title="Submission details" onClose={closeDetails}>
           <SubmissionDetails id={viewing.id} />
+        </Modal>
+      )}
+      {review && (
+        <Modal
+          title={review.decision === 'APPROVED' ? 'Approve submission' : 'Reject submission'}
+          onClose={reviewing ? noop : closeReview}
+        >
+          <p className="modal-intro">
+            <strong>{review.submission.title}</strong>{' '}
+            <span className="muted">
+              v{currentVersion(review.submission)} by {review.submission.contributor?.name ?? 'Unknown'}
+            </span>
+          </p>
+          <ReviewForm decision={review.decision} onSubmit={handleReview} onCancel={closeReview} />
         </Modal>
       )}
     </section>

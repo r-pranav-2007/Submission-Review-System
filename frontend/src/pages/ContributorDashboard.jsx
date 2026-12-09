@@ -15,11 +15,7 @@ import SubmissionCard from '../components/SubmissionCard.jsx'
 import SubmissionForm from '../components/SubmissionForm.jsx'
 import { useAuth } from '../context/useAuth.js'
 import { useSubmissions } from '../hooks/useSubmissions.js'
-import { MAX_RESUBMISSIONS, STATUS_LABELS } from '../utils/submissions.js'
-
-// A rejection the form cannot fix (limit reached, already resubmitted, gone):
-// anything the server answered that is not a per-field validation error.
-const isFinalRejection = (error) => Boolean(error.response) && !error.response.data?.errors
+import { isFinalRejection, MAX_RESUBMISSIONS, STATUS_LABELS } from '../utils/submissions.js'
 
 export default function ContributorDashboard() {
   const { user } = useAuth()
