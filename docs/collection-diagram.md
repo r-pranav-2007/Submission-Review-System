@@ -28,9 +28,9 @@ Each collection answers one question the application must be able to answer. Rem
 
 ## The diagram
 
-![Collection diagram](collection-diagram.svg)
+> The diagram is drawn from the Mermaid source in [Edit the diagram (Mermaid source)](#edit-the-diagram-mermaid-source) below, which GitHub renders as a picture.
 
-The picture is the file `collection-diagram.svg` in this folder. Open it on its own and zoom in to read the field names; it works in any browser.
+An SVG export is the file `collection-diagram.svg` in this folder. Open it on its own in a browser and zoom in to read the field names.
 
 **How to read it**
 

@@ -134,7 +134,71 @@ Login and register each allow 20 requests per 15 minutes per IP. Unknown routes 
 
 ## Database schema
 
-![Collection diagram](docs/collection-diagram.svg)
+```mermaid
+erDiagram
+    USERS {
+        ObjectId _id PK "auto-generated"
+        string name "required, trimmed"
+        string email UK "required, unique, lowercase"
+        string password "bcrypt hashed, never returned"
+        string role "CONTRIBUTOR or REVIEWER"
+        boolean isActive "default true"
+        date createdAt
+        date updatedAt
+    }
+
+    SUBMISSIONS {
+        ObjectId _id PK "auto-generated"
+        string title "required"
+        string description "required, entry content"
+        string category "optional"
+        ObjectId contributor FK "ref USERS, owner"
+        string status "PENDING, APPROVED, REJECTED"
+        number resubmissionCount "default 0, max 2"
+        number maxResubmissions "fixed 2, business rule"
+        ObjectId reviewedBy FK "ref USERS, reviewer, nullable"
+        string reviewComment "reason for approve or reject"
+        date reviewedAt "nullable"
+        array history "SUBMISSION_HISTORY entries"
+        date createdAt
+        date updatedAt
+    }
+
+    SUBMISSION_HISTORY {
+        number version "1 = original, 2-3 = resubmits"
+        string title "title of that version"
+        string description "content of that version"
+        string status "status at that time"
+        string reviewComment "feedback on that version"
+        date submittedAt
+    }
+
+    USER_REF {
+        ObjectId _id FK "ref USERS"
+        string name "populated copy"
+        string email "populated copy"
+    }
+
+    AUDIT_LOGS {
+        ObjectId _id PK "auto-generated"
+        string action "SUBMIT, RESUBMIT, APPROVE, REJECT, BLOCKED"
+        ObjectId performedBy FK "ref USERS"
+        ObjectId submission FK "ref SUBMISSIONS"
+        string fromStatus
+        string toStatus
+        string message "e.g. resubmission limit reached"
+        date timestamp
+    }
+
+    USERS ||..o{ SUBMISSIONS : "1:M creates (contributor)"
+    USERS |o..o{ SUBMISSIONS : "1:M reviews (reviewedBy)"
+    SUBMISSIONS ||--|{ SUBMISSION_HISTORY : "1:M keeps versions (embedded)"
+    SUBMISSIONS ||--|| USER_REF : "1:1 contributor (populated)"
+    USERS ||..o{ AUDIT_LOGS : "1:M performs action"
+    SUBMISSIONS ||..o{ AUDIT_LOGS : "1:M tracked in"
+```
+
+SVG export: [docs/collection-diagram.svg](docs/collection-diagram.svg)
 
 The data lives in three MongoDB collections:
 
