@@ -9,6 +9,7 @@ import Alert from '../components/Alert.jsx'
 import EmptyState from '../components/EmptyState.jsx'
 import FilterTabs from '../components/FilterTabs.jsx'
 import Modal from '../components/Modal.jsx'
+import PageHeader from '../components/PageHeader.jsx'
 import Spinner from '../components/Spinner.jsx'
 import StatsBar from '../components/StatsBar.jsx'
 import SubmissionCard from '../components/SubmissionCard.jsx'
@@ -121,15 +122,15 @@ export default function ContributorDashboard() {
 
   return (
     <section>
-      <div className="page-header">
-        <div>
-          <h1>My submissions</h1>
-          <p className="muted">Welcome, {user.name}</p>
-        </div>
-        <button type="button" className="button" onClick={() => openDialog({ mode: 'create' })}>
-          New submission
-        </button>
-      </div>
+      <PageHeader
+        title="My submissions"
+        subtitle={`Welcome back, ${user.name}. Track your entries and resubmit rejected ones.`}
+        actions={
+          <button type="button" className="button" onClick={() => openDialog({ mode: 'create' })}>
+            New submission
+          </button>
+        }
+      />
       {notice && (
         <Alert type={notice.type} onDismiss={() => setNotice(null)}>
           {notice.text}

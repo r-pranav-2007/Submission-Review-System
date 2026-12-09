@@ -4,6 +4,7 @@ import Alert from '../components/Alert.jsx'
 import EmptyState from '../components/EmptyState.jsx'
 import FilterTabs from '../components/FilterTabs.jsx'
 import Modal from '../components/Modal.jsx'
+import PageHeader from '../components/PageHeader.jsx'
 import ReviewForm from '../components/ReviewForm.jsx'
 import Spinner from '../components/Spinner.jsx'
 import StatsBar from '../components/StatsBar.jsx'
@@ -164,12 +165,10 @@ export default function ReviewerDashboard() {
 
   return (
     <section>
-      <div className="page-header">
-        <div>
-          <h1>Review submissions</h1>
-          <p className="muted">Welcome, {user.name}</p>
-        </div>
-      </div>
+      <PageHeader
+        title="Review submissions"
+        subtitle={`Welcome, ${user.name}. Approve or reject entries waiting for review.`}
+      />
       {notice && (
         <Alert type={notice.type} onDismiss={() => setNotice(null)}>
           {notice.text}
