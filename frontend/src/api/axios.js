@@ -6,7 +6,8 @@ const PUBLIC_ENDPOINTS = ['/auth/login', '/auth/register']
 
 const api = axios.create({
   baseURL: import.meta.env.VITE_API_URL,
-  timeout: 15000,
+  // The backend is on a free plan that sleeps when idle; the first request can take ~50 s.
+  timeout: 60000,
 })
 
 api.interceptors.request.use((config) => {
@@ -27,9 +28,13 @@ api.interceptors.response.use(
   },
 )
 
+export const SERVER_WAKING_MESSAGE =
+  'The server is waking up (free hosting). This can take up to a minute — please try again.'
+
 export const getErrorMessage = (error, fallback = 'Something went wrong, please try again') => {
   if (error.response?.data?.message) return error.response.data.message
-  if (error.request && !error.response) return 'Cannot reach the server, please try again'
+  // No response at all: a network error or a timeout, most likely a cold start.
+  if (error.request && !error.response) return SERVER_WAKING_MESSAGE
   return fallback
 }
 

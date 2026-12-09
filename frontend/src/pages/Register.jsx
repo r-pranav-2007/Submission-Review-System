@@ -7,6 +7,7 @@ import { useAuth } from '../context/useAuth.js'
 import { dashboardPath } from '../routes/paths.js'
 import { validateRegistration } from './registerValidation.js'
 import { usePageTitle } from '../hooks/usePageTitle.js'
+import { useSlowRequest } from '../hooks/useSlowRequest.js'
 
 const EMPTY_FORM = {
   name: '',
@@ -25,6 +26,7 @@ export default function Register() {
   const [fieldErrors, setFieldErrors] = useState({})
   const [error, setError] = useState('')
   const [submitting, setSubmitting] = useState(false)
+  const [slow, trackSlow] = useSlowRequest()
   const isReviewer = form.role === 'REVIEWER'
 
   const handleChange = ({ target }) => {
@@ -43,13 +45,15 @@ export default function Register() {
     const { name, email, password, role, inviteCode } = form
     setSubmitting(true)
     try {
-      const user = await register({
-        name: name.trim(),
-        email: email.trim(),
-        password,
-        role,
-        ...(isReviewer && { inviteCode }),
-      })
+      const user = await trackSlow(
+        register({
+          name: name.trim(),
+          email: email.trim(),
+          password,
+          role,
+          ...(isReviewer && { inviteCode }),
+        }),
+      )
       navigate(dashboardPath(user.role), { replace: true })
     } catch (err) {
       setError(getErrorMessage(err))
@@ -95,7 +99,7 @@ export default function Register() {
           </Field>
         )}
         <button type="submit" className="button button-block" disabled={submitting}>
-          {submitting ? 'Creating account...' : 'Create account'}
+          {submitting ? (slow ? 'Connecting to server…' : 'Creating account...') : 'Create account'}
         </button>
       </form>
       <p className="muted">
