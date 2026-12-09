@@ -10,22 +10,30 @@ import {
 import Alert from '../components/Alert.jsx'
 import EmptyState from '../components/EmptyState.jsx'
 import FilterTabs from '../components/FilterTabs.jsx'
+import ListToolbar from '../components/ListToolbar.jsx'
 import Modal from '../components/Modal.jsx'
 import PageHeader from '../components/PageHeader.jsx'
+import ResultCount from '../components/ResultCount.jsx'
 import { SkeletonCards } from '../components/Skeleton.jsx'
 import StatsBar from '../components/StatsBar.jsx'
 import SubmissionCard from '../components/SubmissionCard.jsx'
 import SubmissionForm from '../components/SubmissionForm.jsx'
 import { useAuth } from '../context/useAuth.js'
+import { useListQuery } from '../hooks/useListQuery.js'
 import { useSubmissions } from '../hooks/useSubmissions.js'
 import { isFinalRejection, MAX_RESUBMISSIONS, STATUS_LABELS } from '../utils/submissions.js'
 import { usePageTitle } from '../hooks/usePageTitle.js'
+
+const SEARCH_FIELDS = [(s) => s.title, (s) => s.category]
+const SORT_KEYS = ['newest', 'oldest', 'title', 'updated']
 
 export default function ContributorDashboard() {
   usePageTitle('My submissions')
   const { user } = useAuth()
   const [status, setStatus] = useState('')
   const { all, list, loading, error, hasData, reload } = useSubmissions(getMySubmissions, status)
+  const listQuery = useListQuery(list, SEARCH_FIELDS)
+  const { results, query, clearSearch } = listQuery
   // null, { mode: 'create' } or { mode: 'resubmit', submission }
   const [dialog, setDialog] = useState(null)
 
@@ -121,9 +129,22 @@ export default function ContributorDashboard() {
         </EmptyState>
       )
     }
+    if (results.length === 0) {
+      return (
+        <EmptyState
+          variant="search"
+          title={`No results for “${query}”`}
+          message="Check the spelling, or search for another title or category."
+        >
+          <button type="button" className="button button-secondary" onClick={clearSearch}>
+            Clear search
+          </button>
+        </EmptyState>
+      )
+    }
     return (
       <div className="submission-list" aria-busy={loading}>
-        {list.map((submission) => (
+        {results.map((submission) => (
           <SubmissionCard
             key={submission.id}
             submission={submission}
@@ -147,7 +168,15 @@ export default function ContributorDashboard() {
         }
       />
       <StatsBar submissions={all} />
-      <FilterTabs value={status} onChange={setStatus} />
+      <div className="list-controls">
+        <FilterTabs value={status} onChange={setStatus} />
+        <ListToolbar
+          listQuery={listQuery}
+          placeholder="Search by title or category"
+          sortKeys={SORT_KEYS}
+        />
+      </div>
+      <ResultCount shown={results.length} total={list.length} visible={hasData && list.length > 0} />
       {renderList()}
 
       {dialog?.mode === 'create' && (

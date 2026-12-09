@@ -5,8 +5,10 @@ import { getAllSubmissions, getErrorMessage, reviewSubmission } from '../api/sub
 import Alert from '../components/Alert.jsx'
 import EmptyState from '../components/EmptyState.jsx'
 import FilterTabs from '../components/FilterTabs.jsx'
+import ListToolbar from '../components/ListToolbar.jsx'
 import Modal from '../components/Modal.jsx'
 import PageHeader from '../components/PageHeader.jsx'
+import ResultCount from '../components/ResultCount.jsx'
 import ReviewForm from '../components/ReviewForm.jsx'
 import ResubmissionCounter from '../components/ResubmissionCounter.jsx'
 import { SkeletonTable } from '../components/Skeleton.jsx'
@@ -15,6 +17,7 @@ import StatusBadge from '../components/StatusBadge.jsx'
 import StatusDonut from '../components/StatusDonut.jsx'
 import SubmissionDetails from '../components/SubmissionDetails.jsx'
 import { useAuth } from '../context/useAuth.js'
+import { useListQuery } from '../hooks/useListQuery.js'
 import { useSubmissions } from '../hooks/useSubmissions.js'
 import { formatDay, formatTime } from '../utils/format.js'
 import { currentVersion, isFinalRejection, STATUS_LABELS } from '../utils/submissions.js'
@@ -34,6 +37,9 @@ const emptyContent = (status) => {
   return { variant: 'empty', title: 'No submissions yet', message: 'Entries from contributors will appear here.' }
 }
 
+const SEARCH_FIELDS = [(s) => s.title, (s) => s.contributor?.name, (s) => s.contributor?.email]
+const SORT_KEYS = ['newest', 'oldest', 'title', 'resubmitted']
+
 const STALE_MESSAGE = 'This submission changed since you loaded it. The list has been refreshed.'
 const noop = () => {}
 
@@ -42,6 +48,8 @@ export default function ReviewerDashboard() {
   const { user } = useAuth()
   const [status, setStatus] = useState('PENDING')
   const { all, list, loading, error, hasData, reload } = useSubmissions(getAllSubmissions, status)
+  const listQuery = useListQuery(list, SEARCH_FIELDS)
+  const { results, query, clearSearch } = listQuery
   const [viewing, setViewing] = useState(null)
   // null or { submission, decision }
   const [review, setReview] = useState(null)
@@ -104,6 +112,20 @@ export default function ReviewerDashboard() {
       )
     }
 
+    if (results.length === 0) {
+      return (
+        <EmptyState
+          variant="search"
+          title={`No results for “${query}”`}
+          message="Check the spelling, or search for another title, contributor name or email."
+        >
+          <button type="button" className="button button-secondary" onClick={clearSearch}>
+            Clear search
+          </button>
+        </EmptyState>
+      )
+    }
+
     return (
       <div className="table-wrap" aria-busy={loading}>
         <table className="review-table">
@@ -117,7 +139,7 @@ export default function ReviewerDashboard() {
             </tr>
           </thead>
           <tbody>
-            {list.map((submission) => (
+            {results.map((submission) => (
               <tr key={submission.id}>
                 <td data-label="Title" className="cell-title">
                   <span className="cell-title-text">{submission.title}</span>
@@ -203,7 +225,15 @@ export default function ReviewerDashboard() {
         <StatsBar submissions={all} />
         <StatusDonut submissions={all} />
       </div>
-      <FilterTabs value={status} onChange={setStatus} />
+      <div className="list-controls">
+        <FilterTabs value={status} onChange={setStatus} />
+        <ListToolbar
+          listQuery={listQuery}
+          placeholder="Search by title, name or email"
+          sortKeys={SORT_KEYS}
+        />
+      </div>
+      <ResultCount shown={results.length} total={list.length} visible={hasData && list.length > 0} />
       {renderTable()}
 
       {viewing && (
