@@ -1,4 +1,6 @@
+import { Check, Eye, X } from 'lucide-react'
 import { useCallback, useState } from 'react'
+import { toast } from 'sonner'
 import { getAllSubmissions, getErrorMessage, reviewSubmission } from '../api/submissionApi.js'
 import Alert from '../components/Alert.jsx'
 import EmptyState from '../components/EmptyState.jsx'
@@ -34,17 +36,13 @@ export default function ReviewerDashboard() {
   // null or { submission, decision }
   const [review, setReview] = useState(null)
   const [reviewing, setReviewing] = useState(false)
-  const [notice, setNotice] = useState(null)
   // No new action may start while a review is sending or the list is refreshing.
   const actionsDisabled = reviewing || loading
 
   const closeDetails = useCallback(() => setViewing(null), [])
   const closeReview = useCallback(() => setReview(null), [])
 
-  const openReview = (submission, decision) => {
-    setNotice(null)
-    setReview({ submission, decision })
-  }
+  const openReview = (submission, decision) => setReview({ submission, decision })
 
   const handleReview = async (comment) => {
     const { submission, decision } = review
@@ -61,19 +59,14 @@ export default function ReviewerDashboard() {
       if (!isFinalRejection(err)) throw err
       // Stale or already reviewed: say why and show what the backend now holds.
       setReview(null)
-      setNotice({
-        type: 'error',
-        text: err.response.status === 409 ? STALE_MESSAGE : getErrorMessage(err),
-      })
+      if (err.response.status === 409) toast.warning(STALE_MESSAGE)
+      else toast.error(getErrorMessage(err))
       reload()
       return
     }
     setReviewing(false)
     setReview(null)
-    setNotice({
-      type: 'success',
-      text: `"${submission.title}" was ${decision === 'APPROVED' ? 'approved' : 'rejected'}.`,
-    })
+    toast.success(`"${submission.title}" was ${decision === 'APPROVED' ? 'approved' : 'rejected'}.`)
     reload()
   }
 
@@ -131,6 +124,7 @@ export default function ReviewerDashboard() {
                       className="button button-secondary button-small"
                       onClick={() => setViewing(submission)}
                     >
+                      <Eye size={15} aria-hidden="true" />
                       View
                     </button>
                     {submission.status === 'PENDING' && (
@@ -141,6 +135,7 @@ export default function ReviewerDashboard() {
                           disabled={actionsDisabled}
                           onClick={() => openReview(submission, 'APPROVED')}
                         >
+                          <Check size={15} aria-hidden="true" />
                           Approve
                         </button>
                         <button
@@ -149,6 +144,7 @@ export default function ReviewerDashboard() {
                           disabled={actionsDisabled}
                           onClick={() => openReview(submission, 'REJECTED')}
                         >
+                          <X size={15} aria-hidden="true" />
                           Reject
                         </button>
                       </>
@@ -169,11 +165,6 @@ export default function ReviewerDashboard() {
         title="Review submissions"
         subtitle={`Welcome, ${user.name}. Approve or reject entries waiting for review.`}
       />
-      {notice && (
-        <Alert type={notice.type} onDismiss={() => setNotice(null)}>
-          {notice.text}
-        </Alert>
-      )}
       <StatsBar submissions={all} />
       <FilterTabs value={status} onChange={setStatus} />
       {renderTable()}

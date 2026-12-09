@@ -1,3 +1,4 @@
+import { Check, X } from 'lucide-react'
 import { useRef, useState } from 'react'
 import { getErrorMessage } from '../api/submissionApi.js'
 import Alert from './Alert.jsx'
@@ -84,6 +85,7 @@ export default function ReviewForm({ decision, onSubmit, onCancel }) {
           className={`button ${isReject ? 'button-reject' : 'button-approve'}`}
           disabled={submitting}
         >
+          {isReject ? <X size={16} aria-hidden="true" /> : <Check size={16} aria-hidden="true" />}
           {submitting ? 'Saving...' : isReject ? 'Confirm rejection' : 'Confirm approval'}
         </button>
       </div>

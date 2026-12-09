@@ -593,11 +593,9 @@ textarea {
 }
 
 .alert-dismiss {
+  display: inline-flex;
   flex: 0 0 auto;
-  padding: 0 var(--space-1);
-  font: inherit;
-  font-size: 1.25rem;
-  line-height: 1;
+  padding: var(--space-1);
   color: inherit;
   background: none;
   border: 0;
@@ -671,14 +669,61 @@ textarea {
   width: 100%;
 }
 
+/* Toasts (sonner), coloured by the design tokens */
+:root [data-sonner-toaster][data-sonner-theme] {
+  --normal-bg: var(--surface);
+  --normal-border: var(--border);
+  --normal-text: var(--text);
+  --border-radius: var(--radius-md);
+
+  font-family: var(--font-sans);
+}
+
+:root [data-sonner-toast][data-styled='true'] {
+  font-size: 0.875rem;
+  border-left: 4px solid var(--toast-accent, var(--primary));
+  box-shadow: var(--shadow-lg);
+}
+
+:root [data-sonner-toast][data-styled='true'] [data-description] {
+  color: var(--text-muted);
+}
+
+:root [data-sonner-toast][data-type='success'] {
+  --toast-accent: var(--success);
+}
+
+:root [data-sonner-toast][data-type='warning'] {
+  --toast-accent: var(--warning);
+}
+
+:root [data-sonner-toast][data-type='error'] {
+  --toast-accent: var(--danger);
+}
+
+:root [data-sonner-toast] [data-icon] {
+  color: var(--toast-accent, var(--primary));
+}
+
+:root [data-sonner-toast] [data-close-button] {
+  color: var(--text-muted);
+  background: var(--surface);
+  border-color: var(--border);
+}
+
 /* Badges */
 .badge {
-  display: inline-block;
-  padding: 0 var(--space-2);
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.125rem var(--space-2);
   font-size: 0.75rem;
-  font-weight: 700;
-  border: 1px solid var(--border);
-  border-radius: 999px;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+  border: 1px solid transparent;
+  border-radius: var(--radius-full);
 }
 
 .badge-role {
@@ -690,19 +735,19 @@ textarea {
 .badge-pending {
   color: var(--warning-ink);
   background: var(--warning-soft);
-  border-color: currentcolor;
+  border-color: color-mix(in srgb, currentcolor 25%, transparent);
 }
 
 .badge-approved {
   color: var(--success-ink);
   background: var(--success-soft);
-  border-color: currentcolor;
+  border-color: color-mix(in srgb, currentcolor 25%, transparent);
 }
 
 .badge-rejected {
   color: var(--danger-ink);
   background: var(--danger-soft);
-  border-color: currentcolor;
+  border-color: color-mix(in srgb, currentcolor 25%, transparent);
 }
 
 /* Dashboard building blocks */
@@ -849,11 +894,13 @@ textarea {
 }
 
 .modal-close {
+  display: inline-flex;
   flex: 0 0 auto;
-  padding: 0 var(--space-2);
-  font: inherit;
-  font-size: 1.5rem;
-  line-height: 1;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
   color: var(--text-muted);
   background: none;
   border: 0;

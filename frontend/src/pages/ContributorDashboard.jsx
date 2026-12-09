@@ -1,4 +1,6 @@
+import { Plus, RotateCcw } from 'lucide-react'
 import { useCallback, useState } from 'react'
+import { toast } from 'sonner'
 import {
   createSubmission,
   getErrorMessage,
@@ -26,19 +28,14 @@ export default function ContributorDashboard() {
   const { all, list, loading, error, hasData, reload } = useSubmissions(getMySubmissions, status)
   // null, { mode: 'create' } or { mode: 'resubmit', submission }
   const [dialog, setDialog] = useState(null)
-  const [notice, setNotice] = useState(null)
 
   const closeDialog = useCallback(() => setDialog(null), [])
-
-  const openDialog = (next) => {
-    setNotice(null)
-    setDialog(next)
-  }
+  const openDialog = setDialog
 
   const handleCreate = async (data) => {
     await createSubmission(data)
     setDialog(null)
-    setNotice({ type: 'success', text: 'Submission created. It is now waiting for review.' })
+    toast.success('Submission created', { description: 'It is now waiting for review.' })
     reload()
   }
 
@@ -49,12 +46,14 @@ export default function ContributorDashboard() {
       if (!isFinalRejection(err)) throw err
       // The submission changed or hit the limit: show why and load its real state.
       setDialog(null)
-      setNotice({ type: 'error', text: getErrorMessage(err) })
+      const message = getErrorMessage(err)
+      if (err.response.status === 409) toast.warning(message)
+      else toast.error(message)
       reload()
       return
     }
     setDialog(null)
-    setNotice({ type: 'success', text: 'Submission resubmitted. It is now waiting for review.' })
+    toast.success('Submission resubmitted', { description: 'It is now waiting for review.' })
     reload()
   }
 
@@ -67,6 +66,7 @@ export default function ContributorDashboard() {
             className="button"
             onClick={() => openDialog({ mode: 'resubmit', submission })}
           >
+            <RotateCcw size={16} aria-hidden="true" />
             Resubmit
           </button>
         </div>
@@ -102,6 +102,7 @@ export default function ContributorDashboard() {
       return (
         <EmptyState message="No submissions yet — create your first one">
           <button type="button" className="button" onClick={() => openDialog({ mode: 'create' })}>
+            <Plus size={16} aria-hidden="true" />
             New submission
           </button>
         </EmptyState>
@@ -127,15 +128,11 @@ export default function ContributorDashboard() {
         subtitle={`Welcome back, ${user.name}. Track your entries and resubmit rejected ones.`}
         actions={
           <button type="button" className="button" onClick={() => openDialog({ mode: 'create' })}>
+            <Plus size={16} aria-hidden="true" />
             New submission
           </button>
         }
       />
-      {notice && (
-        <Alert type={notice.type} onDismiss={() => setNotice(null)}>
-          {notice.text}
-        </Alert>
-      )}
       <StatsBar submissions={all} />
       <FilterTabs value={status} onChange={setStatus} />
       {renderList()}
