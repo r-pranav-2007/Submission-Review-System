@@ -1,0 +1,400 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1837" height="1360" viewBox="0 0 1837 1360" font-family="Trebuchet MS, Verdana, Arial, sans-serif" xmlns:c2pa="http://c2pa.org/manifest">
+<defs>
+<style>
+ .box{fill:#ECECFF;stroke:#9370DB;stroke-width:1.2}
+ .head{fill:#E0D7FA;stroke:#9370DB;stroke-width:1.2}
+ .odd{fill:#ffffff}
+ .even{fill:#F5F3FF}
+ .grid{stroke:#C9B8F0;stroke-width:0.8}
+ .t{font-size:12px;fill:#333}
+ .type{font-size:12px;fill:#555}
+ .key{font-size:11px;font-weight:bold;fill:#7B3FBF}
+ .cmt{font-size:11.5px;fill:#666;font-style:italic}
+ .title{font-size:14px;font-weight:bold;fill:#2d1b69;letter-spacing:0.5px}
+ .ref{stroke:#555;stroke-width:1.3;fill:none;stroke-dasharray:7 5}
+ .emb{stroke:#555;stroke-width:1.3;fill:none}
+ .lbl{font-size:12px;fill:#1a5d1a}
+ .lblbg{fill:#ffffff;fill-opacity:0.92}
+</style>
+<marker id="one" markerUnits="userSpaceOnUse" markerWidth="24" markerHeight="20" viewBox="0 -10 24 20" refX="22" refY="0" orient="auto-start-reverse">
+ <path d="M12,-7 L12,7 M16,-7 L16,7" stroke="#555" stroke-width="1.4" fill="none"/></marker>
+<marker id="zeroOne" markerUnits="userSpaceOnUse" markerWidth="24" markerHeight="20" viewBox="0 -10 24 20" refX="22" refY="0" orient="auto-start-reverse">
+ <path d="M16,-7 L16,7" stroke="#555" stroke-width="1.4" fill="none"/><circle cx="8" cy="0" r="3.5" fill="#fff" stroke="#555" stroke-width="1.3"/></marker>
+<marker id="oneMany" markerUnits="userSpaceOnUse" markerWidth="24" markerHeight="20" viewBox="0 -10 24 20" refX="22" refY="0" orient="auto-start-reverse">
+ <path d="M10,0 L22,-8 M10,0 L22,8 M10,0 L22,0 M6,-7 L6,7" stroke="#555" stroke-width="1.4" fill="none"/></marker>
+<marker id="zeroMany" markerUnits="userSpaceOnUse" markerWidth="24" markerHeight="20" viewBox="0 -10 24 20" refX="22" refY="0" orient="auto-start-reverse">
+ <path d="M10,0 L22,-8 M10,0 L22,8 M10,0 L22,0" stroke="#555" stroke-width="1.4" fill="none"/><circle cx="5" cy="0" r="3.5" fill="#fff" stroke="#555" stroke-width="1.3"/></marker>
+</defs>
+<rect width="1837" height="1360" fill="#ffffff"/>
+<text x="918.5" y="36" text-anchor="middle" font-size="22" font-weight="bold" fill="#2d1b69">Submission Review Management System — Collection Diagram</text>
+<text x="918.5" y="58" text-anchor="middle" font-size="13" fill="#666">MongoDB collections · PK = primary key · FK = reference · UK = unique · max 2 resubmissions per entry</text>
+<path class="ref" d="M744.0,332 L744.0,502" marker-start="url(#one)" marker-end="url(#zeroMany)"/>
+<rect class="lblbg" x="641.4" y="406.0" width="205.20000000000002" height="18" rx="3"/>
+<text class="lbl" x="744.0" y="420.0" text-anchor="middle">1 : N  creates (contributor)</text>
+<path class="ref" d="M924.0,332 L924.0,502" marker-start="url(#zeroOne)" marker-end="url(#zeroMany)"/>
+<rect class="lblbg" x="814.5" y="432.0" width="219.0" height="18" rx="3"/>
+<text class="lbl" x="924.0" y="446.0" text-anchor="middle">0..1 : N  reviews (reviewedBy)</text>
+<path class="emb" d="M834.0,900 L834.0,1050" marker-start="url(#one)" marker-end="url(#oneMany)"/>
+<rect class="lblbg" x="717.6" y="964.0" width="232.8" height="18" rx="3"/>
+<text class="lbl" x="834.0" y="978.0" text-anchor="middle">1 : N  keeps versions (embedded)</text>
+<path class="emb" d="M587,618.0 L337,618.0" marker-start="url(#one)" marker-end="url(#one)"/>
+<rect class="lblbg" x="352.5" y="589.0" width="219.0" height="18" rx="3"/>
+<text class="lbl" x="462.0" y="603.0" text-anchor="middle">1 : 1  contributor (populated)</text>
+<path class="ref" d="M1047.0,211.0 L1509.0,211.0 L1509.0,652" marker-start="url(#one)" marker-end="url(#zeroMany)"/>
+<rect class="lblbg" x="1378.8" y="420.5" width="260.4" height="18" rx="3"/>
+<text class="lbl" x="1509.0" y="434.5" text-anchor="middle">1 : N  performs action (performedBy)</text>
+<path class="ref" d="M1081,732 L1231,732" marker-start="url(#one)" marker-end="url(#zeroMany)"/>
+<rect class="lblbg" x="1091.35" y="703" width="129.3" height="18" rx="3"/>
+<text class="lbl" x="1156.0" y="717" text-anchor="middle">1 : N  tracked in</text>
+<g>
+<rect class="box" x="621.0" y="90" width="426" height="242" rx="2"/>
+<rect class="head" x="621.0" y="90" width="426" height="34" rx="2"/>
+<text class="title" x="834.0" y="112" text-anchor="middle">USERS</text>
+<rect class="odd" x="621.6" y="124" width="424.8" height="26"/>
+<text class="type" x="633.0" y="141">ObjectId</text>
+<line class="grid" x1="700.0" y1="124" x2="700.0" y2="150"/>
+<text class="t" x="712.0" y="141">_id</text>
+<line class="grid" x1="786.0" y1="124" x2="786.0" y2="150"/>
+<text class="key" x="798.0" y="141">PK</text>
+<line class="grid" x1="823.0" y1="124" x2="823.0" y2="150"/>
+<text class="cmt" x="835.0" y="141">auto-generated</text>
+<line class="grid" x1="621.0" y1="124" x2="1047.0" y2="124"/>
+<rect class="even" x="621.6" y="150" width="424.8" height="26"/>
+<text class="type" x="633.0" y="167">string</text>
+<line class="grid" x1="700.0" y1="150" x2="700.0" y2="176"/>
+<text class="t" x="712.0" y="167">name</text>
+<line class="grid" x1="786.0" y1="150" x2="786.0" y2="176"/>
+<line class="grid" x1="823.0" y1="150" x2="823.0" y2="176"/>
+<text class="cmt" x="835.0" y="167">required, trimmed</text>
+<line class="grid" x1="621.0" y1="150" x2="1047.0" y2="150"/>
+<rect class="odd" x="621.6" y="176" width="424.8" height="26"/>
+<text class="type" x="633.0" y="193">string</text>
+<line class="grid" x1="700.0" y1="176" x2="700.0" y2="202"/>
+<text class="t" x="712.0" y="193">email</text>
+<line class="grid" x1="786.0" y1="176" x2="786.0" y2="202"/>
+<text class="key" x="798.0" y="193">UK</text>
+<line class="grid" x1="823.0" y1="176" x2="823.0" y2="202"/>
+<text class="cmt" x="835.0" y="193">required, unique, lowercase</text>
+<line class="grid" x1="621.0" y1="176" x2="1047.0" y2="176"/>
+<rect class="even" x="621.6" y="202" width="424.8" height="26"/>
+<text class="type" x="633.0" y="219">string</text>
+<line class="grid" x1="700.0" y1="202" x2="700.0" y2="228"/>
+<text class="t" x="712.0" y="219">password</text>
+<line class="grid" x1="786.0" y1="202" x2="786.0" y2="228"/>
+<line class="grid" x1="823.0" y1="202" x2="823.0" y2="228"/>
+<text class="cmt" x="835.0" y="219">bcrypt hashed, never returned</text>
+<line class="grid" x1="621.0" y1="202" x2="1047.0" y2="202"/>
+<rect class="odd" x="621.6" y="228" width="424.8" height="26"/>
+<text class="type" x="633.0" y="245">string</text>
+<line class="grid" x1="700.0" y1="228" x2="700.0" y2="254"/>
+<text class="t" x="712.0" y="245">role</text>
+<line class="grid" x1="786.0" y1="228" x2="786.0" y2="254"/>
+<line class="grid" x1="823.0" y1="228" x2="823.0" y2="254"/>
+<text class="cmt" x="835.0" y="245">CONTRIBUTOR or REVIEWER</text>
+<line class="grid" x1="621.0" y1="228" x2="1047.0" y2="228"/>
+<rect class="even" x="621.6" y="254" width="424.8" height="26"/>
+<text class="type" x="633.0" y="271">boolean</text>
+<line class="grid" x1="700.0" y1="254" x2="700.0" y2="280"/>
+<text class="t" x="712.0" y="271">isActive</text>
+<line class="grid" x1="786.0" y1="254" x2="786.0" y2="280"/>
+<line class="grid" x1="823.0" y1="254" x2="823.0" y2="280"/>
+<text class="cmt" x="835.0" y="271">default true</text>
+<line class="grid" x1="621.0" y1="254" x2="1047.0" y2="254"/>
+<rect class="odd" x="621.6" y="280" width="424.8" height="26"/>
+<text class="type" x="633.0" y="297">date</text>
+<line class="grid" x1="700.0" y1="280" x2="700.0" y2="306"/>
+<text class="t" x="712.0" y="297">createdAt</text>
+<line class="grid" x1="786.0" y1="280" x2="786.0" y2="306"/>
+<line class="grid" x1="823.0" y1="280" x2="823.0" y2="306"/>
+<line class="grid" x1="621.0" y1="280" x2="1047.0" y2="280"/>
+<rect class="even" x="621.6" y="306" width="424.8" height="26"/>
+<text class="type" x="633.0" y="323">date</text>
+<line class="grid" x1="700.0" y1="306" x2="700.0" y2="332"/>
+<text class="t" x="712.0" y="323">updatedAt</text>
+<line class="grid" x1="786.0" y1="306" x2="786.0" y2="332"/>
+<line class="grid" x1="823.0" y1="306" x2="823.0" y2="332"/>
+<line class="grid" x1="621.0" y1="306" x2="1047.0" y2="306"/>
+<rect x="621.0" y="90" width="426" height="242" fill="none" stroke="#9370DB" stroke-width="1.4" rx="2"/>
+</g>
+<g>
+<rect class="box" x="587" y="502" width="494" height="398" rx="2"/>
+<rect class="head" x="587" y="502" width="494" height="34" rx="2"/>
+<text class="title" x="834.0" y="524" text-anchor="middle">SUBMISSIONS</text>
+<rect class="odd" x="587.6" y="536" width="492.8" height="26"/>
+<text class="type" x="599" y="553">ObjectId</text>
+<line class="grid" x1="666" y1="536" x2="666" y2="562"/>
+<text class="t" x="678" y="553">_id</text>
+<line class="grid" x1="807" y1="536" x2="807" y2="562"/>
+<text class="key" x="819" y="553">PK</text>
+<line class="grid" x1="844" y1="536" x2="844" y2="562"/>
+<text class="cmt" x="856" y="553">auto-generated</text>
+<line class="grid" x1="587" y1="536" x2="1081" y2="536"/>
+<rect class="even" x="587.6" y="562" width="492.8" height="26"/>
+<text class="type" x="599" y="579">string</text>
+<line class="grid" x1="666" y1="562" x2="666" y2="588"/>
+<text class="t" x="678" y="579">title</text>
+<line class="grid" x1="807" y1="562" x2="807" y2="588"/>
+<line class="grid" x1="844" y1="562" x2="844" y2="588"/>
+<text class="cmt" x="856" y="579">required</text>
+<line class="grid" x1="587" y1="562" x2="1081" y2="562"/>
+<rect class="odd" x="587.6" y="588" width="492.8" height="26"/>
+<text class="type" x="599" y="605">string</text>
+<line class="grid" x1="666" y1="588" x2="666" y2="614"/>
+<text class="t" x="678" y="605">description</text>
+<line class="grid" x1="807" y1="588" x2="807" y2="614"/>
+<line class="grid" x1="844" y1="588" x2="844" y2="614"/>
+<text class="cmt" x="856" y="605">required, entry content</text>
+<line class="grid" x1="587" y1="588" x2="1081" y2="588"/>
+<rect class="even" x="587.6" y="614" width="492.8" height="26"/>
+<text class="type" x="599" y="631">string</text>
+<line class="grid" x1="666" y1="614" x2="666" y2="640"/>
+<text class="t" x="678" y="631">category</text>
+<line class="grid" x1="807" y1="614" x2="807" y2="640"/>
+<line class="grid" x1="844" y1="614" x2="844" y2="640"/>
+<text class="cmt" x="856" y="631">optional</text>
+<line class="grid" x1="587" y1="614" x2="1081" y2="614"/>
+<rect class="odd" x="587.6" y="640" width="492.8" height="26"/>
+<text class="type" x="599" y="657">ObjectId</text>
+<line class="grid" x1="666" y1="640" x2="666" y2="666"/>
+<text class="t" x="678" y="657">contributor</text>
+<line class="grid" x1="807" y1="640" x2="807" y2="666"/>
+<text class="key" x="819" y="657">FK</text>
+<line class="grid" x1="844" y1="640" x2="844" y2="666"/>
+<text class="cmt" x="856" y="657">ref USERS (owner)</text>
+<line class="grid" x1="587" y1="640" x2="1081" y2="640"/>
+<rect class="even" x="587.6" y="666" width="492.8" height="26"/>
+<text class="type" x="599" y="683">string</text>
+<line class="grid" x1="666" y1="666" x2="666" y2="692"/>
+<text class="t" x="678" y="683">status</text>
+<line class="grid" x1="807" y1="666" x2="807" y2="692"/>
+<line class="grid" x1="844" y1="666" x2="844" y2="692"/>
+<text class="cmt" x="856" y="683">PENDING / APPROVED / REJECTED</text>
+<line class="grid" x1="587" y1="666" x2="1081" y2="666"/>
+<rect class="odd" x="587.6" y="692" width="492.8" height="26"/>
+<text class="type" x="599" y="709">number</text>
+<line class="grid" x1="666" y1="692" x2="666" y2="718"/>
+<text class="t" x="678" y="709">resubmissionCount</text>
+<line class="grid" x1="807" y1="692" x2="807" y2="718"/>
+<line class="grid" x1="844" y1="692" x2="844" y2="718"/>
+<text class="cmt" x="856" y="709">default 0, max 2</text>
+<line class="grid" x1="587" y1="692" x2="1081" y2="692"/>
+<rect class="even" x="587.6" y="718" width="492.8" height="26"/>
+<text class="type" x="599" y="735">number</text>
+<line class="grid" x1="666" y1="718" x2="666" y2="744"/>
+<text class="t" x="678" y="735">maxResubmissions</text>
+<line class="grid" x1="807" y1="718" x2="807" y2="744"/>
+<line class="grid" x1="844" y1="718" x2="844" y2="744"/>
+<text class="cmt" x="856" y="735">fixed 2 (business rule)</text>
+<line class="grid" x1="587" y1="718" x2="1081" y2="718"/>
+<rect class="odd" x="587.6" y="744" width="492.8" height="26"/>
+<text class="type" x="599" y="761">ObjectId</text>
+<line class="grid" x1="666" y1="744" x2="666" y2="770"/>
+<text class="t" x="678" y="761">reviewedBy</text>
+<line class="grid" x1="807" y1="744" x2="807" y2="770"/>
+<text class="key" x="819" y="761">FK</text>
+<line class="grid" x1="844" y1="744" x2="844" y2="770"/>
+<text class="cmt" x="856" y="761">ref USERS (reviewer), nullable</text>
+<line class="grid" x1="587" y1="744" x2="1081" y2="744"/>
+<rect class="even" x="587.6" y="770" width="492.8" height="26"/>
+<text class="type" x="599" y="787">string</text>
+<line class="grid" x1="666" y1="770" x2="666" y2="796"/>
+<text class="t" x="678" y="787">reviewComment</text>
+<line class="grid" x1="807" y1="770" x2="807" y2="796"/>
+<line class="grid" x1="844" y1="770" x2="844" y2="796"/>
+<text class="cmt" x="856" y="787">reason for approve / reject</text>
+<line class="grid" x1="587" y1="770" x2="1081" y2="770"/>
+<rect class="odd" x="587.6" y="796" width="492.8" height="26"/>
+<text class="type" x="599" y="813">date</text>
+<line class="grid" x1="666" y1="796" x2="666" y2="822"/>
+<text class="t" x="678" y="813">reviewedAt</text>
+<line class="grid" x1="807" y1="796" x2="807" y2="822"/>
+<line class="grid" x1="844" y1="796" x2="844" y2="822"/>
+<text class="cmt" x="856" y="813">nullable</text>
+<line class="grid" x1="587" y1="796" x2="1081" y2="796"/>
+<rect class="even" x="587.6" y="822" width="492.8" height="26"/>
+<text class="type" x="599" y="839">array</text>
+<line class="grid" x1="666" y1="822" x2="666" y2="848"/>
+<text class="t" x="678" y="839">history</text>
+<line class="grid" x1="807" y1="822" x2="807" y2="848"/>
+<line class="grid" x1="844" y1="822" x2="844" y2="848"/>
+<text class="cmt" x="856" y="839">SUBMISSION_HISTORY[] (embedded)</text>
+<line class="grid" x1="587" y1="822" x2="1081" y2="822"/>
+<rect class="odd" x="587.6" y="848" width="492.8" height="26"/>
+<text class="type" x="599" y="865">date</text>
+<line class="grid" x1="666" y1="848" x2="666" y2="874"/>
+<text class="t" x="678" y="865">createdAt</text>
+<line class="grid" x1="807" y1="848" x2="807" y2="874"/>
+<line class="grid" x1="844" y1="848" x2="844" y2="874"/>
+<line class="grid" x1="587" y1="848" x2="1081" y2="848"/>
+<rect class="even" x="587.6" y="874" width="492.8" height="26"/>
+<text class="type" x="599" y="891">date</text>
+<line class="grid" x1="666" y1="874" x2="666" y2="900"/>
+<text class="t" x="678" y="891">updatedAt</text>
+<line class="grid" x1="807" y1="874" x2="807" y2="900"/>
+<line class="grid" x1="844" y1="874" x2="844" y2="900"/>
+<line class="grid" x1="587" y1="874" x2="1081" y2="874"/>
+<rect x="587" y="502" width="494" height="398" fill="none" stroke="#9370DB" stroke-width="1.4" rx="2"/>
+</g>
+<g>
+<rect class="box" x="616.0" y="1050" width="436" height="190" rx="2"/>
+<rect class="head" x="616.0" y="1050" width="436" height="34" rx="2"/>
+<text class="title" x="834.0" y="1072" text-anchor="middle">SUBMISSION_HISTORY  (embedded)</text>
+<rect class="odd" x="616.6" y="1084" width="434.8" height="26"/>
+<text class="type" x="628.0" y="1101">number</text>
+<line class="grid" x1="681.0" y1="1084" x2="681.0" y2="1110"/>
+<text class="t" x="693.0" y="1101">version</text>
+<line class="grid" x1="794.0" y1="1084" x2="794.0" y2="1110"/>
+<line class="grid" x1="828.0" y1="1084" x2="828.0" y2="1110"/>
+<text class="cmt" x="840.0" y="1101">1 = original, 2-3 = resubmits</text>
+<line class="grid" x1="616.0" y1="1084" x2="1052.0" y2="1084"/>
+<rect class="even" x="616.6" y="1110" width="434.8" height="26"/>
+<text class="type" x="628.0" y="1127">string</text>
+<line class="grid" x1="681.0" y1="1110" x2="681.0" y2="1136"/>
+<text class="t" x="693.0" y="1127">title</text>
+<line class="grid" x1="794.0" y1="1110" x2="794.0" y2="1136"/>
+<line class="grid" x1="828.0" y1="1110" x2="828.0" y2="1136"/>
+<text class="cmt" x="840.0" y="1127">snapshot of old title</text>
+<line class="grid" x1="616.0" y1="1110" x2="1052.0" y2="1110"/>
+<rect class="odd" x="616.6" y="1136" width="434.8" height="26"/>
+<text class="type" x="628.0" y="1153">string</text>
+<line class="grid" x1="681.0" y1="1136" x2="681.0" y2="1162"/>
+<text class="t" x="693.0" y="1153">description</text>
+<line class="grid" x1="794.0" y1="1136" x2="794.0" y2="1162"/>
+<line class="grid" x1="828.0" y1="1136" x2="828.0" y2="1162"/>
+<text class="cmt" x="840.0" y="1153">snapshot of old content</text>
+<line class="grid" x1="616.0" y1="1136" x2="1052.0" y2="1136"/>
+<rect class="even" x="616.6" y="1162" width="434.8" height="26"/>
+<text class="type" x="628.0" y="1179">string</text>
+<line class="grid" x1="681.0" y1="1162" x2="681.0" y2="1188"/>
+<text class="t" x="693.0" y="1179">status</text>
+<line class="grid" x1="794.0" y1="1162" x2="794.0" y2="1188"/>
+<line class="grid" x1="828.0" y1="1162" x2="828.0" y2="1188"/>
+<text class="cmt" x="840.0" y="1179">status at that time</text>
+<line class="grid" x1="616.0" y1="1162" x2="1052.0" y2="1162"/>
+<rect class="odd" x="616.6" y="1188" width="434.8" height="26"/>
+<text class="type" x="628.0" y="1205">string</text>
+<line class="grid" x1="681.0" y1="1188" x2="681.0" y2="1214"/>
+<text class="t" x="693.0" y="1205">reviewComment</text>
+<line class="grid" x1="794.0" y1="1188" x2="794.0" y2="1214"/>
+<line class="grid" x1="828.0" y1="1188" x2="828.0" y2="1214"/>
+<text class="cmt" x="840.0" y="1205">feedback on that version</text>
+<line class="grid" x1="616.0" y1="1188" x2="1052.0" y2="1188"/>
+<rect class="even" x="616.6" y="1214" width="434.8" height="26"/>
+<text class="type" x="628.0" y="1231">date</text>
+<line class="grid" x1="681.0" y1="1214" x2="681.0" y2="1240"/>
+<text class="t" x="693.0" y="1231">submittedAt</text>
+<line class="grid" x1="794.0" y1="1214" x2="794.0" y2="1240"/>
+<line class="grid" x1="828.0" y1="1214" x2="828.0" y2="1240"/>
+<line class="grid" x1="616.0" y1="1214" x2="1052.0" y2="1214"/>
+<rect x="616.0" y="1050" width="436" height="190" fill="none" stroke="#9370DB" stroke-width="1.4" rx="2"/>
+</g>
+<g>
+<rect class="box" x="50" y="562" width="287" height="112" rx="2"/>
+<rect class="head" x="50" y="562" width="287" height="34" rx="2"/>
+<text class="title" x="193.5" y="584" text-anchor="middle">USER_REF  (embedded)</text>
+<rect class="odd" x="50.6" y="596" width="285.8" height="26"/>
+<text class="type" x="62" y="613">ObjectId</text>
+<line class="grid" x1="129" y1="596" x2="129" y2="622"/>
+<text class="t" x="141" y="613">_id</text>
+<line class="grid" x1="180" y1="596" x2="180" y2="622"/>
+<text class="key" x="192" y="613">FK</text>
+<line class="grid" x1="217" y1="596" x2="217" y2="622"/>
+<text class="cmt" x="229" y="613">ref USERS</text>
+<line class="grid" x1="50" y1="596" x2="337" y2="596"/>
+<rect class="even" x="50.6" y="622" width="285.8" height="26"/>
+<text class="type" x="62" y="639">string</text>
+<line class="grid" x1="129" y1="622" x2="129" y2="648"/>
+<text class="t" x="141" y="639">name</text>
+<line class="grid" x1="180" y1="622" x2="180" y2="648"/>
+<line class="grid" x1="217" y1="622" x2="217" y2="648"/>
+<text class="cmt" x="229" y="639">populated copy</text>
+<line class="grid" x1="50" y1="622" x2="337" y2="622"/>
+<rect class="odd" x="50.6" y="648" width="285.8" height="26"/>
+<text class="type" x="62" y="665">string</text>
+<line class="grid" x1="129" y1="648" x2="129" y2="674"/>
+<text class="t" x="141" y="665">role</text>
+<line class="grid" x1="180" y1="648" x2="180" y2="674"/>
+<line class="grid" x1="217" y1="648" x2="217" y2="674"/>
+<line class="grid" x1="50" y1="648" x2="337" y2="648"/>
+<rect x="50" y="562" width="287" height="112" fill="none" stroke="#9370DB" stroke-width="1.4" rx="2"/>
+</g>
+<g>
+<rect class="box" x="1231" y="652" width="556" height="242" rx="2"/>
+<rect class="head" x="1231" y="652" width="556" height="34" rx="2"/>
+<text class="title" x="1509.0" y="674" text-anchor="middle">AUDIT_LOGS</text>
+<rect class="odd" x="1231.6" y="686" width="554.8" height="26"/>
+<text class="type" x="1243" y="703">ObjectId</text>
+<line class="grid" x1="1310" y1="686" x2="1310" y2="712"/>
+<text class="t" x="1322" y="703">_id</text>
+<line class="grid" x1="1409" y1="686" x2="1409" y2="712"/>
+<text class="key" x="1421" y="703">PK</text>
+<line class="grid" x1="1446" y1="686" x2="1446" y2="712"/>
+<text class="cmt" x="1458" y="703">auto-generated</text>
+<line class="grid" x1="1231" y1="686" x2="1787" y2="686"/>
+<rect class="even" x="1231.6" y="712" width="554.8" height="26"/>
+<text class="type" x="1243" y="729">string</text>
+<line class="grid" x1="1310" y1="712" x2="1310" y2="738"/>
+<text class="t" x="1322" y="729">action</text>
+<line class="grid" x1="1409" y1="712" x2="1409" y2="738"/>
+<line class="grid" x1="1446" y1="712" x2="1446" y2="738"/>
+<text class="cmt" x="1458" y="729">SUBMIT / RESUBMIT / APPROVE / REJECT / BLOCKED</text>
+<line class="grid" x1="1231" y1="712" x2="1787" y2="712"/>
+<rect class="odd" x="1231.6" y="738" width="554.8" height="26"/>
+<text class="type" x="1243" y="755">ObjectId</text>
+<line class="grid" x1="1310" y1="738" x2="1310" y2="764"/>
+<text class="t" x="1322" y="755">performedBy</text>
+<line class="grid" x1="1409" y1="738" x2="1409" y2="764"/>
+<text class="key" x="1421" y="755">FK</text>
+<line class="grid" x1="1446" y1="738" x2="1446" y2="764"/>
+<text class="cmt" x="1458" y="755">ref USERS</text>
+<line class="grid" x1="1231" y1="738" x2="1787" y2="738"/>
+<rect class="even" x="1231.6" y="764" width="554.8" height="26"/>
+<text class="type" x="1243" y="781">ObjectId</text>
+<line class="grid" x1="1310" y1="764" x2="1310" y2="790"/>
+<text class="t" x="1322" y="781">submission</text>
+<line class="grid" x1="1409" y1="764" x2="1409" y2="790"/>
+<text class="key" x="1421" y="781">FK</text>
+<line class="grid" x1="1446" y1="764" x2="1446" y2="790"/>
+<text class="cmt" x="1458" y="781">ref SUBMISSIONS</text>
+<line class="grid" x1="1231" y1="764" x2="1787" y2="764"/>
+<rect class="odd" x="1231.6" y="790" width="554.8" height="26"/>
+<text class="type" x="1243" y="807">string</text>
+<line class="grid" x1="1310" y1="790" x2="1310" y2="816"/>
+<text class="t" x="1322" y="807">fromStatus</text>
+<line class="grid" x1="1409" y1="790" x2="1409" y2="816"/>
+<line class="grid" x1="1446" y1="790" x2="1446" y2="816"/>
+<line class="grid" x1="1231" y1="790" x2="1787" y2="790"/>
+<rect class="even" x="1231.6" y="816" width="554.8" height="26"/>
+<text class="type" x="1243" y="833">string</text>
+<line class="grid" x1="1310" y1="816" x2="1310" y2="842"/>
+<text class="t" x="1322" y="833">toStatus</text>
+<line class="grid" x1="1409" y1="816" x2="1409" y2="842"/>
+<line class="grid" x1="1446" y1="816" x2="1446" y2="842"/>
+<line class="grid" x1="1231" y1="816" x2="1787" y2="816"/>
+<rect class="odd" x="1231.6" y="842" width="554.8" height="26"/>
+<text class="type" x="1243" y="859">string</text>
+<line class="grid" x1="1310" y1="842" x2="1310" y2="868"/>
+<text class="t" x="1322" y="859">message</text>
+<line class="grid" x1="1409" y1="842" x2="1409" y2="868"/>
+<line class="grid" x1="1446" y1="842" x2="1446" y2="868"/>
+<text class="cmt" x="1458" y="859">e.g. resubmission limit reached</text>
+<line class="grid" x1="1231" y1="842" x2="1787" y2="842"/>
+<rect class="even" x="1231.6" y="868" width="554.8" height="26"/>
+<text class="type" x="1243" y="885">date</text>
+<line class="grid" x1="1310" y1="868" x2="1310" y2="894"/>
+<text class="t" x="1322" y="885">timestamp</text>
+<line class="grid" x1="1409" y1="868" x2="1409" y2="894"/>
+<line class="grid" x1="1446" y1="868" x2="1446" y2="894"/>
+<line class="grid" x1="1231" y1="868" x2="1787" y2="868"/>
+<rect x="1231" y="652" width="556" height="242" fill="none" stroke="#9370DB" stroke-width="1.4" rx="2"/>
+</g>
+<text x="50" y="1300" font-size="13" font-weight="bold" fill="#333">Legend</text>
+<path class="ref" d="M50,1322 L120,1322"/>
+<text class="t" x="130" y="1326">reference (ObjectId ref)</text>
+<path class="emb" d="M330,1322 L400,1322"/>
+<text class="t" x="410" y="1326">embedded / populated</text>
+<text class="t" x="610" y="1326">|| exactly one</text>
+<text class="t" x="740" y="1326">|o zero or one</text>
+<text class="t" x="880" y="1326">o&lt; zero or many</text>
+<text class="t" x="1040" y="1326">|&lt; one or many</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTpiNjNhNTNkYi00MWRhLTRkMTMtYTVmOC1hODk3MWM5YjI0MWQAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaECI2zMKcbcPCQxh9dJVWqQAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo2YTM5MzhiMi0wMGEwLTQxZjAtODIwMS1kOGMxMzI0NmQ1NjVscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoxtt5JL1AWo9fp0tt8P64awAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggvIfZ8dD4Fr6ppp39+WLB3YvYrSxzx+aKLMQKXjO1IQGkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaEMTQVKbtxh98Hnq6KyNz98AAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIDleYoyxn0IYLrBs+vWef4DFxhrFEyWdzKukhht7U4RFZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GV6MZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmI2M2E1M2RiLTQxZGEtNGQxMy1hNWY4LWE4OTcxYzliMjQxZC9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjgzNWNmZTZhLWY1N2EtNGYwYS1hOTgyLTZiYzhhZmE3MDZlOHJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCC8h9nx0PgWvqmmnf35YsHdi9itLHPH5oosxApeM7UhAaJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggGDXPpXgkPGLID4VzAUmrhfLjZIC5Xv9pmS74KK0AkCOiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggC48+CauiarQy6bmVlkF86fwB+CamchLa2N5fUQP8h350Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQLua9QGkVcjTGX8iumaQl2YfGj7omSXx3HM9b3u380RCO5+5yECeUX7LbfH3oq8112t7JIReOnDP/COpUN8A2Vo=</c2pa:manifest></metadata></svg>
