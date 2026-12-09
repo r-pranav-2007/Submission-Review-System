@@ -6,6 +6,7 @@ import PasswordInput from '../components/PasswordInput.jsx'
 import { useAuth } from '../context/useAuth.js'
 import { dashboardPath } from '../routes/paths.js'
 import { usePageTitle } from '../hooks/usePageTitle.js'
+import { useSlowRequest } from '../hooks/useSlowRequest.js'
 
 export default function Login() {
   usePageTitle('Sign in')
@@ -14,6 +15,7 @@ export default function Login() {
   const [form, setForm] = useState({ email: '', password: '' })
   const [error, setError] = useState('')
   const [submitting, setSubmitting] = useState(false)
+  const [slow, trackSlow] = useSlowRequest()
 
   const handleChange = ({ target }) => setForm((f) => ({ ...f, [target.name]: target.value }))
 
@@ -22,7 +24,7 @@ export default function Login() {
     setError('')
     setSubmitting(true)
     try {
-      const user = await login({ email: form.email.trim(), password: form.password })
+      const user = await trackSlow(login({ email: form.email.trim(), password: form.password }))
       navigate(dashboardPath(user.role), { replace: true })
     } catch (err) {
       setError(getErrorMessage(err))
@@ -61,7 +63,7 @@ export default function Login() {
           />
         </Field>
         <button type="submit" className="button button-block" disabled={submitting}>
-          {submitting ? 'Signing in...' : 'Sign in'}
+          {submitting ? (slow ? 'Connecting to server…' : 'Signing in...') : 'Sign in'}
         </button>
       </form>
       <p className="muted">
