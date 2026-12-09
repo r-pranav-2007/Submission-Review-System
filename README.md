@@ -6,9 +6,11 @@ A MERN web application for reviewing submitted work. **Contributors** submit ent
 
 | | URL |
 |---|---|
-| Frontend | `<FRONTEND_URL>` |
-| Backend | `<BACKEND_URL>` |
-| Health check | `<BACKEND_URL>/api/health` |
+| Frontend | [submission-review-frontend.vercel.app](https://submission-review-frontend.vercel.app) |
+| Backend | [submission-review-backend.onrender.com](https://submission-review-backend.onrender.com) |
+| Health check | [submission-review-backend.onrender.com/api/health](https://submission-review-backend.onrender.com/api/health) |
+
+> The backend runs on a free plan and sleeps when idle, so the first request after a quiet period can take up to a minute to answer. The app starts waking it up as soon as the page loads; if a request still times out, wait a moment and try again.
 
 ## Demo accounts
 
@@ -103,7 +105,7 @@ The update sets the new title and description, sets `status` to `PENDING`, clear
 
 ## API endpoints
 
-Base URL: `<BACKEND_URL>/api` (locally `http://localhost:5000/api`). All bodies are JSON. Every error response has the shape `{ "success": false, "message": "..." }`; validation errors also include `errors: [{ field, message }]`.
+Base URL: `https://submission-review-backend.onrender.com/api` (locally `http://localhost:5000/api`). All bodies are JSON. Every error response has the shape `{ "success": false, "message": "..." }`; validation errors also include `errors: [{ field, message }]`.
 
 **Auth**
 
@@ -303,7 +305,7 @@ Never commit `.env` files; only the `.env.example` templates are in the reposito
 | `MONGO_URI` | yes | MongoDB connection string including the database name | `mongodb+srv://<user>:<password>@<cluster>.mongodb.net/submission_review` |
 | `JWT_SECRET` | yes | Long random secret used to sign tokens | 64+ random hex characters |
 | `JWT_EXPIRES_IN` | no | Token lifetime | `1d` |
-| `CLIENT_URL` | yes | Allowed browser origins (CORS), comma-separated, no trailing slash | `http://localhost:5173,https://<your-app>.vercel.app` |
+| `CLIENT_URL` | yes | Allowed browser origins (CORS), comma-separated, no trailing slash | `http://localhost:5173,https://submission-review-frontend.vercel.app` |
 | `NODE_ENV` | yes | `development` locally, `production` on Render | `production` |
 | `REVIEWER_INVITE_CODE` | no | Code required to register as a reviewer; reviewer registration is disabled when empty | a secret string |
 | `SEED_REVIEWER_EMAIL` | for seeding | Email of the seeded reviewer | `reviewer@review.com` |
@@ -314,7 +316,7 @@ Never commit `.env` files; only the `.env.example` templates are in the reposito
 
 | Variable | Required | Description | Example |
 |---|---|---|---|
-| `VITE_API_URL` | yes | Backend API base URL, ending in `/api`. It is built into the bundle, so rebuild after changing it | `http://localhost:5000/api` or `<BACKEND_URL>/api` |
+| `VITE_API_URL` | yes | Backend API base URL, ending in `/api`. It is built into the bundle, so rebuild after changing it | `http://localhost:5000/api` or `https://submission-review-backend.onrender.com/api` |
 
 ## Deployment
 
@@ -331,7 +333,7 @@ The backend runs on **Render**, the frontend on **Vercel**, and the database on 
 1. Create a **Web Service** from the GitHub repository.
 2. Settings: **Root Directory** `backend`, **Runtime** Node, **Build Command** `npm install`, **Start Command** `npm start`, **Health Check Path** `/api/health`. Render picks the Node version from `engines` (`>=20`).
 3. Environment variables: `NODE_ENV=production`, `MONGO_URI`, `JWT_SECRET`, `JWT_EXPIRES_IN`, `REVIEWER_INVITE_CODE`, and `CLIENT_URL` (for now `http://localhost:5173`; it is updated in step 4). `PORT` is set by Render.
-4. Deploy, then open `<BACKEND_URL>/api/health` and check that it returns `{"status":"ok","db":"connected"}`.
+4. Deploy, then open `https://submission-review-backend.onrender.com/api/health` and check that it returns `{"status":"ok","db":"connected"}`.
 5. Create the reviewer account by running `npm run seed` once from your machine with `MONGO_URI` and the `SEED_REVIEWER_*` values in `backend/.env` pointing at the production database.
 
 With `NODE_ENV=production` the server trusts Render's proxy (so rate limiting sees the real client IP) and hides internal error details.
@@ -340,14 +342,14 @@ With `NODE_ENV=production` the server trusts Render's proxy (so rate limiting se
 
 1. Import the same repository as a new project.
 2. Settings: **Root Directory** `frontend`, **Framework Preset** Vite, **Build Command** `npm run build`, **Output Directory** `dist`.
-3. Environment variable: `VITE_API_URL=<BACKEND_URL>/api`.
+3. Environment variable: `VITE_API_URL=https://submission-review-backend.onrender.com/api`.
 4. Deploy. `frontend/vercel.json` rewrites every path to `index.html`, so refreshing `/contributor` or `/reviewer` works.
 
 **4. Connect the two**
 
-1. On Render, set `CLIENT_URL` to the Vercel URL, keeping localhost if you still develop locally: `http://localhost:5173,https://<your-app>.vercel.app`. Save; Render redeploys.
+1. On Render, set `CLIENT_URL` to the Vercel URL, keeping localhost if you still develop locally: `http://localhost:5173,https://submission-review-frontend.vercel.app`. Save; Render redeploys.
 2. If you change `VITE_API_URL` later, redeploy the frontend on Vercel, because the value is built into the bundle.
-3. Open `<FRONTEND_URL>`, log in as the reviewer and register a contributor to check the full flow.
+3. Open `https://submission-review-frontend.vercel.app`, log in as the reviewer and register a contributor to check the full flow.
 
 ## Testing checklist
 
@@ -380,6 +382,7 @@ These scenarios were verified manually in Chrome and through the API before rele
 | `feature/submissions` | Submission API, atomic resubmission limit, stale-review check, audit log |
 | `feature/frontend-setup` | React app, auth context, routing, login and register pages |
 | `feature/frontend-dashboards` | Contributor and reviewer dashboards |
+| `fix/cold-start-handling` | Longer request timeout, a clear message and a warm-up request for the backend's free-plan cold starts |
 | `docs/readme-deployment` | Deployment readiness and documentation |
 
 Each branch starts from `develop` and is merged back with `git merge --no-ff`, so every feature stays visible as its own group of commits in the history. `develop` is merged into `main` for a release.
