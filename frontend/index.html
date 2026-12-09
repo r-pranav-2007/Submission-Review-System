@@ -9,6 +9,21 @@
       content="Submission Review System: contributors submit entries, reviewers approve or reject them with comments, and each entry can be resubmitted at most twice."
     />
     <title>Submission Review System</title>
+    <!-- Sets the theme before the first paint, so the page never flashes the wrong one. -->
+    <script>
+      ;(function () {
+        var theme
+        try {
+          theme = localStorage.getItem('theme')
+        } catch (e) {
+          theme = null
+        }
+        if (theme !== 'light' && theme !== 'dark') {
+          theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+        }
+        document.documentElement.dataset.theme = theme
+      })()
+    </script>
   </head>
   <body>
     <div id="root"></div>
