@@ -5,8 +5,10 @@ import Field from '../components/Field.jsx'
 import PasswordInput from '../components/PasswordInput.jsx'
 import { useAuth } from '../context/useAuth.js'
 import { dashboardPath } from '../routes/paths.js'
+import { usePageTitle } from '../hooks/usePageTitle.js'
 
 export default function Login() {
+  usePageTitle('Sign in')
   const { login } = useAuth()
   const navigate = useNavigate()
   const [form, setForm] = useState({ email: '', password: '' })

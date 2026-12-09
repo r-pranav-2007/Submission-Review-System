@@ -16,8 +16,10 @@ import SubmissionForm from '../components/SubmissionForm.jsx'
 import { useAuth } from '../context/useAuth.js'
 import { useSubmissions } from '../hooks/useSubmissions.js'
 import { isFinalRejection, MAX_RESUBMISSIONS, STATUS_LABELS } from '../utils/submissions.js'
+import { usePageTitle } from '../hooks/usePageTitle.js'
 
 export default function ContributorDashboard() {
+  usePageTitle('My submissions')
   const { user } = useAuth()
   const [status, setStatus] = useState('')
   const { all, list, loading, error, hasData, reload } = useSubmissions(getMySubmissions, status)

@@ -13,6 +13,7 @@ import { useAuth } from '../context/useAuth.js'
 import { useSubmissions } from '../hooks/useSubmissions.js'
 import { formatDate } from '../utils/format.js'
 import { currentVersion, isFinalRejection, STATUS_LABELS } from '../utils/submissions.js'
+import { usePageTitle } from '../hooks/usePageTitle.js'
 
 const emptyMessage = (status) => {
   if (status === 'PENDING') return 'No pending submissions 🎉'
@@ -24,6 +25,7 @@ const STALE_MESSAGE = 'This submission changed since you loaded it. The list has
 const noop = () => {}
 
 export default function ReviewerDashboard() {
+  usePageTitle('Review submissions')
   const { user } = useAuth()
   const [status, setStatus] = useState('PENDING')
   const { all, list, loading, error, hasData, reload } = useSubmissions(getAllSubmissions, status)

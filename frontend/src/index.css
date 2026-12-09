@@ -824,4 +824,30 @@ textarea {
   .modal-body {
     padding: var(--space-3);
   }
+
+  .submission-card {
+    padding: var(--space-3);
+  }
+
+  .page-header > .button {
+    width: 100%;
+  }
+
+  .form-actions .button {
+    flex: 1 1 auto;
+  }
+
+  .details-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .details-grid dd {
+    margin-bottom: var(--space-1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation-duration: 2s;
+  }
 }

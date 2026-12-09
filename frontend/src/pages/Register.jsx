@@ -6,6 +6,7 @@ import PasswordInput from '../components/PasswordInput.jsx'
 import { useAuth } from '../context/useAuth.js'
 import { dashboardPath } from '../routes/paths.js'
 import { validateRegistration } from './registerValidation.js'
+import { usePageTitle } from '../hooks/usePageTitle.js'
 
 const EMPTY_FORM = {
   name: '',
@@ -17,6 +18,7 @@ const EMPTY_FORM = {
 }
 
 export default function Register() {
+  usePageTitle('Create an account')
   const { register } = useAuth()
   const navigate = useNavigate()
   const [form, setForm] = useState(EMPTY_FORM)
