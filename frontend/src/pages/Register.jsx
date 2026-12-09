@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { getErrorMessage } from '../api/axios.js'
+import AuthLayout from '../components/AuthLayout.jsx'
 import Field from '../components/Field.jsx'
 import PasswordInput from '../components/PasswordInput.jsx'
 import { useAuth } from '../context/useAuth.js'
@@ -67,8 +68,10 @@ export default function Register() {
   const inputProps = (name) => ({ id: name, name, value: form[name], onChange: handleChange })
 
   return (
-    <div className="card narrow">
-      <h1>Create an account</h1>
+    <AuthLayout
+      title="Create an account"
+      subtitle="Contributors can sign up right away. Reviewers need an invite code."
+    >
       {error && (
         <p className="alert" role="alert">
           {error}
@@ -105,6 +108,6 @@ export default function Register() {
       <p className="muted">
         Already registered? <Link to="/login">Sign in</Link>
       </p>
-    </div>
+    </AuthLayout>
   )
 }

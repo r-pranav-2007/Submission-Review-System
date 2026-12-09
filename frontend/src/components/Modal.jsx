@@ -1,3 +1,4 @@
+import { X } from 'lucide-react'
 import { useEffect, useId, useRef } from 'react'
 import { createPortal } from 'react-dom'
 
@@ -75,7 +76,7 @@ export default function Modal({ title, onClose, children }) {
         <div className="modal-header">
           <h2 id={titleId}>{title}</h2>
           <button type="button" className="modal-close" aria-label="Close dialog" onClick={onClose}>
-            ×
+            <X size={20} aria-hidden="true" />
           </button>
         </div>
         <div className="modal-body">{children}</div>

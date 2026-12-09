@@ -1,25 +1,44 @@
+import { Check, Eye, X } from 'lucide-react'
 import { useCallback, useState } from 'react'
+import { toast } from 'sonner'
 import { getAllSubmissions, getErrorMessage, reviewSubmission } from '../api/submissionApi.js'
 import Alert from '../components/Alert.jsx'
 import EmptyState from '../components/EmptyState.jsx'
 import FilterTabs from '../components/FilterTabs.jsx'
+import ListToolbar from '../components/ListToolbar.jsx'
 import Modal from '../components/Modal.jsx'
+import PageHeader from '../components/PageHeader.jsx'
+import ResultCount from '../components/ResultCount.jsx'
 import ReviewForm from '../components/ReviewForm.jsx'
-import Spinner from '../components/Spinner.jsx'
+import ResubmissionCounter from '../components/ResubmissionCounter.jsx'
+import { SkeletonTable } from '../components/Skeleton.jsx'
 import StatsBar from '../components/StatsBar.jsx'
 import StatusBadge from '../components/StatusBadge.jsx'
+import StatusDonut from '../components/StatusDonut.jsx'
 import SubmissionDetails from '../components/SubmissionDetails.jsx'
 import { useAuth } from '../context/useAuth.js'
+import { useListQuery } from '../hooks/useListQuery.js'
 import { useSubmissions } from '../hooks/useSubmissions.js'
-import { formatDate } from '../utils/format.js'
+import { formatDay, formatTime } from '../utils/format.js'
 import { currentVersion, isFinalRejection, STATUS_LABELS } from '../utils/submissions.js'
 import { usePageTitle } from '../hooks/usePageTitle.js'
 
-const emptyMessage = (status) => {
-  if (status === 'PENDING') return 'No pending submissions 🎉'
-  if (status) return `No ${STATUS_LABELS[status].toLowerCase()} submissions.`
-  return 'No submissions yet.'
+const emptyContent = (status) => {
+  if (status === 'PENDING') {
+    return { variant: 'done', title: 'All caught up', message: 'No submissions are waiting for review.' }
+  }
+  if (status) {
+    return {
+      variant: 'filter',
+      title: `No ${STATUS_LABELS[status].toLowerCase()} submissions`,
+      message: 'Try another filter, or view all submissions.',
+    }
+  }
+  return { variant: 'empty', title: 'No submissions yet', message: 'Entries from contributors will appear here.' }
 }
+
+const SEARCH_FIELDS = [(s) => s.title, (s) => s.contributor?.name, (s) => s.contributor?.email]
+const SORT_KEYS = ['newest', 'oldest', 'title', 'resubmitted']
 
 const STALE_MESSAGE = 'This submission changed since you loaded it. The list has been refreshed.'
 const noop = () => {}
@@ -29,21 +48,19 @@ export default function ReviewerDashboard() {
   const { user } = useAuth()
   const [status, setStatus] = useState('PENDING')
   const { all, list, loading, error, hasData, reload } = useSubmissions(getAllSubmissions, status)
+  const listQuery = useListQuery(list, SEARCH_FIELDS)
+  const { results, query, clearSearch } = listQuery
   const [viewing, setViewing] = useState(null)
   // null or { submission, decision }
   const [review, setReview] = useState(null)
   const [reviewing, setReviewing] = useState(false)
-  const [notice, setNotice] = useState(null)
   // No new action may start while a review is sending or the list is refreshing.
   const actionsDisabled = reviewing || loading
 
   const closeDetails = useCallback(() => setViewing(null), [])
   const closeReview = useCallback(() => setReview(null), [])
 
-  const openReview = (submission, decision) => {
-    setNotice(null)
-    setReview({ submission, decision })
-  }
+  const openReview = (submission, decision) => setReview({ submission, decision })
 
   const handleReview = async (comment) => {
     const { submission, decision } = review
@@ -60,24 +77,19 @@ export default function ReviewerDashboard() {
       if (!isFinalRejection(err)) throw err
       // Stale or already reviewed: say why and show what the backend now holds.
       setReview(null)
-      setNotice({
-        type: 'error',
-        text: err.response.status === 409 ? STALE_MESSAGE : getErrorMessage(err),
-      })
+      if (err.response.status === 409) toast.warning(STALE_MESSAGE)
+      else toast.error(getErrorMessage(err))
       reload()
       return
     }
     setReviewing(false)
     setReview(null)
-    setNotice({
-      type: 'success',
-      text: `"${submission.title}" was ${decision === 'APPROVED' ? 'approved' : 'rejected'}.`,
-    })
+    toast.success(`"${submission.title}" was ${decision === 'APPROVED' ? 'approved' : 'rejected'}.`)
     reload()
   }
 
   const renderTable = () => {
-    if (loading && !hasData) return <Spinner label="Loading submissions..." />
+    if (loading && !hasData) return <SkeletonTable />
     if (error) {
       return (
         <Alert>
@@ -88,7 +100,31 @@ export default function ReviewerDashboard() {
         </Alert>
       )
     }
-    if (list.length === 0) return <EmptyState message={emptyMessage(status)} />
+    if (list.length === 0) {
+      return (
+        <EmptyState {...emptyContent(status)}>
+          {status && (
+            <button type="button" className="button button-secondary" onClick={() => setStatus('')}>
+              View all submissions
+            </button>
+          )}
+        </EmptyState>
+      )
+    }
+
+    if (results.length === 0) {
+      return (
+        <EmptyState
+          variant="search"
+          title={`No results for “${query}”`}
+          message="Check the spelling, or search for another title, contributor name or email."
+        >
+          <button type="button" className="button button-secondary" onClick={clearSearch}>
+            Clear search
+          </button>
+        </EmptyState>
+      )
+    }
 
     return (
       <div className="table-wrap" aria-busy={loading}>
@@ -97,18 +133,24 @@ export default function ReviewerDashboard() {
             <tr>
               <th scope="col">Title</th>
               <th scope="col">Contributor</th>
-              <th scope="col">Version</th>
               <th scope="col">Status</th>
               <th scope="col">Submitted</th>
-              <th scope="col">Reviewed by</th>
               <th scope="col">Actions</th>
             </tr>
           </thead>
           <tbody>
-            {list.map((submission) => (
+            {results.map((submission) => (
               <tr key={submission.id}>
                 <td data-label="Title" className="cell-title">
-                  {submission.title}
+                  <span className="cell-title-text">{submission.title}</span>
+                  <span className="cell-title-meta">
+                    <span className="version-tag">v{currentVersion(submission)}</span>
+                    <ResubmissionCounter
+                      used={submission.resubmissionCount}
+                      max={submission.maxResubmissions}
+                      compact
+                    />
+                  </span>
                 </td>
                 <td data-label="Contributor">
                   {/* One wrapper, so name and email stay together in the value column on mobile. */}
@@ -117,12 +159,20 @@ export default function ReviewerDashboard() {
                     <span className="contributor-email">{submission.contributor?.email}</span>
                   </div>
                 </td>
-                <td data-label="Version">v{currentVersion(submission)}</td>
                 <td data-label="Status">
-                  <StatusBadge status={submission.status} />
+                  <div className="cell-status">
+                    <StatusBadge status={submission.status} />
+                    {submission.reviewedBy?.name && (
+                      <span className="reviewed-by">by {submission.reviewedBy.name}</span>
+                    )}
+                  </div>
                 </td>
-                <td data-label="Submitted">{formatDate(submission.createdAt)}</td>
-                <td data-label="Reviewed by">{submission.reviewedBy?.name ?? '—'}</td>
+                <td data-label="Submitted">
+                  <time dateTime={submission.createdAt} className="cell-date">
+                    <span>{formatDay(submission.createdAt)}</span>
+                    <span className="muted">{formatTime(submission.createdAt)}</span>
+                  </time>
+                </td>
                 <td data-label="Actions" className="cell-actions">
                   <div className="row-actions">
                     <button
@@ -130,6 +180,7 @@ export default function ReviewerDashboard() {
                       className="button button-secondary button-small"
                       onClick={() => setViewing(submission)}
                     >
+                      <Eye size={15} aria-hidden="true" />
                       View
                     </button>
                     {submission.status === 'PENDING' && (
@@ -140,6 +191,7 @@ export default function ReviewerDashboard() {
                           disabled={actionsDisabled}
                           onClick={() => openReview(submission, 'APPROVED')}
                         >
+                          <Check size={15} aria-hidden="true" />
                           Approve
                         </button>
                         <button
@@ -148,6 +200,7 @@ export default function ReviewerDashboard() {
                           disabled={actionsDisabled}
                           onClick={() => openReview(submission, 'REJECTED')}
                         >
+                          <X size={15} aria-hidden="true" />
                           Reject
                         </button>
                       </>
@@ -164,19 +217,23 @@ export default function ReviewerDashboard() {
 
   return (
     <section>
-      <div className="page-header">
-        <div>
-          <h1>Review submissions</h1>
-          <p className="muted">Welcome, {user.name}</p>
-        </div>
+      <PageHeader
+        title="Review submissions"
+        subtitle={`Welcome, ${user.name}. Approve or reject entries waiting for review.`}
+      />
+      <div className="overview">
+        <StatsBar submissions={all} />
+        <StatusDonut submissions={all} />
       </div>
-      {notice && (
-        <Alert type={notice.type} onDismiss={() => setNotice(null)}>
-          {notice.text}
-        </Alert>
-      )}
-      <StatsBar submissions={all} />
-      <FilterTabs value={status} onChange={setStatus} />
+      <div className="list-controls">
+        <FilterTabs value={status} onChange={setStatus} />
+        <ListToolbar
+          listQuery={listQuery}
+          placeholder="Search by title, name or email"
+          sortKeys={SORT_KEYS}
+        />
+      </div>
+      <ResultCount shown={results.length} total={list.length} visible={hasData && list.length > 0} />
       {renderTable()}
 
       {viewing && (

@@ -1,3 +1,4 @@
+import { Send } from 'lucide-react'
 import { useRef, useState } from 'react'
 import { getErrorMessage } from '../api/submissionApi.js'
 import { LIMITS, validateSubmission } from '../utils/submissionValidation.js'
@@ -89,6 +90,7 @@ export default function SubmissionForm({ mode = 'create', submission, onSubmit, 
           </button>
         )}
         <button type="submit" className="button" disabled={submitting}>
+          <Send size={16} aria-hidden="true" />
           {submitting
             ? isResubmit
               ? 'Resubmitting...'

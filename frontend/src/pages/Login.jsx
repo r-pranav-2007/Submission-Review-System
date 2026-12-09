@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { getErrorMessage } from '../api/axios.js'
+import AuthLayout from '../components/AuthLayout.jsx'
 import Field from '../components/Field.jsx'
 import PasswordInput from '../components/PasswordInput.jsx'
 import { useAuth } from '../context/useAuth.js'
@@ -33,8 +34,7 @@ export default function Login() {
   }
 
   return (
-    <div className="card narrow">
-      <h1>Sign in</h1>
+    <AuthLayout title="Sign in" subtitle="Welcome back. Sign in to continue to your dashboard.">
       {error && (
         <p className="alert" role="alert">
           {error}
@@ -69,6 +69,6 @@ export default function Login() {
       <p className="muted">
         New here? <Link to="/register">Create an account</Link>
       </p>
-    </div>
+    </AuthLayout>
   )
 }
