@@ -8,7 +8,7 @@ export default function PasswordInput(props) {
       <input {...props} type={visible ? 'text' : 'password'} />
       <button
         type="button"
-        className="button button-secondary"
+        className="button button-secondary password-toggle"
         aria-controls={props.id}
         aria-pressed={visible}
         onClick={() => setVisible((value) => !value)}
