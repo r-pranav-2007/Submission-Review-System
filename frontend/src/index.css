@@ -1730,3 +1730,169 @@ textarea {
     animation: none !important;
   }
 }
+
+/* Sign in and register */
+.auth-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  max-width: 1040px;
+  margin: 0 auto;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  animation: rise-in var(--duration-slow) var(--ease) both;
+}
+
+.auth-form-side {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-6) var(--space-5);
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 400px;
+  overflow-wrap: anywhere;
+}
+
+.auth-card h1 {
+  margin-bottom: var(--space-1);
+  font-size: 1.75rem;
+}
+
+.auth-subtitle {
+  margin: 0 0 var(--space-4);
+  color: var(--text-muted);
+}
+
+.auth-card .button[type='submit'] {
+  margin-top: var(--space-2);
+  padding-block: 0.65rem;
+}
+
+.auth-card > .muted {
+  margin: var(--space-4) 0 0;
+  text-align: center;
+}
+
+/* Fixed indigo in both themes; white text on it is at least 6.3:1. */
+.auth-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-3);
+  padding: var(--space-6) var(--space-5);
+  color: #fff;
+  background:
+    radial-gradient(circle at 85% 10%, rgb(255 255 255 / 14%), transparent 45%),
+    linear-gradient(150deg, #4f46e5 0%, #4338ca 50%, #312e81 100%);
+}
+
+.auth-panel h2 {
+  margin: 0;
+  font-size: 1.5rem;
+  letter-spacing: -0.02em;
+}
+
+.auth-panel ul {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.auth-panel li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: #e0e7ff;
+}
+
+.auth-panel li svg {
+  flex: 0 0 auto;
+  padding: 2px;
+  color: #312e81;
+  background: #c7d2fe;
+  border-radius: var(--radius-full);
+}
+
+.auth-art {
+  width: 100%;
+  max-width: 360px;
+  height: auto;
+  margin-bottom: var(--space-2);
+}
+
+.auth-art-pop {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pop-in 0.5s var(--ease) 0.3s both;
+}
+
+.auth-art-pop-2 {
+  animation-delay: 0.45s;
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+}
+
+/* Form controls */
+input,
+select,
+textarea {
+  padding: 0.55rem 0.75rem;
+  transition:
+    border-color var(--transition),
+    box-shadow var(--transition);
+}
+
+input:hover,
+select:hover,
+textarea:hover {
+  border-color: var(--text-muted);
+}
+
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  border-color: var(--primary);
+  /* Transparent, not none: it still shows in forced-colors mode. */
+  outline: 2px solid transparent;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--focus-ring) 35%, transparent);
+}
+
+.field label {
+  font-size: 0.875rem;
+}
+
+@media (max-width: 900px) {
+  .auth-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .auth-form-side {
+    padding: var(--space-5) var(--space-4);
+  }
+
+  .auth-panel {
+    padding: var(--space-4);
+  }
+
+  .auth-art {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .auth-form-side {
+    padding: var(--space-4) var(--space-3);
+  }
+}
