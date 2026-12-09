@@ -20,7 +20,7 @@ export default function PublicLayout({ children }) {
           <NavLink to="/login" className="button button-ghost">
             Sign in
           </NavLink>
-          <NavLink to="/register" className="button public-nav-cta">
+          <NavLink to="/register" className="button">
             Get started
           </NavLink>
         </nav>
