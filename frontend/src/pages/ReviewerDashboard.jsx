@@ -8,20 +8,30 @@ import FilterTabs from '../components/FilterTabs.jsx'
 import Modal from '../components/Modal.jsx'
 import PageHeader from '../components/PageHeader.jsx'
 import ReviewForm from '../components/ReviewForm.jsx'
-import Spinner from '../components/Spinner.jsx'
+import ResubmissionCounter from '../components/ResubmissionCounter.jsx'
+import { SkeletonTable } from '../components/Skeleton.jsx'
 import StatsBar from '../components/StatsBar.jsx'
 import StatusBadge from '../components/StatusBadge.jsx'
+import StatusDonut from '../components/StatusDonut.jsx'
 import SubmissionDetails from '../components/SubmissionDetails.jsx'
 import { useAuth } from '../context/useAuth.js'
 import { useSubmissions } from '../hooks/useSubmissions.js'
-import { formatDate } from '../utils/format.js'
+import { formatDay, formatTime } from '../utils/format.js'
 import { currentVersion, isFinalRejection, STATUS_LABELS } from '../utils/submissions.js'
 import { usePageTitle } from '../hooks/usePageTitle.js'
 
-const emptyMessage = (status) => {
-  if (status === 'PENDING') return 'No pending submissions 🎉'
-  if (status) return `No ${STATUS_LABELS[status].toLowerCase()} submissions.`
-  return 'No submissions yet.'
+const emptyContent = (status) => {
+  if (status === 'PENDING') {
+    return { variant: 'done', title: 'All caught up', message: 'No submissions are waiting for review.' }
+  }
+  if (status) {
+    return {
+      variant: 'filter',
+      title: `No ${STATUS_LABELS[status].toLowerCase()} submissions`,
+      message: 'Try another filter, or view all submissions.',
+    }
+  }
+  return { variant: 'empty', title: 'No submissions yet', message: 'Entries from contributors will appear here.' }
 }
 
 const STALE_MESSAGE = 'This submission changed since you loaded it. The list has been refreshed.'
@@ -71,7 +81,7 @@ export default function ReviewerDashboard() {
   }
 
   const renderTable = () => {
-    if (loading && !hasData) return <Spinner label="Loading submissions..." />
+    if (loading && !hasData) return <SkeletonTable />
     if (error) {
       return (
         <Alert>
@@ -82,7 +92,17 @@ export default function ReviewerDashboard() {
         </Alert>
       )
     }
-    if (list.length === 0) return <EmptyState message={emptyMessage(status)} />
+    if (list.length === 0) {
+      return (
+        <EmptyState {...emptyContent(status)}>
+          {status && (
+            <button type="button" className="button button-secondary" onClick={() => setStatus('')}>
+              View all submissions
+            </button>
+          )}
+        </EmptyState>
+      )
+    }
 
     return (
       <div className="table-wrap" aria-busy={loading}>
@@ -91,10 +111,8 @@ export default function ReviewerDashboard() {
             <tr>
               <th scope="col">Title</th>
               <th scope="col">Contributor</th>
-              <th scope="col">Version</th>
               <th scope="col">Status</th>
               <th scope="col">Submitted</th>
-              <th scope="col">Reviewed by</th>
               <th scope="col">Actions</th>
             </tr>
           </thead>
@@ -102,7 +120,15 @@ export default function ReviewerDashboard() {
             {list.map((submission) => (
               <tr key={submission.id}>
                 <td data-label="Title" className="cell-title">
-                  {submission.title}
+                  <span className="cell-title-text">{submission.title}</span>
+                  <span className="cell-title-meta">
+                    <span className="version-tag">v{currentVersion(submission)}</span>
+                    <ResubmissionCounter
+                      used={submission.resubmissionCount}
+                      max={submission.maxResubmissions}
+                      compact
+                    />
+                  </span>
                 </td>
                 <td data-label="Contributor">
                   {/* One wrapper, so name and email stay together in the value column on mobile. */}
@@ -111,12 +137,20 @@ export default function ReviewerDashboard() {
                     <span className="contributor-email">{submission.contributor?.email}</span>
                   </div>
                 </td>
-                <td data-label="Version">v{currentVersion(submission)}</td>
                 <td data-label="Status">
-                  <StatusBadge status={submission.status} />
+                  <div className="cell-status">
+                    <StatusBadge status={submission.status} />
+                    {submission.reviewedBy?.name && (
+                      <span className="reviewed-by">by {submission.reviewedBy.name}</span>
+                    )}
+                  </div>
                 </td>
-                <td data-label="Submitted">{formatDate(submission.createdAt)}</td>
-                <td data-label="Reviewed by">{submission.reviewedBy?.name ?? '—'}</td>
+                <td data-label="Submitted">
+                  <time dateTime={submission.createdAt} className="cell-date">
+                    <span>{formatDay(submission.createdAt)}</span>
+                    <span className="muted">{formatTime(submission.createdAt)}</span>
+                  </time>
+                </td>
                 <td data-label="Actions" className="cell-actions">
                   <div className="row-actions">
                     <button
@@ -165,7 +199,10 @@ export default function ReviewerDashboard() {
         title="Review submissions"
         subtitle={`Welcome, ${user.name}. Approve or reject entries waiting for review.`}
       />
-      <StatsBar submissions={all} />
+      <div className="overview">
+        <StatsBar submissions={all} />
+        <StatusDonut submissions={all} />
+      </div>
       <FilterTabs value={status} onChange={setStatus} />
       {renderTable()}
 

@@ -12,7 +12,7 @@ import EmptyState from '../components/EmptyState.jsx'
 import FilterTabs from '../components/FilterTabs.jsx'
 import Modal from '../components/Modal.jsx'
 import PageHeader from '../components/PageHeader.jsx'
-import Spinner from '../components/Spinner.jsx'
+import { SkeletonCards } from '../components/Skeleton.jsx'
 import StatsBar from '../components/StatsBar.jsx'
 import SubmissionCard from '../components/SubmissionCard.jsx'
 import SubmissionForm from '../components/SubmissionForm.jsx'
@@ -84,7 +84,7 @@ export default function ContributorDashboard() {
   }
 
   const renderList = () => {
-    if (loading && !hasData) return <Spinner label="Loading submissions..." />
+    if (loading && !hasData) return <SkeletonCards />
     if (error) {
       return (
         <Alert>
@@ -97,10 +97,23 @@ export default function ContributorDashboard() {
     }
     if (list.length === 0) {
       if (status) {
-        return <EmptyState message={`No ${STATUS_LABELS[status].toLowerCase()} submissions.`} />
+        return (
+          <EmptyState
+            variant="filter"
+            title={`No ${STATUS_LABELS[status].toLowerCase()} submissions`}
+            message="Try another filter, or show all your submissions."
+          >
+            <button type="button" className="button button-secondary" onClick={() => setStatus('')}>
+              Show all
+            </button>
+          </EmptyState>
+        )
       }
       return (
-        <EmptyState message="No submissions yet — create your first one">
+        <EmptyState
+          title="No submissions yet"
+          message="Create your first one — a reviewer will look at it and leave feedback."
+        >
           <button type="button" className="button" onClick={() => openDialog({ mode: 'create' })}>
             <Plus size={16} aria-hidden="true" />
             New submission

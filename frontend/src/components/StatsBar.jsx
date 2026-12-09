@@ -1,19 +1,36 @@
+import { CircleCheck, CircleX, Clock, Layers } from 'lucide-react'
+import { useCountUp } from '../hooks/useCountUp.js'
+
+function Stat({ id, label, value, icon: Icon }) {
+  const shown = useCountUp(value)
+  return (
+    <div className={`stat stat-${id}`}>
+      <span className="stat-icon">
+        <Icon size={18} aria-hidden="true" />
+      </span>
+      <dt>{label}</dt>
+      <dd>
+        {/* Screen readers get the final number, not every step of the count. */}
+        <span aria-hidden="true">{shown}</span>
+        <span className="sr-only">{value}</span>
+      </dd>
+    </div>
+  )
+}
+
 export default function StatsBar({ submissions }) {
   const count = (status) => submissions.filter((s) => s.status === status).length
   const stats = [
-    { key: 'total', label: 'Total', value: submissions.length },
-    { key: 'pending', label: 'Pending', value: count('PENDING') },
-    { key: 'approved', label: 'Approved', value: count('APPROVED') },
-    { key: 'rejected', label: 'Rejected', value: count('REJECTED') },
+    { id: 'total', label: 'Total', value: submissions.length, icon: Layers },
+    { id: 'pending', label: 'Pending', value: count('PENDING'), icon: Clock },
+    { id: 'approved', label: 'Approved', value: count('APPROVED'), icon: CircleCheck },
+    { id: 'rejected', label: 'Rejected', value: count('REJECTED'), icon: CircleX },
   ]
 
   return (
     <dl className="stats">
       {stats.map((stat) => (
-        <div key={stat.key} className={`stat stat-${stat.key}`}>
-          <dt>{stat.label}</dt>
-          <dd>{stat.value}</dd>
-        </div>
+        <Stat key={stat.id} {...stat} />
       ))}
     </dl>
   )

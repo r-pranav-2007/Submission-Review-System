@@ -5,7 +5,7 @@ import { currentVersion } from '../utils/submissions.js'
 import Alert from './Alert.jsx'
 import HistoryTimeline from './HistoryTimeline.jsx'
 import ResubmissionCounter from './ResubmissionCounter.jsx'
-import Spinner from './Spinner.jsx'
+import { SkeletonDetails } from './Skeleton.jsx'
 import StatusBadge from './StatusBadge.jsx'
 
 // Loads one submission fresh from the API, so the details are never stale.
@@ -27,7 +27,7 @@ export default function SubmissionDetails({ id }) {
   }, [id])
 
   if (state.error) return <Alert>{state.error}</Alert>
-  if (!state.submission) return <Spinner label="Loading details..." />
+  if (!state.submission) return <SkeletonDetails />
 
   const { submission } = state
   return (
