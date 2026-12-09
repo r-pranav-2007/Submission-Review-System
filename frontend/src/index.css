@@ -646,14 +646,21 @@ textarea {
 }
 
 .cell-title {
+  min-width: 12rem;
   font-weight: 600;
-  overflow-wrap: anywhere;
+  /* break-word, unlike anywhere, does not shrink the column to fit a narrow table. */
+  overflow-wrap: break-word;
 }
 
 .contributor-name,
 .contributor-email {
   display: block;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
+}
+
+.cell-actions {
+  width: 1%;
+  white-space: nowrap;
 }
 
 .contributor-email {
@@ -663,7 +670,7 @@ textarea {
 
 .row-actions {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   gap: var(--space-1);
 }
 
@@ -733,6 +740,28 @@ textarea {
     font-size: 0.8125rem;
     font-weight: 700;
     color: var(--color-muted);
+  }
+
+  .review-table .cell-title,
+  .review-table .cell-actions {
+    width: auto;
+    min-width: 0;
+  }
+
+  /* Grid items stretch by default; keep the badge a compact pill. */
+  .review-table .badge {
+    display: inline-flex;
+    width: auto;
+    justify-self: start;
+    align-self: start;
+  }
+
+  .contributor {
+    min-width: 0;
+  }
+
+  .review-table .row-actions {
+    flex-wrap: wrap;
   }
 }
 

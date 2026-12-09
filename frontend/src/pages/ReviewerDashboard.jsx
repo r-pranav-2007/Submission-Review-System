@@ -111,8 +111,11 @@ export default function ReviewerDashboard() {
                   {submission.title}
                 </td>
                 <td data-label="Contributor">
-                  <span className="contributor-name">{submission.contributor?.name ?? 'Unknown'}</span>
-                  <span className="contributor-email">{submission.contributor?.email}</span>
+                  {/* One wrapper, so name and email stay together in the value column on mobile. */}
+                  <div className="contributor">
+                    <span className="contributor-name">{submission.contributor?.name ?? 'Unknown'}</span>
+                    <span className="contributor-email">{submission.contributor?.email}</span>
+                  </div>
                 </td>
                 <td data-label="Version">v{currentVersion(submission)}</td>
                 <td data-label="Status">
@@ -120,7 +123,7 @@ export default function ReviewerDashboard() {
                 </td>
                 <td data-label="Submitted">{formatDate(submission.createdAt)}</td>
                 <td data-label="Reviewed by">{submission.reviewedBy?.name ?? '—'}</td>
-                <td data-label="Actions">
+                <td data-label="Actions" className="cell-actions">
                   <div className="row-actions">
                     <button
                       type="button"
