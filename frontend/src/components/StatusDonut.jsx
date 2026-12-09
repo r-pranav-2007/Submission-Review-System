@@ -65,11 +65,12 @@ export default function StatusDonut({ submissions }) {
         <ul className="donut-legend">
           {parts.map((part) => (
             <li key={part.status}>
-              <span className="legend-dot" style={{ background: part.color }} aria-hidden="true" />
-              <span className="legend-label">{part.label}</span>
-              <span className="legend-value">
-                {part.count} <span className="muted">({percent(part.count)}%)</span>
+              <span className="legend-name">
+                <span className="legend-dot" style={{ background: part.color }} aria-hidden="true" />
+                {part.label}
               </span>
+              <span className="legend-count">{part.count}</span>
+              <span className="legend-percent">{percent(part.count)}%</span>
             </li>
           ))}
         </ul>
