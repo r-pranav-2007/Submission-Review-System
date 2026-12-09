@@ -156,7 +156,7 @@ export default function ContributorDashboard() {
   }
 
   return (
-    <section>
+    <section className="dashboard">
       <PageHeader
         title="My submissions"
         subtitle={`Welcome back, ${user.name}. Track your entries and resubmit rejected ones.`}
@@ -167,16 +167,20 @@ export default function ContributorDashboard() {
           </button>
         }
       />
-      <StatsBar submissions={all} />
-      <div className="list-controls">
-        <FilterTabs value={status} onChange={setStatus} />
-        <ListToolbar
-          listQuery={listQuery}
-          placeholder="Search by title or category"
-          sortKeys={SORT_KEYS}
-        />
+      <div className="overview">
+        <StatsBar submissions={all} />
       </div>
-      <ResultCount shown={results.length} total={list.length} visible={hasData && list.length > 0} />
+      <div className="list-head">
+        <div className="list-controls">
+          <FilterTabs value={status} onChange={setStatus} />
+          <ListToolbar
+            listQuery={listQuery}
+            placeholder="Search by title or category"
+            sortKeys={SORT_KEYS}
+          />
+        </div>
+        <ResultCount shown={results.length} total={list.length} visible={hasData && list.length > 0} />
+      </div>
       {renderList()}
 
       {dialog?.mode === 'create' && (

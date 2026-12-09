@@ -216,7 +216,7 @@ export default function ReviewerDashboard() {
   }
 
   return (
-    <section>
+    <section className="dashboard">
       <PageHeader
         title="Review submissions"
         subtitle={`Welcome, ${user.name}. Approve or reject entries waiting for review.`}
@@ -225,15 +225,17 @@ export default function ReviewerDashboard() {
         <StatsBar submissions={all} />
         <StatusDonut submissions={all} />
       </div>
-      <div className="list-controls">
-        <FilterTabs value={status} onChange={setStatus} />
-        <ListToolbar
-          listQuery={listQuery}
-          placeholder="Search by title, name or email"
-          sortKeys={SORT_KEYS}
-        />
+      <div className="list-head">
+        <div className="list-controls">
+          <FilterTabs value={status} onChange={setStatus} />
+          <ListToolbar
+            listQuery={listQuery}
+            placeholder="Search by title, name or email"
+            sortKeys={SORT_KEYS}
+          />
+        </div>
+        <ResultCount shown={results.length} total={list.length} visible={hasData && list.length > 0} />
       </div>
-      <ResultCount shown={results.length} total={list.length} visible={hasData && list.length > 0} />
       {renderTable()}
 
       {viewing && (

@@ -1,4 +1,4 @@
-import { ArrowUpDown, Search, X } from 'lucide-react'
+import { ChevronDown, Search, X } from 'lucide-react'
 import { useId } from 'react'
 import { SORTS } from '../utils/listQuery.js'
 
@@ -36,11 +36,9 @@ export default function ListToolbar({ listQuery, placeholder, sortKeys }) {
           </button>
         )}
       </div>
-      <div className="sort-box">
-        <label htmlFor={sortId}>
-          <ArrowUpDown size={15} aria-hidden="true" />
-          <span>Sort</span>
-        </label>
+      {/* Reads as "Sort: Newest"; the label is the visible prefix inside the box. */}
+      <label className="sort-control" htmlFor={sortId}>
+        <span className="sort-label">Sort:</span>
         <select id={sortId} value={sort} onChange={(event) => setSort(event.target.value)}>
           {sortKeys.map((key) => (
             <option key={key} value={key}>
@@ -48,7 +46,8 @@ export default function ListToolbar({ listQuery, placeholder, sortKeys }) {
             </option>
           ))}
         </select>
-      </div>
+        <ChevronDown size={16} className="sort-chevron" aria-hidden="true" />
+      </label>
     </div>
   )
 }
