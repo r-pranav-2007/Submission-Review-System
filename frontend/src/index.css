@@ -24,7 +24,7 @@
   --focus-ring: #4f46e5;
 
   /* Brand gradient: indigo -> violet -> pink, kept for primary buttons, the
-     logo, the landing headline and the rule banner. --gradient-brand is for
+     logo and the landing headline. --gradient-brand is for
      large text. --gradient-action sits under white text, so its pink
      end is deeper (white on #ec4899 is only 3.5:1). */
   --brand-1: #4f46e5;
@@ -34,6 +34,10 @@
   --action-2: #7c3aed;
   --action-3: #db2777;
   --on-gradient: #ffffff;
+
+  /* The dark panel on the landing page */
+  --panel: #1e1b4b;
+  --panel-border: #1e1b4b;
   --gradient-brand: linear-gradient(110deg, var(--brand-1), var(--brand-2) 50%, var(--brand-3));
   --gradient-action: linear-gradient(110deg, var(--action-1), var(--action-2) 55%, var(--action-3));
 
@@ -130,6 +134,8 @@
   --brand-1: #818cf8;
   --brand-2: #a78bfa;
   --brand-3: #f472b6;
+  --panel: #1d1b4a;
+  --panel-border: #35336b;
   --action-1: #5b52ee;
   --action-2: #8344f0;
   --action-3: #db2777;
@@ -351,6 +357,170 @@ a {
   display: grid;
   min-height: 100vh;
   place-items: center;
+}
+
+/* Links to the landing page's sections, in its header */
+.section-nav {
+  display: flex;
+  gap: var(--space-4);
+  margin-inline: auto;
+}
+
+.section-nav a,
+.public-footer li a {
+  color: var(--text-muted);
+  text-decoration: none;
+  text-underline-offset: 0.25em;
+  border-radius: 2px;
+  transition: color var(--transition);
+}
+
+.section-nav a {
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+.section-nav a:hover,
+.public-footer li a:hover {
+  color: var(--primary-ink);
+  text-decoration: underline;
+}
+
+/* Footer (signed out) */
+.public-footer {
+  margin-top: var(--space-5);
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  background: color-mix(in srgb, var(--surface-2) 60%, var(--bg));
+  border-top: 1px solid var(--border);
+}
+
+.public-footer-inner {
+  max-width: calc(var(--content-max) + 2 * var(--page-gutter));
+  margin: 0 auto;
+  padding: 0 var(--page-gutter);
+}
+
+.footer-top {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr));
+  gap: var(--space-5);
+  padding: var(--space-6) 0;
+}
+
+.footer-brand p {
+  max-width: 22rem;
+  margin: var(--space-3) 0 0;
+}
+
+.footer-top .brand {
+  font-size: 1rem;
+}
+
+.footer-top h2 {
+  margin: 0 0 var(--space-3);
+  font-size: 0.875rem;
+  color: var(--text);
+  letter-spacing: 0;
+}
+
+.footer-top ul {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.public-footer li a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.api-status {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.api-status-dot {
+  --dot: var(--border-strong);
+
+  flex: 0 0 auto;
+  width: 0.5rem;
+  height: 0.5rem;
+  background: var(--dot);
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--dot) 22%, transparent);
+}
+
+.api-status-up .api-status-dot {
+  --dot: var(--chart-approved);
+}
+
+.api-status-waking .api-status-dot {
+  --dot: var(--warning);
+}
+
+.api-status-down .api-status-dot {
+  --dot: var(--chart-rejected);
+}
+
+.footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-4) 0;
+  font-size: 0.8125rem;
+  border-top: 1px solid var(--border);
+}
+
+.footer-bottom p {
+  margin: 0;
+}
+
+.footer-tech,
+.footer-tech ul {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.footer-tech li {
+  padding: 0.1rem 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+@media (max-width: 900px) {
+  .section-nav {
+    display: none;
+  }
+
+  .footer-top {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .footer-brand {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 640px) {
+  .footer-top {
+    grid-template-columns: minmax(0, 1fr);
+    padding: var(--space-5) 0;
+  }
 }
 
 /* App frame (signed in) */
@@ -2488,17 +2658,21 @@ textarea {
   color: var(--success);
 }
 
-/* A bold gradient banner; all its text is white on the action gradient. */
+/* The business rule: a deep indigo panel in both themes, with one faint glow
+   in the corner. Text on it is white, indigo or rose, at least 4.5:1. */
 .rule-card {
   display: grid;
-  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
   align-items: center;
-  gap: var(--space-5);
-  padding: var(--space-5);
-  color: var(--on-gradient);
-  background: var(--gradient-action);
-  border-radius: var(--radius-lg);
-  box-shadow: 0 24px 48px -20px color-mix(in srgb, var(--action-2) 70%, transparent);
+  gap: var(--space-6);
+  padding: var(--space-6);
+  color: #fff;
+  background:
+    radial-gradient(circle at 100% 0%, rgb(129 140 248 / 18%), transparent 26rem),
+    var(--panel);
+  border: 1px solid var(--panel-border);
+  border-radius: 20px;
+  box-shadow: var(--shadow-md);
 }
 
 .rule-badge {
@@ -2508,73 +2682,136 @@ textarea {
   margin-bottom: var(--space-3);
   padding: 0.35rem 0.85rem;
   font-size: 0.875rem;
-  font-weight: 700;
-  color: #5b21b6;
-  background: #fff;
+  font-weight: 600;
+  background: rgb(255 255 255 / 10%);
   border-radius: var(--radius-full);
 }
 
-.rule-text p {
+.rule-text > p {
+  max-width: 36rem;
   margin: var(--space-3) 0 0;
+  color: #c7d2fe;
 }
 
-.rule-versions {
-  display: grid;
+.proof-chips {
+  display: flex;
+  flex-wrap: wrap;
   gap: var(--space-2);
+  margin: var(--space-4) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.proof-chips li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.7rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: #e0e7ff;
+  border: 1px solid rgb(255 255 255 / 18%);
+  border-radius: var(--radius-sm);
+}
+
+.proof-chips svg {
+  color: #a5b4fc;
+}
+
+.version-timeline {
+  --marker: 2.5rem;
+
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-/* Dark glass, so white text gains contrast. */
-.rule-versions li {
+.version-timeline li {
+  position: relative;
   display: flex;
-  align-items: center;
   gap: var(--space-3);
-  padding: var(--space-2) var(--space-3);
-  font-weight: 600;
-  background: rgb(15 23 42 / 25%);
-  border: 1px solid rgb(255 255 255 / 25%);
-  border-radius: var(--radius-md);
+  padding-bottom: var(--space-4);
 }
 
-.rule-version {
-  display: inline-grid;
-  width: 2rem;
-  height: 2rem;
+.version-timeline li:last-child {
+  padding-bottom: 0;
+}
+
+/* The line from this marker down to the next; dashed before the blocked step. */
+.version-timeline li:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  top: calc(var(--marker) + 4px);
+  bottom: 4px;
+  left: calc(var(--marker) / 2 - 1px);
+  border-left: 2px solid rgb(165 180 252 / 60%);
+}
+
+.version-timeline li:nth-last-child(2)::before {
+  border-left-style: dashed;
+  border-left-color: #fda4af;
+}
+
+.version-marker {
+  display: grid;
+  flex: 0 0 auto;
+  width: var(--marker);
+  height: var(--marker);
   place-items: center;
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   font-weight: 700;
-  color: #5b21b6;
-  background: #fff;
-  border-radius: var(--radius-full);
+  color: #1e1b4b;
+  background: #a5b4fc;
+  border-radius: 50%;
 }
 
-.rule-versions .rule-blocked {
-  border-style: dashed;
+.is-blocked .version-marker {
+  color: #fff;
+  background: #f43f5e;
 }
 
-.rule-blocked .rule-version {
-  color: #be123c;
+.version-title,
+.version-note {
+  margin: 0;
 }
 
-.landing-footer {
+.version-title {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: var(--space-2);
-  padding: var(--space-4) 0 var(--space-2);
-  font-size: 0.875rem;
-  color: var(--text-muted);
-  border-top: 1px solid var(--border);
+  gap: 0 var(--space-2);
+  font-weight: 600;
+  line-height: 1.4;
 }
 
-.landing-footer a {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-1);
-  font-weight: 600;
+.version-note {
+  font-size: 0.875rem;
+  line-height: 1.4;
+  color: #c7d2fe;
+}
+
+.is-blocked :is(.version-title, .version-note) {
+  color: #fecdd3;
+}
+
+.version-tag-blocked {
+  padding: 0.05rem 0.45rem;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  background: rgb(244 63 94 / 25%);
+  border-radius: var(--radius-sm);
+}
+
+/* Link targets: they stop below the sticky header. Focus moves here from an
+   anchor link, so it needs no ring. */
+.landing [tabindex='-1'] {
+  scroll-margin-top: 6rem;
+}
+
+.landing [tabindex='-1']:focus {
+  outline: none;
 }
 
 /* Scroll reveal */
@@ -2613,7 +2850,8 @@ textarea {
   }
 
   .rule-card {
-    padding: var(--space-4);
+    gap: var(--space-5);
+    padding: var(--space-5);
   }
 
   .hero-visual {
@@ -2638,6 +2876,10 @@ textarea {
 
   .blob {
     opacity: 0.07;
+  }
+
+  .rule-card {
+    padding: var(--space-5) var(--space-4);
   }
 
   .hero-chip {

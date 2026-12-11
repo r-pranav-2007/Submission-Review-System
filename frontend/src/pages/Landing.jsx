@@ -2,20 +2,22 @@ import {
   ArrowRight,
   Check,
   ClipboardCheck,
-  ExternalLink,
+  Database,
   FilePen,
+  GitCompareArrows,
   Lock,
   RotateCcw,
+  ScrollText,
   ShieldCheck,
   UserRound,
 } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import HeroIllustration from '../components/illustrations/HeroIllustration.jsx'
 import Reveal from '../components/Reveal.jsx'
+import { useHashScroll } from '../hooks/useHashScroll.js'
 import { usePageTitle } from '../hooks/usePageTitle.js'
+import { SECTIONS } from '../utils/sections.js'
 import { MAX_RESUBMISSIONS } from '../utils/submissions.js'
-
-const REPO_URL = 'https://github.com/r-pranav-2007/Submission-Review-System'
 
 const STEPS = [
   {
@@ -62,8 +64,22 @@ const ROLES = [
   },
 ]
 
+const VERSIONS = [
+  { label: 'v1', title: 'Original', note: 'Submitted' },
+  { label: 'v2', title: 'Resubmission 1', note: 'After rejection' },
+  { label: 'v3', title: 'Resubmission 2', note: 'Last allowed' },
+  { title: '4th attempt', note: 'Blocked by the server (400)', blocked: true },
+]
+
+const PROOFS = [
+  { icon: Database, text: 'Atomic database update' },
+  { icon: ScrollText, text: 'Audit-logged attempts' },
+  { icon: GitCompareArrows, text: '409 on conflicts' },
+]
+
 export default function Landing() {
   usePageTitle()
+  useHashScroll()
 
   return (
     <div className="landing">
@@ -73,7 +89,7 @@ export default function Landing() {
         <span className="blob blob-3" />
       </div>
 
-      <section className="hero" aria-labelledby="hero-title">
+      <section id={SECTIONS.features.id} tabIndex={-1} className="hero" aria-labelledby="hero-title">
         <div className="hero-text">
           <p className="eyebrow">Submission review, made simple</p>
           <h1 id="hero-title">
@@ -107,7 +123,7 @@ export default function Landing() {
         </div>
       </section>
 
-      <section className="landing-section" aria-labelledby="how-title">
+      <section id={SECTIONS.how.id} tabIndex={-1} className="landing-section" aria-labelledby="how-title">
         <Reveal className="section-head">
           <p className="eyebrow">How it works</p>
           <h2 id="how-title">Three steps from draft to decision</h2>
@@ -129,7 +145,7 @@ export default function Landing() {
         </ol>
       </section>
 
-      <section className="landing-section" aria-labelledby="roles-title">
+      <section id={SECTIONS.roles.id} tabIndex={-1} className="landing-section" aria-labelledby="roles-title">
         <Reveal className="section-head">
           <p className="eyebrow">Roles</p>
           <h2 id="roles-title">Two roles, clear permissions</h2>
@@ -159,7 +175,13 @@ export default function Landing() {
         </div>
       </section>
 
-      <Reveal as="section" className="rule-card" aria-labelledby="rule-title">
+      <Reveal
+        as="section"
+        id={SECTIONS.rule.id}
+        tabIndex={-1}
+        className="rule-card"
+        aria-labelledby="rule-title"
+      >
         <div className="rule-text">
           <span className="rule-badge">
             <Lock size={15} aria-hidden="true" />
@@ -170,34 +192,37 @@ export default function Landing() {
             The limit is checked inside a single atomic database update, so it holds even when two
             requests arrive at the same moment. Blocked attempts are written to the audit log.
           </p>
+          <ul className="proof-chips">
+            {PROOFS.map((proof) => (
+              <li key={proof.text}>
+                <proof.icon size={15} aria-hidden="true" />
+                {proof.text}
+              </li>
+            ))}
+          </ul>
         </div>
-        <ol className="rule-versions" aria-label="Versions of one entry">
-          <li>
-            <span className="rule-version">v1</span>Original
-          </li>
-          <li>
-            <span className="rule-version">v2</span>Resubmission 1
-          </li>
-          <li>
-            <span className="rule-version">v3</span>Resubmission 2
-          </li>
-          <li className="rule-blocked">
-            <span className="rule-version">
-              <Lock size={14} aria-hidden="true" />
-            </span>
-            Blocked
-          </li>
+        <ol className="version-timeline" aria-label="Versions of one entry">
+          {VERSIONS.map((version, index) => (
+            <Reveal
+              as="li"
+              key={version.title}
+              className={version.blocked ? 'is-blocked' : ''}
+              delay={index * 180}
+            >
+              <span className="version-marker">
+                {version.blocked ? <Lock size={16} aria-hidden="true" /> : version.label}
+              </span>
+              <div>
+                <p className="version-title">
+                  {version.title}
+                  {version.blocked && <span className="version-tag-blocked">Blocked</span>}
+                </p>
+                <p className="version-note">{version.note}</p>
+              </div>
+            </Reveal>
+          ))}
         </ol>
       </Reveal>
-
-      <footer className="landing-footer">
-        <span>Submission Review Management System</span>
-        <a href={REPO_URL} target="_blank" rel="noreferrer">
-          Source on GitHub
-          <ExternalLink size={14} aria-hidden="true" />
-          <span className="sr-only">(opens in a new tab)</span>
-        </a>
-      </footer>
     </div>
   )
 }
