@@ -2,6 +2,7 @@ import {
   ArrowRight,
   Check,
   ClipboardCheck,
+  Clock,
   ExternalLink,
   FilePen,
   Lock,
@@ -67,26 +68,44 @@ export default function Landing() {
 
   return (
     <div className="landing">
+      <div className="hero-bg" aria-hidden="true">
+        <span className="blob blob-1" />
+        <span className="blob blob-2" />
+        <span className="blob blob-3" />
+      </div>
+
       <section className="hero" aria-labelledby="hero-title">
         <div className="hero-text">
           <p className="eyebrow">Submission review, made simple</p>
-          <h1 id="hero-title">Submit, review, and track — with clear rules.</h1>
+          <h1 id="hero-title">Submit, review, and track — <span className="gradient-text">with clear rules.</span></h1>
           <p className="hero-subtitle">
             Contributors submit their work, reviewers approve or reject it with feedback, and every
             rejected entry can be improved and sent again. Every version and every decision is kept.
           </p>
           <div className="hero-actions">
-            <Link to="/register" className="button button-large">
+            <Link to="/register" className="button button-large button-cta">
               Get started
               <ArrowRight size={18} aria-hidden="true" />
             </Link>
-            <Link to="/login" className="button button-secondary button-large">
+            <Link to="/login" className="button button-glass button-large">
               Sign in
             </Link>
           </div>
         </div>
         <div className="hero-visual">
           <HeroIllustration />
+          {/* Decorative previews of the app's own status labels. */}
+          <div aria-hidden="true">
+            <span className="hero-chip hero-chip-approved">
+              <Check size={15} strokeWidth={3} /> Approved
+            </span>
+            <span className="hero-chip hero-chip-resubmitted">
+              <RotateCcw size={15} strokeWidth={2.5} /> Resubmitted 1/{MAX_RESUBMISSIONS}
+            </span>
+            <span className="hero-chip hero-chip-pending">
+              <Clock size={15} strokeWidth={2.5} /> Pending review
+            </span>
+          </div>
         </div>
       </section>
 
@@ -98,11 +117,14 @@ export default function Landing() {
         <ol className="steps">
           {STEPS.map((step, index) => (
             <Reveal as="li" key={step.title} className="step" delay={index * 100}>
-              <span className="step-icon">
-                <step.icon size={22} aria-hidden="true" />
+              <span className="step-number">
+                <span className="sr-only">Step </span>
+                {index + 1}
               </span>
-              <span className="step-number">Step {index + 1}</span>
-              <h3>{step.title}</h3>
+              <h3>
+                <step.icon size={20} aria-hidden="true" />
+                {step.title}
+              </h3>
               <p>{step.text}</p>
             </Reveal>
           ))}
@@ -141,8 +163,9 @@ export default function Landing() {
 
       <Reveal as="section" className="rule-card" aria-labelledby="rule-title">
         <div className="rule-text">
-          <span className="rule-icon">
-            <Lock size={22} aria-hidden="true" />
+          <span className="rule-badge">
+            <Lock size={15} aria-hidden="true" />
+            {MAX_RESUBMISSIONS} resubmissions max
           </span>
           <h2 id="rule-title">Up to {MAX_RESUBMISSIONS} resubmissions per entry, enforced on the server</h2>
           <p>
