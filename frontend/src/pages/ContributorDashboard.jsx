@@ -10,6 +10,7 @@ import {
 import Alert from '../components/Alert.jsx'
 import EmptyState from '../components/EmptyState.jsx'
 import FilterTabs from '../components/FilterTabs.jsx'
+import Greeting from '../components/Greeting.jsx'
 import ListToolbar from '../components/ListToolbar.jsx'
 import Modal from '../components/Modal.jsx'
 import PageHeader from '../components/PageHeader.jsx'
@@ -158,8 +159,13 @@ export default function ContributorDashboard() {
   return (
     <section className="dashboard">
       <PageHeader
-        title={<>My <span className="gradient-text">submissions</span></>}
-        subtitle={`Welcome back, ${user.name}. Track your entries and resubmit rejected ones.`}
+        title={<Greeting name={user.name} />}
+        subtitle={
+          <>
+            <strong className="page-name">My submissions.</strong> Track your entries and resubmit
+            rejected ones.
+          </>
+        }
         actions={
           <button type="button" className="button" onClick={() => openDialog({ mode: 'create' })}>
             <Plus size={16} aria-hidden="true" />

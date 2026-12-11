@@ -391,7 +391,11 @@ a {
   height: 100vh;
   padding: var(--page-gutter) var(--space-3) var(--space-3);
   overflow-y: auto;
-  background: var(--surface);
+  /* A gradient line and a soft tint at the top. */
+  background:
+    var(--gradient-brand) top / 100% 3px no-repeat,
+    linear-gradient(color-mix(in srgb, var(--brand-2) 12%, transparent), transparent 14rem),
+    var(--surface);
   border-right: 1px solid var(--border);
 }
 
@@ -429,8 +433,9 @@ a {
 
 .sidebar-link.active {
   font-weight: 600;
-  color: var(--primary-ink);
-  background: var(--primary-soft);
+  color: var(--on-gradient);
+  background: var(--gradient-action);
+  box-shadow: 0 8px 18px -8px color-mix(in srgb, var(--action-2) 75%, transparent);
 }
 
 .sidebar-foot {
@@ -468,8 +473,8 @@ a {
   place-items: center;
   font-size: 0.8125rem;
   font-weight: 700;
-  color: var(--primary-ink);
-  background: var(--primary-soft);
+  color: var(--on-gradient);
+  background: var(--gradient-action);
   border-radius: var(--radius-full);
 }
 
@@ -724,16 +729,23 @@ textarea {
     background-color var(--transition),
     border-color var(--transition),
     color var(--transition),
-    box-shadow var(--transition);
-  color: var(--on-primary);
-  background: var(--primary);
-  border: 1px solid var(--primary);
+    box-shadow var(--transition),
+    transform var(--duration-fast) var(--ease);
+  --glow: color-mix(in srgb, var(--action-2) 65%, transparent);
+
+  color: var(--on-gradient);
+  background: var(--gradient-action) border-box;
+  border: 1px solid transparent;
   border-radius: var(--radius-sm);
   cursor: pointer;
 }
 
 .button:hover:not(:disabled) {
-  background: var(--primary-hover);
+  box-shadow: 0 6px 20px -4px var(--glow);
+}
+
+.button:active:not(:disabled) {
+  transform: scale(0.97);
 }
 
 .button:disabled {
@@ -742,6 +754,8 @@ textarea {
 }
 
 .button-secondary {
+  --glow: transparent;
+
   color: var(--primary-ink);
   background: var(--surface);
   border-color: var(--border-strong);
@@ -752,6 +766,8 @@ textarea {
 }
 
 .button-ghost {
+  --glow: transparent;
+
   color: var(--text);
   background: transparent;
   border-color: transparent;
@@ -818,7 +834,7 @@ textarea {
   flex: 0 0 auto;
   align-items: center;
   gap: 0.3rem;
-  padding: 0.125rem var(--space-2);
+  padding: 0.2rem 0.6rem;
   font-size: 0.75rem;
   font-weight: 600;
   line-height: 1.4;
@@ -834,21 +850,18 @@ textarea {
 }
 
 .badge-pending {
-  color: var(--warning-ink);
-  background: var(--warning-soft);
-  border-color: color-mix(in srgb, currentcolor 25%, transparent);
+  color: var(--badge-pending-ink);
+  background: var(--badge-pending);
 }
 
 .badge-approved {
-  color: var(--success-ink);
-  background: var(--success-soft);
-  border-color: color-mix(in srgb, currentcolor 25%, transparent);
+  color: var(--badge-approved-ink);
+  background: var(--badge-approved);
 }
 
 .badge-rejected {
-  color: var(--danger-ink);
-  background: var(--danger-soft);
-  border-color: color-mix(in srgb, currentcolor 25%, transparent);
+  color: var(--badge-rejected-ink);
+  background: var(--badge-rejected);
 }
 
 /* Dashboard building blocks */
@@ -884,8 +897,12 @@ textarea {
   column-gap: 0.75rem;
   align-items: center;
   padding: var(--card-padding);
-  background: var(--surface);
-  border: 1px solid var(--border);
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--stat-color) 18%, var(--surface)),
+    color-mix(in srgb, var(--stat-color) 4%, var(--surface))
+  );
+  border: 1px solid color-mix(in srgb, var(--stat-color) 28%, var(--border));
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-sm);
   transition:
@@ -895,20 +912,21 @@ textarea {
 }
 
 .stat:hover {
-  border-color: color-mix(in srgb, var(--stat-color) 35%, var(--border));
-  box-shadow: var(--shadow-md);
-  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--stat-color) 55%, var(--border));
+  box-shadow: 0 14px 30px -14px color-mix(in srgb, var(--stat-color) 65%, transparent);
+  transform: translateY(-3px);
 }
 
 .stat-icon {
   display: inline-grid;
   grid-row: span 2;
-  width: 2.5rem;
-  height: 2.5rem;
+  width: 2.75rem;
+  height: 2.75rem;
   place-items: center;
-  color: var(--stat-color);
-  background: color-mix(in srgb, var(--stat-color) 12%, transparent);
-  border-radius: var(--radius-sm);
+  color: var(--on-solid);
+  background: var(--stat-color);
+  border-radius: 50%;
+  box-shadow: 0 6px 14px -6px var(--stat-color);
 }
 
 .stat dt {
@@ -919,6 +937,7 @@ textarea {
 
 .stat dd {
   margin: 0;
+  font-family: var(--font-display);
   font-size: 1.625rem;
   font-weight: 700;
   line-height: 1.2;
@@ -927,15 +946,15 @@ textarea {
 }
 
 .stat-pending {
-  --stat-color: var(--warning);
+  --stat-color: var(--chart-pending);
 }
 
 .stat-approved {
-  --stat-color: var(--success);
+  --stat-color: var(--chart-approved);
 }
 
 .stat-rejected {
-  --stat-color: var(--danger);
+  --stat-color: var(--chart-rejected);
 }
 
 /* Status donut */
@@ -967,13 +986,22 @@ textarea {
 
 .donut-total {
   font-size: 1.5rem;
-  font-weight: 700;
-  fill: var(--text);
+  font-family: var(--font-display);
+  font-weight: 800;
 }
 
 .donut-caption {
   font-size: 0.6875rem;
   fill: var(--text-muted);
+}
+
+.donut-card {
+  transition: box-shadow var(--transition), border-color var(--transition);
+}
+
+.donut-card:hover {
+  border-color: color-mix(in srgb, var(--brand-2) 40%, var(--border));
+  box-shadow: 0 14px 30px -16px color-mix(in srgb, var(--brand-2) 55%, transparent);
 }
 
 @keyframes donut-in {
@@ -1078,7 +1106,7 @@ textarea {
 }
 
 .filter-tab[aria-pressed='true'] {
-  color: var(--text);
+  color: var(--primary-ink);
   background: var(--surface);
   box-shadow: var(--shadow-sm);
 }
@@ -1119,14 +1147,14 @@ textarea {
   transition: background-color var(--duration-slow) var(--ease);
 }
 
+/* Green to amber, then amber to rose on the last one. */
 .counter-segment.is-used {
-  background: var(--primary);
-  border-color: var(--primary);
+  background: linear-gradient(90deg, var(--chart-approved), var(--chart-pending)) border-box;
+  border-color: transparent;
 }
 
-.counter-at-limit .counter-segment.is-used {
-  background: var(--danger);
-  border-color: var(--danger);
+.counter-segment.is-used:last-child {
+  background-image: linear-gradient(90deg, var(--chart-pending), var(--chart-rejected));
 }
 
 .counter-compact {
@@ -1159,7 +1187,7 @@ textarea {
 }
 
 .empty-art {
-  width: 8.75rem;
+  width: 10rem;
   height: auto;
   margin: var(--space-4) 0 var(--space-3);
 }
@@ -1463,6 +1491,11 @@ textarea {
   color: var(--text-muted);
 }
 
+.page-name {
+  font-weight: 600;
+  color: var(--violet-ink);
+}
+
 .page-header-actions {
   display: flex;
   flex-wrap: wrap;
@@ -1517,9 +1550,9 @@ textarea {
 }
 
 .submission-card:hover {
-  border-color: var(--border-strong);
-  box-shadow: var(--shadow-md);
-  transform: translateY(-1px);
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+  box-shadow: 0 14px 30px -16px color-mix(in srgb, var(--accent) 60%, transparent);
+  transform: translateY(-2px);
 }
 
 .submission-card-head {
@@ -1741,6 +1774,8 @@ textarea {
 }
 
 .button-approve {
+  --glow: color-mix(in srgb, var(--success-solid) 70%, transparent);
+
   color: var(--on-solid);
   background: var(--success-solid);
   border-color: var(--success-solid);
@@ -1752,6 +1787,8 @@ textarea {
 }
 
 .button-reject {
+  --glow: color-mix(in srgb, var(--danger-solid) 70%, transparent);
+
   color: var(--on-solid);
   background: var(--danger-solid);
   border-color: var(--danger-solid);
@@ -2012,27 +2049,25 @@ textarea {
   border-radius: var(--radius-full);
 }
 
-/* Gradient button with a glow and a slight lift */
+/* The main call to action: a resting glow and a slight lift */
 .button-cta {
-  color: var(--on-gradient);
-  background: var(--gradient-action) border-box;
-  border-color: transparent;
   box-shadow: 0 8px 20px -8px color-mix(in srgb, var(--action-2) 70%, transparent);
-  transition:
-    transform var(--transition),
-    box-shadow var(--transition),
-    filter var(--transition);
 }
 
 .button-cta:hover:not(:disabled) {
-  background: var(--gradient-action) border-box;
   box-shadow:
     0 12px 28px -8px color-mix(in srgb, var(--action-2) 75%, transparent),
     0 0 24px -4px color-mix(in srgb, var(--brand-3) 60%, transparent);
   transform: translateY(-2px);
 }
 
+.button-cta:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
 .button-glass {
+  --glow: transparent;
+
   color: var(--text);
   background: color-mix(in srgb, var(--surface) 65%, transparent);
   border-color: var(--border-strong);

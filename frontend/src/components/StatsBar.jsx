@@ -6,7 +6,7 @@ function Stat({ id, label, value, icon: Icon }) {
   return (
     <div className={`stat stat-${id}`}>
       <span className="stat-icon">
-        <Icon size={18} aria-hidden="true" />
+        <Icon size={20} aria-hidden="true" />
       </span>
       <dt>{label}</dt>
       <dd>

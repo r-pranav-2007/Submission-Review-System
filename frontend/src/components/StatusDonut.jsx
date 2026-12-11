@@ -1,7 +1,7 @@
 const SEGMENTS = [
-  { status: 'PENDING', label: 'Pending', color: 'var(--warning)' },
-  { status: 'APPROVED', label: 'Approved', color: 'var(--success)' },
-  { status: 'REJECTED', label: 'Rejected', color: 'var(--danger)' },
+  { status: 'PENDING', label: 'Pending', color: 'var(--chart-pending)' },
+  { status: 'APPROVED', label: 'Approved', color: 'var(--chart-approved)' },
+  { status: 'REJECTED', label: 'Rejected', color: 'var(--chart-rejected)' },
 ]
 
 const RADIUS = 46
@@ -36,6 +36,13 @@ export default function StatusDonut({ submissions }) {
         role="img"
         aria-label={total ? `Status breakdown of ${total} submissions: ${summary}` : 'No submissions yet'}
       >
+        <defs>
+          <linearGradient id="donut-brand" x1="0" y1="0" x2="1" y2="0.4">
+            <stop offset="0" stopColor="var(--brand-1)" />
+            <stop offset="0.5" stopColor="var(--brand-2)" />
+            <stop offset="1" stopColor="var(--brand-3)" />
+          </linearGradient>
+        </defs>
         <circle cx="60" cy="60" r={RADIUS} fill="none" stroke="var(--surface-2)" strokeWidth="14" />
         <g transform="rotate(-90 60 60)">
           {arcs.map((arc) => (
@@ -53,7 +60,7 @@ export default function StatusDonut({ submissions }) {
             />
           ))}
         </g>
-        <text x="60" y="58" textAnchor="middle" className="donut-total">
+        <text x="60" y="58" textAnchor="middle" className="donut-total" fill="url(#donut-brand)">
           {total}
         </text>
         <text x="60" y="75" textAnchor="middle" className="donut-caption">
