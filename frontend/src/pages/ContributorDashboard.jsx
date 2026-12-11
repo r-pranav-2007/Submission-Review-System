@@ -1,4 +1,6 @@
+import { Plus, RotateCcw } from 'lucide-react'
 import { useCallback, useState } from 'react'
+import { toast } from 'sonner'
 import {
   createSubmission,
   getErrorMessage,
@@ -8,36 +10,40 @@ import {
 import Alert from '../components/Alert.jsx'
 import EmptyState from '../components/EmptyState.jsx'
 import FilterTabs from '../components/FilterTabs.jsx'
+import ListToolbar from '../components/ListToolbar.jsx'
 import Modal from '../components/Modal.jsx'
-import Spinner from '../components/Spinner.jsx'
+import PageHeader from '../components/PageHeader.jsx'
+import ResultCount from '../components/ResultCount.jsx'
+import { SkeletonCards } from '../components/Skeleton.jsx'
 import StatsBar from '../components/StatsBar.jsx'
 import SubmissionCard from '../components/SubmissionCard.jsx'
 import SubmissionForm from '../components/SubmissionForm.jsx'
 import { useAuth } from '../context/useAuth.js'
+import { useListQuery } from '../hooks/useListQuery.js'
 import { useSubmissions } from '../hooks/useSubmissions.js'
 import { isFinalRejection, MAX_RESUBMISSIONS, STATUS_LABELS } from '../utils/submissions.js'
 import { usePageTitle } from '../hooks/usePageTitle.js'
+
+const SEARCH_FIELDS = [(s) => s.title, (s) => s.category]
+const SORT_KEYS = ['newest', 'oldest', 'title', 'updated']
 
 export default function ContributorDashboard() {
   usePageTitle('My submissions')
   const { user } = useAuth()
   const [status, setStatus] = useState('')
   const { all, list, loading, error, hasData, reload } = useSubmissions(getMySubmissions, status)
+  const listQuery = useListQuery(list, SEARCH_FIELDS)
+  const { results, query, clearSearch } = listQuery
   // null, { mode: 'create' } or { mode: 'resubmit', submission }
   const [dialog, setDialog] = useState(null)
-  const [notice, setNotice] = useState(null)
 
   const closeDialog = useCallback(() => setDialog(null), [])
-
-  const openDialog = (next) => {
-    setNotice(null)
-    setDialog(next)
-  }
+  const openDialog = setDialog
 
   const handleCreate = async (data) => {
     await createSubmission(data)
     setDialog(null)
-    setNotice({ type: 'success', text: 'Submission created. It is now waiting for review.' })
+    toast.success('Submission created', { description: 'It is now waiting for review.' })
     reload()
   }
 
@@ -48,12 +54,14 @@ export default function ContributorDashboard() {
       if (!isFinalRejection(err)) throw err
       // The submission changed or hit the limit: show why and load its real state.
       setDialog(null)
-      setNotice({ type: 'error', text: getErrorMessage(err) })
+      const message = getErrorMessage(err)
+      if (err.response.status === 409) toast.warning(message)
+      else toast.error(message)
       reload()
       return
     }
     setDialog(null)
-    setNotice({ type: 'success', text: 'Submission resubmitted. It is now waiting for review.' })
+    toast.success('Submission resubmitted', { description: 'It is now waiting for review.' })
     reload()
   }
 
@@ -66,6 +74,7 @@ export default function ContributorDashboard() {
             className="button"
             onClick={() => openDialog({ mode: 'resubmit', submission })}
           >
+            <RotateCcw size={16} aria-hidden="true" />
             Resubmit
           </button>
         </div>
@@ -83,7 +92,7 @@ export default function ContributorDashboard() {
   }
 
   const renderList = () => {
-    if (loading && !hasData) return <Spinner label="Loading submissions..." />
+    if (loading && !hasData) return <SkeletonCards />
     if (error) {
       return (
         <Alert>
@@ -96,19 +105,46 @@ export default function ContributorDashboard() {
     }
     if (list.length === 0) {
       if (status) {
-        return <EmptyState message={`No ${STATUS_LABELS[status].toLowerCase()} submissions.`} />
+        return (
+          <EmptyState
+            variant="filter"
+            title={`No ${STATUS_LABELS[status].toLowerCase()} submissions`}
+            message="Try another filter, or show all your submissions."
+          >
+            <button type="button" className="button button-secondary" onClick={() => setStatus('')}>
+              Show all
+            </button>
+          </EmptyState>
+        )
       }
       return (
-        <EmptyState message="No submissions yet — create your first one">
+        <EmptyState
+          title="No submissions yet"
+          message="Create your first one — a reviewer will look at it and leave feedback."
+        >
           <button type="button" className="button" onClick={() => openDialog({ mode: 'create' })}>
+            <Plus size={16} aria-hidden="true" />
             New submission
+          </button>
+        </EmptyState>
+      )
+    }
+    if (results.length === 0) {
+      return (
+        <EmptyState
+          variant="search"
+          title={`No results for “${query}”`}
+          message="Check the spelling, or search for another title or category."
+        >
+          <button type="button" className="button button-secondary" onClick={clearSearch}>
+            Clear search
           </button>
         </EmptyState>
       )
     }
     return (
       <div className="submission-list" aria-busy={loading}>
-        {list.map((submission) => (
+        {results.map((submission) => (
           <SubmissionCard
             key={submission.id}
             submission={submission}
@@ -120,23 +156,31 @@ export default function ContributorDashboard() {
   }
 
   return (
-    <section>
-      <div className="page-header">
-        <div>
-          <h1>My submissions</h1>
-          <p className="muted">Welcome, {user.name}</p>
-        </div>
-        <button type="button" className="button" onClick={() => openDialog({ mode: 'create' })}>
-          New submission
-        </button>
+    <section className="dashboard">
+      <PageHeader
+        title="My submissions"
+        subtitle={`Welcome back, ${user.name}. Track your entries and resubmit rejected ones.`}
+        actions={
+          <button type="button" className="button" onClick={() => openDialog({ mode: 'create' })}>
+            <Plus size={16} aria-hidden="true" />
+            New submission
+          </button>
+        }
+      />
+      <div className="overview">
+        <StatsBar submissions={all} />
       </div>
-      {notice && (
-        <Alert type={notice.type} onDismiss={() => setNotice(null)}>
-          {notice.text}
-        </Alert>
-      )}
-      <StatsBar submissions={all} />
-      <FilterTabs value={status} onChange={setStatus} />
+      <div className="list-head">
+        <div className="list-controls">
+          <FilterTabs value={status} onChange={setStatus} />
+          <ListToolbar
+            listQuery={listQuery}
+            placeholder="Search by title or category"
+            sortKeys={SORT_KEYS}
+          />
+        </div>
+        <ResultCount shown={results.length} total={list.length} visible={hasData && list.length > 0} />
+      </div>
       {renderList()}
 
       {dialog?.mode === 'create' && (

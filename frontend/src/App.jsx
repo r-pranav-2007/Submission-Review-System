@@ -1,4 +1,5 @@
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
+import AppToaster from './components/AppToaster.jsx'
 import Layout from './components/Layout.jsx'
 import ContributorDashboard from './pages/ContributorDashboard.jsx'
 import Login from './pages/Login.jsx'
@@ -30,6 +31,7 @@ function App() {
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>
+      <AppToaster />
     </BrowserRouter>
   )
 }
