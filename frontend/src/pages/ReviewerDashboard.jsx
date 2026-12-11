@@ -5,6 +5,7 @@ import { getAllSubmissions, getErrorMessage, reviewSubmission } from '../api/sub
 import Alert from '../components/Alert.jsx'
 import EmptyState from '../components/EmptyState.jsx'
 import FilterTabs from '../components/FilterTabs.jsx'
+import Greeting from '../components/Greeting.jsx'
 import ListToolbar from '../components/ListToolbar.jsx'
 import Modal from '../components/Modal.jsx'
 import PageHeader from '../components/PageHeader.jsx'
@@ -19,6 +20,7 @@ import SubmissionDetails from '../components/SubmissionDetails.jsx'
 import { useAuth } from '../context/useAuth.js'
 import { useListQuery } from '../hooks/useListQuery.js'
 import { useSubmissions } from '../hooks/useSubmissions.js'
+import { celebrate } from '../utils/celebrate.js'
 import { formatDay, formatTime } from '../utils/format.js'
 import { currentVersion, isFinalRejection, STATUS_LABELS } from '../utils/submissions.js'
 import { usePageTitle } from '../hooks/usePageTitle.js'
@@ -85,6 +87,7 @@ export default function ReviewerDashboard() {
     setReviewing(false)
     setReview(null)
     toast.success(`"${submission.title}" was ${decision === 'APPROVED' ? 'approved' : 'rejected'}.`)
+    if (decision === 'APPROVED') celebrate()
     reload()
   }
 
@@ -218,8 +221,13 @@ export default function ReviewerDashboard() {
   return (
     <section className="dashboard">
       <PageHeader
-        title="Review submissions"
-        subtitle={`Welcome, ${user.name}. Approve or reject entries waiting for review.`}
+        title={<Greeting name={user.name} />}
+        subtitle={
+          <>
+            <strong className="page-name">Review submissions.</strong> Approve or reject entries
+            waiting for review.
+          </>
+        }
       />
       <div className="overview">
         <StatsBar submissions={all} />

@@ -1,7 +1,7 @@
 import { MAX_RESUBMISSIONS } from '../utils/submissions.js'
 
 // "Resubmissions used: 1 / 2" with a bar of one segment per allowed
-// resubmission; the bar turns red at the limit. The text carries the meaning,
+// resubmission; the fill is amber, and rose at the limit. The text carries the meaning,
 // so the bar is hidden from assistive technology.
 export default function ResubmissionCounter({ used, max = MAX_RESUBMISSIONS, compact = false }) {
   const atLimit = used >= max

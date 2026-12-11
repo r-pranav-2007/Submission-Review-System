@@ -1,9 +1,14 @@
+import { KeyRound, Mail, UserRound } from 'lucide-react'
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { getErrorMessage } from '../api/axios.js'
 import AuthLayout from '../components/AuthLayout.jsx'
 import Field from '../components/Field.jsx'
+import InputWithIcon from '../components/InputWithIcon.jsx'
 import PasswordInput from '../components/PasswordInput.jsx'
+import PasswordStrength from '../components/PasswordStrength.jsx'
+import RoleOptions from '../components/RoleOptions.jsx'
+import SubmitButton from '../components/SubmitButton.jsx'
 import { useAuth } from '../context/useAuth.js'
 import { dashboardPath } from '../routes/paths.js'
 import { validateRegistration } from './registerValidation.js'
@@ -65,10 +70,18 @@ export default function Register() {
     }
   }
 
-  const inputProps = (name) => ({ id: name, name, value: form[name], onChange: handleChange })
+  const inputProps = (name) => ({
+    id: name,
+    name,
+    value: form[name],
+    onChange: handleChange,
+    'aria-invalid': fieldErrors[name] ? true : undefined,
+    'aria-describedby': fieldErrors[name] ? `${name}-error` : undefined,
+  })
 
   return (
     <AuthLayout
+      icon="register"
       title="Create an account"
       subtitle="Contributors can sign up right away. Reviewers need an invite code."
     >
@@ -79,34 +92,55 @@ export default function Register() {
       )}
       <form onSubmit={handleSubmit} noValidate>
         <Field id="name" label="Name" error={fieldErrors.name}>
-          <input {...inputProps('name')} autoComplete="name" />
+          <InputWithIcon icon={UserRound}>
+            <input {...inputProps('name')} autoComplete="name" placeholder="John Doe" />
+          </InputWithIcon>
         </Field>
         <Field id="email" label="Email" error={fieldErrors.email}>
-          <input {...inputProps('email')} type="email" autoComplete="email" />
+          <InputWithIcon icon={Mail}>
+            <input
+              {...inputProps('email')}
+              type="email"
+              autoComplete="email"
+              placeholder="you@company.com"
+            />
+          </InputWithIcon>
         </Field>
         <Field id="password" label="Password" error={fieldErrors.password}>
-          <PasswordInput {...inputProps('password')} autoComplete="new-password" />
+          <PasswordInput
+            {...inputProps('password')}
+            autoComplete="new-password"
+            placeholder="Create a password"
+          />
+          <PasswordStrength password={form.password} />
         </Field>
         <Field id="confirmPassword" label="Confirm password" error={fieldErrors.confirmPassword}>
-          <PasswordInput {...inputProps('confirmPassword')} autoComplete="new-password" />
+          <PasswordInput
+            {...inputProps('confirmPassword')}
+            autoComplete="new-password"
+            placeholder="Confirm your password"
+          />
         </Field>
-        <Field id="role" label="Role" error={fieldErrors.role}>
-          <select {...inputProps('role')}>
-            <option value="CONTRIBUTOR">Contributor</option>
-            <option value="REVIEWER">Reviewer</option>
-          </select>
-        </Field>
+        <RoleOptions value={form.role} onChange={handleChange} error={fieldErrors.role} />
         {isReviewer && (
-          <Field id="inviteCode" label="Invite code" error={fieldErrors.inviteCode}>
-            <input {...inputProps('inviteCode')} autoComplete="off" />
-          </Field>
+          <div className="slide-in">
+            <Field id="inviteCode" label="Reviewer invite code (required)" error={fieldErrors.inviteCode}>
+              <InputWithIcon icon={KeyRound}>
+                <input
+                  {...inputProps('inviteCode')}
+                  autoComplete="off"
+                  placeholder="Enter invite code"
+                />
+              </InputWithIcon>
+            </Field>
+          </div>
         )}
-        <button type="submit" className="button button-block" disabled={submitting}>
-          {submitting ? (slow ? 'Connecting to server…' : 'Creating account...') : 'Create account'}
-        </button>
+        <SubmitButton busy={submitting}>
+          {submitting ? (slow ? 'Connecting to server…' : 'Creating account…') : 'Create account'}
+        </SubmitButton>
       </form>
-      <p className="muted">
-        Already registered? <Link to="/login">Sign in</Link>
+      <p className="auth-switch">
+        Already have an account? <Link to="/login">Sign in</Link>
       </p>
     </AuthLayout>
   )

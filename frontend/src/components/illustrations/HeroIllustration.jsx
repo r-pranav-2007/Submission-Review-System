@@ -1,92 +1,101 @@
-// Original artwork: three documents moving through review. One waits for
-// review, one is approved, one was rejected and comes back as version 2.
-// Colours are design tokens, so it follows the theme.
+// Original artwork: one document moving Submit -> Review -> Approved, with a
+// loop back for a rejected entry. The cards are neutral; only each state's icon
+// is coloured. All colours are design tokens, so it follows the theme.
 
-function Lines({ x, y, widths }) {
-  return widths.map((w, i) => (
-    <rect key={i} x={x} y={y + i * 14} width={w} height="6" rx="3" fill="var(--border)" />
-  ))
+const STATES = [
+  { id: 'submit', label: 'Submit', x: 8, y: 70, color: 'var(--primary)' },
+  { id: 'review', label: 'Review', x: 212, y: 176, color: 'var(--warning)' },
+  { id: 'approved', label: 'Approved', x: 416, y: 70, color: 'var(--success)' },
+]
+
+const ICONS = {
+  submit: <path d="M0 6V-6m-5 5 5-5 5 5" />,
+  review: (
+    <>
+      <circle cx="-1.5" cy="-1.5" r="5" />
+      <path d="m2.5 2.5 4 4" />
+    </>
+  ),
+  approved: <path d="m-5.5 0 4 4 7-8" />,
 }
 
-function Doc({ x, y, tone, title, version, children }) {
+const BODIES = {
+  submit: (
+    <>
+      <rect x="18" y="68" width="92" height="8" rx="4" fill="var(--border-strong)" opacity="0.6" />
+      <rect x="18" y="88" width="138" height="7" rx="3.5" fill="var(--border)" />
+      <rect x="18" y="104" width="112" height="7" rx="3.5" fill="var(--border)" />
+      <rect x="18" y="126" width="62" height="20" rx="10" fill="var(--surface-2)" stroke="var(--border)" />
+    </>
+  ),
+  review: (
+    <>
+      <circle cx="31" cy="80" r="12" fill="var(--border)" />
+      <path d="M56 66h88a10 10 0 0 1 10 10v22a10 10 0 0 1-10 10H70l-10 9v-9h-4a10 10 0 0 1-10-10V76a10 10 0 0 1 10-10Z" fill="var(--surface-2)" stroke="var(--border)" />
+      <rect x="60" y="78" width="78" height="6" rx="3" fill="var(--border-strong)" opacity="0.6" />
+      <rect x="60" y="91" width="54" height="6" rx="3" fill="var(--border-strong)" opacity="0.35" />
+      <rect x="18" y="128" width="136" height="7" rx="3.5" fill="var(--border)" />
+    </>
+  ),
+  approved: (
+    <>
+      <circle cx="87" cy="104" r="30" fill="var(--success)" fillOpacity="0.12" />
+      <path d="m75 104 8 8 16-17" fill="none" stroke="var(--success)" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
+    </>
+  ),
+}
+
+function StateCard({ state, className }) {
   return (
-    <g transform={`translate(${x} ${y})`}>
-      <rect width="168" height="122" rx="14" fill="var(--surface)" stroke="var(--border)" />
-      <rect x="16" y="18" width="30" height="30" rx="8" fill="var(--primary-soft)" />
-      <path d="M25 27h8l4 4v10H25z" fill="none" stroke="var(--primary)" strokeWidth="2" strokeLinejoin="round" />
-      <rect x="56" y="20" width={title} height="8" rx="4" fill="var(--text-muted)" opacity="0.55" />
-      <text x="56" y="45" fontSize="11" fontWeight="600" fill="var(--text-muted)">
-        {version}
-      </text>
-      <Lines x={16} y={62} widths={[136, 112]} />
-      <g transform="translate(16 90)">
-        <rect width="92" height="22" rx="11" fill={`var(--${tone}-soft)`} />
-        {children}
+    <g className={className}>
+      {/* The float animation sets a CSS transform, so the position is on an inner group. */}
+      <g transform={`translate(${state.x} ${state.y})`}>
+        <rect y="6" width="174" height="160" rx="18" fill="var(--text)" opacity="0.06" />
+        <rect width="174" height="160" rx="18" fill="var(--surface)" stroke="var(--border)" />
+        <path d="M0 48h174" stroke="var(--border)" />
+        <circle cx="29" cy="24" r="13" fill={state.color} fillOpacity="0.14" />
+        <g transform="translate(29 24)" fill="none" stroke={state.color} strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+          {ICONS[state.id]}
+        </g>
+        <text x="52" y="29.5" fontSize="15" fontWeight="700" fill="var(--text)">
+          {state.label}
+        </text>
+        {BODIES[state.id]}
       </g>
     </g>
   )
 }
 
+const FLOWS = [
+  'M188 130C250 118 292 130 298 168', // Submit -> Review
+  'M390 262C450 268 496 262 502 240', // Review -> Approved
+  'M206 290C130 318 96 290 94 240', // Rejected: back to the contributor
+]
+
 export default function HeroIllustration() {
   return (
-    <svg className="hero-art" viewBox="0 0 480 400" role="img" aria-labelledby="hero-art-title">
+    <svg className="hero-art" viewBox="0 0 600 470" role="img" aria-labelledby="hero-art-title">
       <title id="hero-art-title">
-        Three documents moving through review: one pending, one approved, one rejected and
+        A document moves from Submit to Review to Approved; a rejected one loops back to be
         resubmitted
       </title>
       <defs>
-        <linearGradient id="hero-glow" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="var(--primary)" stopOpacity="0.22" />
-          <stop offset="1" stopColor="var(--primary)" stopOpacity="0.04" />
-        </linearGradient>
-        <marker id="hero-arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-          <path d="M1 1 9 5 1 9" fill="none" stroke="var(--primary)" strokeWidth="1.6" strokeLinecap="round" />
+        <marker id="hero-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M1 1 9 5 1 9" fill="none" stroke="var(--primary)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
         </marker>
       </defs>
 
-      <circle cx="250" cy="200" r="178" fill="url(#hero-glow)" />
-      <circle cx="250" cy="200" r="128" fill="none" stroke="var(--primary)" strokeOpacity="0.15" strokeDasharray="3 7" />
+      <circle cx="300" cy="235" r="215" fill="var(--primary)" opacity="0.06" />
 
-      {/* Flow: submitted -> reviewed -> resubmitted */}
-      <path className="hero-flow" d="M150 178 C 190 120, 230 110, 268 112" fill="none" stroke="var(--primary)" strokeWidth="2" strokeDasharray="5 6" markerEnd="url(#hero-arrow)" />
-      <path className="hero-flow" d="M300 166 C 300 220, 300 240, 296 262" fill="none" stroke="var(--primary)" strokeWidth="2" strokeDasharray="5 6" markerEnd="url(#hero-arrow)" />
-
-      <g className="hero-float hero-float-1">
-        <Doc x={20} y={70} tone="warning" title={72} version="v1 · Pending">
-          <circle cx="15" cy="11" r="6" fill="none" stroke="var(--warning)" strokeWidth="1.8" />
-          <path d="M15 8v3.4l2.2 1.4" fill="none" stroke="var(--warning)" strokeWidth="1.6" strokeLinecap="round" />
-          <rect x="28" y="8" width="52" height="6" rx="3" fill="var(--warning)" opacity="0.7" />
-        </Doc>
+      <g fill="none" stroke="var(--primary)" strokeWidth="2.5" strokeDasharray="6 5" strokeLinecap="round" opacity="0.6">
+        {FLOWS.map((d) => (
+          <path key={d} className="hero-flow" d={d} markerEnd="url(#hero-arrow)" />
+        ))}
       </g>
 
-      <g className="hero-float hero-float-2">
-        <Doc x={272} y={44} tone="success" title={64} version="v1 · Approved">
-          <circle cx="15" cy="11" r="6.5" fill="var(--success)" />
-          <path d="m12 11 2.2 2.2 4-4.2" fill="none" stroke="var(--surface)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-          <rect x="28" y="8" width="52" height="6" rx="3" fill="var(--success)" opacity="0.7" />
-        </Doc>
-      </g>
-
-      <g className="hero-float hero-float-3">
-        <Doc x={212} y={262} tone="danger" title={80} version="v2 · Resubmitted">
-          <path d="M19.5 8.5a6 6 0 1 0 1.4 4.5" fill="none" stroke="var(--danger)" strokeWidth="1.8" strokeLinecap="round" />
-          <path d="M20.5 5v4h-4" fill="none" stroke="var(--danger)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-          <rect x="28" y="8" width="52" height="6" rx="3" fill="var(--danger)" opacity="0.7" />
-        </Doc>
-      </g>
-
-      {/* Resubmission counter: 1 of 2 used */}
-      {/* The animation sets a CSS transform, so the position sits on an inner group. */}
-      <g className="hero-float hero-float-3">
-        <g transform="translate(40 262)">
-          <rect width="148" height="58" rx="12" fill="var(--surface)" stroke="var(--border)" />
-          <text x="14" y="23" fontSize="11" fontWeight="600" fill="var(--text-muted)">
-            Resubmissions 1 / 2
-          </text>
-          <rect x="14" y="34" width="56" height="8" rx="4" fill="var(--primary)" />
-          <rect x="78" y="34" width="56" height="8" rx="4" fill="var(--border)" />
-        </g>
-      </g>
+      {STATES.map((s, i) => (
+        <StateCard key={s.id} state={s} className={`hero-float hero-float-${i + 1}`} />
+      ))}
     </svg>
   )
 }
