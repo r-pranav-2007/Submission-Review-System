@@ -158,7 +158,7 @@ export default function ContributorDashboard() {
   return (
     <section className="dashboard">
       <PageHeader
-        title="My submissions"
+        title={<>My <span className="gradient-text">submissions</span></>}
         subtitle={`Welcome back, ${user.name}. Track your entries and resubmit rejected ones.`}
         actions={
           <button type="button" className="button" onClick={() => openDialog({ mode: 'create' })}>

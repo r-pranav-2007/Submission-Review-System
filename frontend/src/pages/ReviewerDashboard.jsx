@@ -218,7 +218,7 @@ export default function ReviewerDashboard() {
   return (
     <section className="dashboard">
       <PageHeader
-        title="Review submissions"
+        title={<>Review <span className="gradient-text">submissions</span></>}
         subtitle={`Welcome, ${user.name}. Approve or reject entries waiting for review.`}
       />
       <div className="overview">

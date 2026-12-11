@@ -23,21 +23,52 @@
   --on-primary: #ffffff;
   --focus-ring: #4f46e5;
 
-  /* Status. *-ink is text on a *-soft background; *-solid fills a button. */
-  --success: #15803d;
-  --success-ink: #166534;
-  --success-soft: rgb(22 163 74 / 12%);
-  --success-solid: #15803d;
-  --success-solid-hover: #166534;
+  /* Brand gradient: indigo -> violet -> pink. --gradient-brand is for large
+     text and decoration. --gradient-action sits under white text, so its pink
+     end is deeper (white on #ec4899 is only 3.5:1). */
+  --brand-1: #4f46e5;
+  --brand-2: #7c3aed;
+  --brand-3: #ec4899;
+  --action-1: #4f46e5;
+  --action-2: #7c3aed;
+  --action-3: #db2777;
+  --on-gradient: #ffffff;
+  --gradient-brand: linear-gradient(110deg, var(--brand-1), var(--brand-2) 50%, var(--brand-3));
+  --gradient-action: linear-gradient(110deg, var(--action-1), var(--action-2) 55%, var(--action-3));
+
+  /* Secondary accents; *-ink is the readable text version */
+  --cyan: #06b6d4;
+  --cyan-ink: #0e7490;
+  --amber: #f59e0b;
+  --amber-ink: #92400e;
+  --violet-ink: #6d28d9;
+  --pink-ink: #be185d;
+
+  /* Status: emerald, amber, rose. *-ink is text on a *-soft background;
+     *-solid fills a button; badge-* are filled pills; chart-* fill shapes. */
+  --success: #047857;
+  --success-ink: #065f46;
+  --success-soft: rgb(16 185 129 / 14%);
+  --success-solid: #047857;
+  --success-solid-hover: #065f46;
   --warning: #b45309;
   --warning-ink: #92400e;
-  --warning-soft: rgb(217 119 6 / 14%);
-  --danger: #b91c1c;
-  --danger-ink: #b91c1c;
-  --danger-soft: rgb(220 38 38 / 10%);
-  --danger-solid: #b91c1c;
-  --danger-solid-hover: #991b1b;
+  --warning-soft: rgb(245 158 11 / 16%);
+  --danger: #be123c;
+  --danger-ink: #be123c;
+  --danger-soft: rgb(225 29 72 / 9%);
+  --danger-solid: #be123c;
+  --danger-solid-hover: #9f1239;
   --on-solid: #ffffff;
+  --badge-pending: #fbbf24;
+  --badge-pending-ink: #451a03;
+  --badge-approved: #047857;
+  --badge-approved-ink: #ffffff;
+  --badge-rejected: #be123c;
+  --badge-rejected-ink: #ffffff;
+  --chart-pending: #d97706;
+  --chart-approved: #059669;
+  --chart-rejected: #e11d48;
 
   /* Radius */
   --radius-sm: 8px;
@@ -75,6 +106,7 @@
   --duration-slow: 400ms;
   --transition: var(--duration) var(--ease);
 
+  --font-display: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
   --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 
   color-scheme: light;
@@ -103,20 +135,43 @@
   --on-primary: #0f172a;
   --focus-ring: #818cf8;
 
-  --success: #4ade80;
-  --success-ink: #4ade80;
-  --success-soft: rgb(34 197 94 / 16%);
-  --success-solid: #4ade80;
-  --success-solid-hover: #86efac;
+  --brand-1: #818cf8;
+  --brand-2: #a78bfa;
+  --brand-3: #f472b6;
+  --action-1: #5b52ee;
+  --action-2: #8344f0;
+  --action-3: #db2777;
+
+  --cyan: #22d3ee;
+  --cyan-ink: #67e8f9;
+  --amber: #fbbf24;
+  --amber-ink: #fcd34d;
+  --violet-ink: #c4b5fd;
+  --pink-ink: #f9a8d4;
+
+  --success: #34d399;
+  --success-ink: #34d399;
+  --success-soft: rgb(16 185 129 / 16%);
+  --success-solid: #34d399;
+  --success-solid-hover: #6ee7b7;
   --warning: #fbbf24;
   --warning-ink: #fbbf24;
   --warning-soft: rgb(245 158 11 / 16%);
-  --danger: #f87171;
-  --danger-ink: #f87171;
-  --danger-soft: rgb(239 68 68 / 16%);
-  --danger-solid: #f87171;
-  --danger-solid-hover: #fca5a5;
+  --danger: #fb7185;
+  --danger-ink: #fb7185;
+  --danger-soft: rgb(244 63 94 / 16%);
+  --danger-solid: #fb7185;
+  --danger-solid-hover: #fda4af;
   --on-solid: #0f172a;
+  --badge-pending: #fbbf24;
+  --badge-pending-ink: #451a03;
+  --badge-approved: #34d399;
+  --badge-approved-ink: #022c22;
+  --badge-rejected: #fb7185;
+  --badge-rejected-ink: #4c0519;
+  --chart-pending: #fbbf24;
+  --chart-approved: #34d399;
+  --chart-rejected: #fb7185;
 
   --shadow-sm: 0 1px 2px rgb(0 0 0 / 40%);
   --shadow-md: 0 4px 12px -2px rgb(0 0 0 / 45%), 0 2px 4px -2px rgb(0 0 0 / 35%);
@@ -145,7 +200,24 @@ h1,
 h2,
 h3,
 h4 {
+  font-family: var(--font-display);
   letter-spacing: -0.015em;
+}
+
+/* Large headings only: the pink end is 3:1, enough for large text. */
+.gradient-text {
+  color: transparent;
+  background: var(--gradient-brand);
+  background-clip: text;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+@media (forced-colors: active) {
+  .gradient-text {
+    color: CanvasText;
+    background: none;
+  }
 }
 
 h1 {
