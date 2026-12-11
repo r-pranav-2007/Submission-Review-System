@@ -1,17 +1,17 @@
-import { CircleCheck, FilePen, ShieldCheck } from 'lucide-react'
+import { CircleCheck, ShieldCheck, UserRoundPen } from 'lucide-react'
 
 const ROLES = [
   {
     value: 'CONTRIBUTOR',
-    icon: FilePen,
+    icon: UserRoundPen,
     label: 'Contributor',
-    text: 'Submit work and improve it with feedback',
+    text: 'Submit work and improve it.',
   },
   {
     value: 'REVIEWER',
     icon: ShieldCheck,
     label: 'Reviewer',
-    text: 'Approve or reject submissions (invite code required)',
+    text: 'Approve or reject submissions (invite code required).',
   },
 ]
 
@@ -31,8 +31,8 @@ export default function RoleOptions({ value, onChange, error }) {
               checked={value === role.value}
               onChange={onChange}
             />
-            <CircleCheck className="role-option-check" size={18} aria-hidden="true" />
-            <role.icon className="role-option-icon" size={20} aria-hidden="true" />
+            <CircleCheck className="role-option-check" size={20} aria-hidden="true" />
+            <role.icon className="role-option-icon" size={22} aria-hidden="true" />
             <span className="role-option-label">{role.label}</span>
             <span className="role-option-text">{role.text}</span>
           </label>

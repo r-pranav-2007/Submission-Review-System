@@ -81,6 +81,7 @@ export default function Register() {
 
   return (
     <AuthLayout
+      icon="register"
       title="Create an account"
       subtitle="Contributors can sign up right away. Reviewers need an invite code."
     >
@@ -92,27 +93,44 @@ export default function Register() {
       <form onSubmit={handleSubmit} noValidate>
         <Field id="name" label="Name" error={fieldErrors.name}>
           <InputWithIcon icon={UserRound}>
-            <input {...inputProps('name')} autoComplete="name" />
+            <input {...inputProps('name')} autoComplete="name" placeholder="John Doe" />
           </InputWithIcon>
         </Field>
         <Field id="email" label="Email" error={fieldErrors.email}>
           <InputWithIcon icon={Mail}>
-            <input {...inputProps('email')} type="email" autoComplete="email" />
+            <input
+              {...inputProps('email')}
+              type="email"
+              autoComplete="email"
+              placeholder="you@company.com"
+            />
           </InputWithIcon>
         </Field>
         <Field id="password" label="Password" error={fieldErrors.password}>
-          <PasswordInput {...inputProps('password')} autoComplete="new-password" />
+          <PasswordInput
+            {...inputProps('password')}
+            autoComplete="new-password"
+            placeholder="Create a password"
+          />
           <PasswordStrength password={form.password} />
         </Field>
         <Field id="confirmPassword" label="Confirm password" error={fieldErrors.confirmPassword}>
-          <PasswordInput {...inputProps('confirmPassword')} autoComplete="new-password" />
+          <PasswordInput
+            {...inputProps('confirmPassword')}
+            autoComplete="new-password"
+            placeholder="Confirm your password"
+          />
         </Field>
         <RoleOptions value={form.role} onChange={handleChange} error={fieldErrors.role} />
         {isReviewer && (
           <div className="slide-in">
-            <Field id="inviteCode" label="Invite code" error={fieldErrors.inviteCode}>
+            <Field id="inviteCode" label="Reviewer invite code (required)" error={fieldErrors.inviteCode}>
               <InputWithIcon icon={KeyRound}>
-                <input {...inputProps('inviteCode')} autoComplete="off" />
+                <input
+                  {...inputProps('inviteCode')}
+                  autoComplete="off"
+                  placeholder="Enter invite code"
+                />
               </InputWithIcon>
             </Field>
           </div>

@@ -1,3 +1,5 @@
+import { ArrowRight } from 'lucide-react'
+
 // A form's full-width primary button; while `busy` it shows a spinner.
 export default function SubmitButton({ busy, children }) {
   return (
@@ -8,6 +10,7 @@ export default function SubmitButton({ busy, children }) {
     >
       {busy && <span className="spinner" aria-hidden="true" />}
       {children}
+      {!busy && <ArrowRight size={18} aria-hidden="true" />}
     </button>
   )
 }

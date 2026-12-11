@@ -37,7 +37,11 @@ export default function Login() {
   }
 
   return (
-    <AuthLayout title="Sign in" subtitle="Welcome back. Sign in to continue to your dashboard.">
+    <AuthLayout
+      icon="signin"
+      title="Sign in"
+      subtitle="Welcome back. Sign in to continue to your dashboard."
+    >
       {error && (
         <p className="alert" role="alert">
           {error}
@@ -51,6 +55,7 @@ export default function Login() {
               name="email"
               type="email"
               autoComplete="email"
+              placeholder="you@company.com"
               value={form.email}
               onChange={handleChange}
               required
@@ -62,6 +67,7 @@ export default function Login() {
             id="password"
             name="password"
             autoComplete="current-password"
+            placeholder="Enter your password"
             value={form.password}
             onChange={handleChange}
             required

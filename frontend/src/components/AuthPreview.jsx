@@ -1,38 +1,45 @@
-import ResubmissionCounter from './ResubmissionCounter.jsx'
+import { Code, FlaskConical, Palette } from 'lucide-react'
+import { MAX_RESUBMISSIONS } from '../utils/submissions.js'
 import StatusBadge from './StatusBadge.jsx'
 
 const ITEMS = [
-  { title: 'Quarterly report', category: 'Research', status: 'PENDING', resubmissions: 1 },
-  { title: 'Design brief', category: 'Design', status: 'APPROVED' },
+  { title: 'Quarterly report', category: 'Research', icon: FlaskConical, status: 'PENDING', used: 1 },
+  { title: 'Design brief', category: 'Design', icon: Palette, status: 'APPROVED' },
   {
     title: 'API spec',
     category: 'Engineering',
+    icon: Code,
     status: 'REJECTED',
     comment: 'Please add the error codes for each endpoint.',
   },
 ]
 
-// A small picture of the dashboard, made of the app's own pieces. Decoration
-// only: hidden from assistive technology and not interactive.
+// A small picture of the dashboard. Decoration only: hidden from assistive
+// technology and not interactive.
 export default function AuthPreview() {
   return (
     <div className="auth-preview" aria-hidden="true" inert>
       {ITEMS.map((item) => (
-        <div
-          key={item.title}
-          className={`preview-card submission-card submission-card-${item.status.toLowerCase()}`}
-        >
+        <div key={item.title} className="preview-card">
           <div className="preview-head">
-            <div>
-              <p className="preview-title">{item.title}</p>
-              <p className="preview-meta">{item.category}</p>
-            </div>
+            <p className="preview-title">{item.title}</p>
             <StatusBadge status={item.status} />
           </div>
-          {item.resubmissions && <ResubmissionCounter used={item.resubmissions} />}
-          {item.comment && (
-            <p className="review-comment review-comment-rejected">“{item.comment}”</p>
+          <p className="preview-meta">
+            <item.icon size={16} />
+            {item.category}
+          </p>
+          {item.used && (
+            <>
+              <p className="preview-used">
+                Resubmissions used: {item.used} / {MAX_RESUBMISSIONS}
+              </p>
+              <div className="preview-bar">
+                <span style={{ width: `${(item.used / MAX_RESUBMISSIONS) * 100}%` }} />
+              </div>
+            </>
           )}
+          {item.comment && <p className="preview-comment">“{item.comment}”</p>}
         </div>
       ))}
     </div>

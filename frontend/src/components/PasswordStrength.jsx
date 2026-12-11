@@ -12,7 +12,11 @@ export default function PasswordStrength({ password }) {
         ))}
       </span>
       <span className="strength-text" aria-live="polite">
-        {label && `${label} password`}
+        {label && (
+          <>
+            Password strength: <strong>{label}</strong>
+          </>
+        )}
       </span>
     </div>
   )

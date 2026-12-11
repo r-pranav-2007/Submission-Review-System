@@ -35,6 +35,13 @@
   --action-3: #db2777;
   --on-gradient: #ffffff;
 
+  /* Sign in and register */
+  --auth-bg: #faf9ff;
+  --auth-panel-from: #f4f3ff;
+  --auth-panel-to: #e2e2fc;
+  --auth-shape: rgb(99 102 241 / 16%);
+  --placeholder: #64748b;
+
   /* The dark panel on the landing page */
   --panel: #1e1b4b;
   --panel-border: #1e1b4b;
@@ -134,6 +141,11 @@
   --brand-1: #818cf8;
   --brand-2: #a78bfa;
   --brand-3: #f472b6;
+  --auth-bg: #0b1020;
+  --auth-panel-from: #151937;
+  --auth-panel-to: #1f2150;
+  --auth-shape: rgb(129 140 248 / 13%);
+  --placeholder: #8f9abd;
   --panel: #1d1b4a;
   --panel-border: #35336b;
   --action-1: #5b52ee;
@@ -2909,8 +2921,7 @@ textarea {
   .hero-float,
   .hero-flow,
   .hero-chip,
-  .blob,
-  .preview-card {
+  .blob {
     animation: none !important;
   }
 }
@@ -2922,26 +2933,22 @@ textarea {
 }
 
 .auth-frame {
+  position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 45fr) minmax(0, 55fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   min-height: 100vh;
-  background: var(--surface);
-}
-
-.auth-side {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  min-height: 100vh;
-  padding: 0 var(--page-gutter);
+  background: var(--auth-bg);
 }
 
 .auth-header {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 2;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-3);
-  padding: var(--space-4) 0;
+  padding: var(--space-4) var(--page-gutter);
 }
 
 .auth-header-actions {
@@ -2951,28 +2958,40 @@ textarea {
   gap: var(--space-3);
 }
 
+.auth-header .theme-toggle {
+  background: var(--surface);
+}
+
 .auth-back {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
   font-size: 0.875rem;
   font-weight: 500;
-  color: var(--text-muted);
+  color: var(--primary-ink);
   text-decoration: none;
+  text-underline-offset: 0.25em;
   white-space: nowrap;
   border-radius: 2px;
-  transition: color var(--transition);
 }
 
 .auth-back:hover {
-  color: var(--primary-ink);
+  text-decoration: underline;
+}
+
+.auth-side {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 100vh;
+  /* The top padding clears the header. */
+  padding: 5rem var(--page-gutter) 0;
 }
 
 .auth-main {
   display: grid;
   flex: 1 0 auto;
   align-items: center;
-  padding: var(--space-4) 0;
 }
 
 .auth-main:focus {
@@ -2981,24 +3000,41 @@ textarea {
 
 .auth-card {
   width: 100%;
-  max-width: 400px;
+  max-width: 464px;
   margin: 0 auto;
+  padding: var(--space-5);
   overflow-wrap: anywhere;
+  background: var(--surface);
+  border-radius: 24px;
+  box-shadow: 0 16px 48px -20px rgb(49 46 129 / 18%);
+}
+
+.auth-heading {
+  margin-bottom: var(--space-4);
+  text-align: center;
+}
+
+.auth-icon {
+  width: 5.625rem;
+  height: auto;
+  /* The strokes hang off the right; this centres the circle itself. */
+  margin: 0 0 0.75rem 1.125rem;
 }
 
 .auth-card h1 {
-  margin-bottom: var(--space-1);
+  margin-bottom: var(--space-2);
   font-size: 1.875rem;
   line-height: 1.2;
 }
 
-.auth-subtitle {
-  margin: 0 0 var(--space-5);
+.auth-heading p {
+  max-width: 21rem;
+  margin: 0 auto;
   color: var(--text-muted);
 }
 
 .auth-card .field {
-  margin-bottom: 1.25rem;
+  margin-bottom: 1.125rem;
 }
 
 .auth-card .field label {
@@ -3007,6 +3043,12 @@ textarea {
 
 .auth-card .field input {
   height: 2.75rem;
+  border-radius: 10px;
+}
+
+.auth-card input::placeholder {
+  color: var(--placeholder);
+  opacity: 1;
 }
 
 .input-icon {
@@ -3043,18 +3085,13 @@ textarea {
 }
 
 .strength {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  min-height: 1.25rem;
-  margin-top: 0.4rem;
+  margin-top: var(--space-2);
   font-size: 0.8125rem;
   color: var(--text-muted);
 }
 
 .strength-bars {
   display: grid;
-  flex: 1 1 auto;
   grid-template-columns: repeat(3, 1fr);
   gap: 4px;
 }
@@ -3067,8 +3104,8 @@ textarea {
 }
 
 .strength-text {
-  min-width: 7rem;
-  text-align: right;
+  display: block;
+  margin-top: 0.3rem;
 }
 
 /* Nothing to show until a password is typed. */
@@ -3080,12 +3117,24 @@ textarea {
   background: var(--chart-rejected);
 }
 
+.strength-1 strong {
+  color: var(--danger-ink);
+}
+
 .strength-2 .is-on {
   background: var(--chart-pending);
 }
 
+.strength-2 strong {
+  color: var(--warning-ink);
+}
+
 .strength-3 .is-on {
   background: var(--chart-approved);
+}
+
+.strength-3 strong {
+  color: var(--success-ink);
 }
 
 /* Role cards: a label around a visually hidden radio button */
@@ -3168,9 +3217,10 @@ textarea {
 
 .role-option-check {
   position: absolute;
-  top: 0.75rem;
-  right: 0.75rem;
-  color: var(--primary-ink);
+  top: 0.65rem;
+  right: 0.65rem;
+  color: var(--on-primary);
+  fill: var(--primary);
   visibility: hidden;
 }
 
@@ -3199,6 +3249,7 @@ textarea {
 
 .button-submit {
   min-height: 2.75rem;
+  border-radius: 10px;
   margin-top: var(--space-2);
 }
 
@@ -3230,78 +3281,106 @@ textarea {
   color: var(--text-muted);
 }
 
-/* The brand panel: the same deep indigo as the landing page's rule banner,
-   with one corner glow and a faint grid. Text on it is white or indigo-200. */
+/* The brand panel: a soft indigo tint with faint decoration */
 .auth-panel {
-  color: #fff;
-  background:
-    radial-gradient(circle at 100% 0%, rgb(129 140 248 / 18%), transparent 34rem),
-    linear-gradient(rgb(255 255 255 / 3%) 1px, transparent 1px) 0 0 / 32px 32px,
-    linear-gradient(90deg, rgb(255 255 255 / 3%) 1px, transparent 1px) 0 0 / 32px 32px,
-    var(--panel);
+  background: linear-gradient(160deg, var(--auth-panel-from), var(--auth-panel-to));
 }
 
 .auth-panel-inner {
   position: sticky;
   top: 0;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: var(--space-5);
-  max-width: 44rem;
+  display: grid;
+  align-items: center;
   min-height: 100vh;
+  padding: 5rem var(--space-5) var(--space-5);
+  overflow: clip;
+}
+
+.auth-dots,
+.auth-shape {
+  position: absolute;
+  pointer-events: none;
+}
+
+.auth-dots {
+  top: 6rem;
+  right: 0;
+  width: 6rem;
+  height: 6rem;
+  background: radial-gradient(circle, var(--auth-shape) 2px, transparent 2.5px) 0 0 / 1rem 1rem;
+}
+
+.auth-shape {
+  width: 18rem;
+  height: 18rem;
+  background: var(--auth-shape);
+  opacity: 0.6;
+  border-radius: 50%;
+}
+
+.auth-shape-left {
+  bottom: -11rem;
+  left: -5rem;
+}
+
+.auth-shape-right {
+  right: -10rem;
+  bottom: -11rem;
+  border-radius: 30%;
+  transform: rotate(45deg);
+}
+
+.auth-panel-group {
+  position: relative;
+  display: grid;
+  gap: var(--space-5);
+  width: 100%;
+  max-width: 29rem;
   margin: 0 auto;
-  padding: var(--space-6) var(--space-5);
 }
 
 .auth-panel h2 {
+  max-width: 9.5em;
   margin: 0;
-  font-size: clamp(1.75rem, 2.6vw, 2.25rem);
-  line-height: 1.2;
-  letter-spacing: -0.025em;
+  font-size: clamp(2rem, 3.2vw, 2.75rem);
+  line-height: 1.15;
+  letter-spacing: -0.03em;
 }
 
 .auth-panel-text {
-  margin: var(--space-2) 0 0;
+  max-width: 22rem;
+  margin: 0.75rem 0 0;
   font-size: 1.0625rem;
-  color: #c7d2fe;
+  color: var(--text-muted);
 }
 
-/* The preview: three cards, stepped sideways like a loose stack. */
+/* The preview: equal white cards, evenly spaced */
 .auth-preview {
   display: grid;
   gap: 0.75rem;
-  width: 100%;
-  max-width: 27rem;
-  margin: 0 auto;
-  color: var(--text);
   pointer-events: none;
 }
 
 .preview-card {
-  box-shadow: 0 12px 28px -14px rgb(0 0 0 / 55%);
-  animation: float 7s ease-in-out infinite;
+  padding: 0.875rem 1.125rem;
+  background: var(--surface);
+  border-radius: 14px;
+  box-shadow: 0 8px 24px -12px rgb(49 46 129 / 25%);
 }
 
-.preview-card:nth-child(2) {
-  margin: 0 -1rem 0 1rem;
-  animation-delay: -2.3s;
+.preview-card p {
+  margin: 0;
 }
 
-.preview-card:nth-child(3) {
-  animation-delay: -4.6s;
+.preview-head,
+.preview-meta {
+  display: flex;
+  align-items: center;
 }
 
 .preview-head {
-  display: flex;
-  align-items: flex-start;
   justify-content: space-between;
   gap: var(--space-3);
-}
-
-.preview-title,
-.preview-meta {
-  margin: 0;
 }
 
 .preview-title {
@@ -3309,37 +3388,98 @@ textarea {
   font-weight: 600;
 }
 
+.preview-card .badge {
+  gap: 0.35rem;
+  padding: 0.3rem 0.7rem;
+  font-size: 0.8125rem;
+  border-color: transparent;
+}
+
 .preview-meta {
+  gap: 0.4rem;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+.preview-card .preview-used {
+  margin-top: var(--space-2);
   font-size: 0.8125rem;
   color: var(--text-muted);
 }
 
-.preview-card .review-comment {
-  font-size: 0.875rem;
+.preview-bar {
+  height: 6px;
+  margin-top: 0.35rem;
+  overflow: hidden;
+  background: var(--surface-2);
+  border-radius: var(--radius-full);
+}
+
+.preview-bar span {
+  display: block;
+  height: 100%;
+  background: var(--chart-pending);
+  border-radius: inherit;
+}
+
+.preview-card .preview-comment {
+  margin-top: var(--space-2);
+  padding: 0.45rem 0.75rem;
+  font-size: 0.8125rem;
+  color: var(--danger-ink);
+  background: var(--danger-soft);
+  border-radius: var(--radius-sm);
 }
 
 .auth-points {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--space-4);
   margin: 0;
-  padding: var(--space-4) 0 0;
-  font-size: 0.875rem;
+  padding: var(--space-3) 0 0;
+  font-size: 0.8125rem;
   font-weight: 500;
   line-height: 1.4;
-  color: #e0e7ff;
   list-style: none;
-  border-top: 1px solid rgb(255 255 255 / 15%);
+  border-top: 1px solid var(--auth-shape);
 }
 
 .auth-points li {
   display: grid;
   align-content: start;
+  justify-items: center;
   gap: var(--space-2);
+  padding: 0 0.75rem;
+  text-align: center;
+}
+
+.auth-points li + li {
+  border-left: 1px solid var(--auth-shape);
 }
 
 .auth-points svg {
-  color: #a5b4fc;
+  color: var(--primary);
+}
+
+/* A short window: the panel group tightens up so that it still fits. */
+@media (max-height: 860px) {
+  .auth-panel-inner {
+    padding-bottom: var(--space-4);
+  }
+
+  .auth-panel-group {
+    gap: var(--space-4);
+  }
+
+  .auth-panel h2 {
+    max-width: none;
+    font-size: 1.875rem;
+  }
+
+  .auth-panel-text {
+    max-width: none;
+    margin-top: var(--space-2);
+    font-size: 1rem;
+  }
 }
 
 /* Form controls */
@@ -3387,7 +3527,11 @@ textarea:focus-visible {
 
 @media (max-width: 480px) {
   .auth-header {
-    padding: var(--space-3) 0;
+    padding-block: var(--space-3);
+  }
+
+  .auth-card {
+    padding: var(--space-4);
   }
 
   /* "Back", with the rest for screen readers only. */
