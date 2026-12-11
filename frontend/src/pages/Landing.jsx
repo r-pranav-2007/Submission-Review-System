@@ -2,10 +2,13 @@ import {
   ArrowRight,
   Check,
   ClipboardCheck,
+  Database,
   ExternalLink,
   FilePen,
+  GitCompareArrows,
   Lock,
   RotateCcw,
+  ScrollText,
   ShieldCheck,
   UserRound,
 } from 'lucide-react'
@@ -60,6 +63,19 @@ const ROLES = [
       'Get warned when an entry changed while it was open',
     ],
   },
+]
+
+const VERSIONS = [
+  { label: 'v1', title: 'Original', note: 'Submitted' },
+  { label: 'v2', title: 'Resubmission 1', note: 'After rejection' },
+  { label: 'v3', title: 'Resubmission 2', note: 'Last allowed' },
+  { title: '4th attempt', note: 'Blocked by the server (400)', blocked: true },
+]
+
+const PROOFS = [
+  { icon: Database, text: 'Atomic database update' },
+  { icon: ScrollText, text: 'Audit-logged attempts' },
+  { icon: GitCompareArrows, text: '409 on conflicts' },
 ]
 
 export default function Landing() {
@@ -170,23 +186,35 @@ export default function Landing() {
             The limit is checked inside a single atomic database update, so it holds even when two
             requests arrive at the same moment. Blocked attempts are written to the audit log.
           </p>
+          <ul className="proof-chips">
+            {PROOFS.map((proof) => (
+              <li key={proof.text}>
+                <proof.icon size={15} aria-hidden="true" />
+                {proof.text}
+              </li>
+            ))}
+          </ul>
         </div>
-        <ol className="rule-versions" aria-label="Versions of one entry">
-          <li>
-            <span className="rule-version">v1</span>Original
-          </li>
-          <li>
-            <span className="rule-version">v2</span>Resubmission 1
-          </li>
-          <li>
-            <span className="rule-version">v3</span>Resubmission 2
-          </li>
-          <li className="rule-blocked">
-            <span className="rule-version">
-              <Lock size={14} aria-hidden="true" />
-            </span>
-            Blocked
-          </li>
+        <ol className="version-timeline" aria-label="Versions of one entry">
+          {VERSIONS.map((version, index) => (
+            <Reveal
+              as="li"
+              key={version.title}
+              className={version.blocked ? 'is-blocked' : ''}
+              delay={index * 180}
+            >
+              <span className="version-marker">
+                {version.blocked ? <Lock size={16} aria-hidden="true" /> : version.label}
+              </span>
+              <div>
+                <p className="version-title">
+                  {version.title}
+                  {version.blocked && <span className="version-tag-blocked">Blocked</span>}
+                </p>
+                <p className="version-note">{version.note}</p>
+              </div>
+            </Reveal>
+          ))}
         </ol>
       </Reveal>
 
