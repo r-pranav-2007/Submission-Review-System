@@ -7,7 +7,7 @@ export async function celebrate() {
   try {
     const { default: confetti } = await import('canvas-confetti')
     confetti({
-      particleCount: 80,
+      particleCount: 48,
       spread: 75,
       startVelocity: 38,
       ticks: 140,

@@ -23,8 +23,9 @@
   --on-primary: #ffffff;
   --focus-ring: #4f46e5;
 
-  /* Brand gradient: indigo -> violet -> pink. --gradient-brand is for large
-     text and decoration. --gradient-action sits under white text, so its pink
+  /* Brand gradient: indigo -> violet -> pink, kept for primary buttons, the
+     logo, the landing headline and the rule banner. --gradient-brand is for
+     large text. --gradient-action sits under white text, so its pink
      end is deeper (white on #ec4899 is only 3.5:1). */
   --brand-1: #4f46e5;
   --brand-2: #7c3aed;
@@ -38,14 +39,10 @@
 
   /* Secondary accents; *-ink is the readable text version */
   --cyan: #06b6d4;
-  --cyan-ink: #0e7490;
-  --amber: #f59e0b;
-  --amber-ink: #92400e;
   --violet-ink: #6d28d9;
-  --pink-ink: #be185d;
 
   /* Status: emerald, amber, rose. *-ink is text on a *-soft background;
-     *-solid fills a button; badge-* are filled pills; chart-* fill shapes. */
+     *-solid fills a button; chart-* fill shapes. */
   --success: #047857;
   --success-ink: #065f46;
   --success-soft: rgb(16 185 129 / 14%);
@@ -60,12 +57,6 @@
   --danger-solid: #be123c;
   --danger-solid-hover: #9f1239;
   --on-solid: #ffffff;
-  --badge-pending: #fbbf24;
-  --badge-pending-ink: #451a03;
-  --badge-approved: #047857;
-  --badge-approved-ink: #ffffff;
-  --badge-rejected: #be123c;
-  --badge-rejected-ink: #ffffff;
   --chart-pending: #d97706;
   --chart-approved: #059669;
   --chart-rejected: #e11d48;
@@ -144,11 +135,7 @@
   --action-3: #db2777;
 
   --cyan: #22d3ee;
-  --cyan-ink: #67e8f9;
-  --amber: #fbbf24;
-  --amber-ink: #fcd34d;
   --violet-ink: #c4b5fd;
-  --pink-ink: #f9a8d4;
 
   --success: #34d399;
   --success-ink: #34d399;
@@ -164,12 +151,6 @@
   --danger-solid: #fb7185;
   --danger-solid-hover: #fda4af;
   --on-solid: #0f172a;
-  --badge-pending: #fbbf24;
-  --badge-pending-ink: #451a03;
-  --badge-approved: #34d399;
-  --badge-approved-ink: #022c22;
-  --badge-rejected: #fb7185;
-  --badge-rejected-ink: #4c0519;
   --chart-pending: #fbbf24;
   --chart-approved: #34d399;
   --chart-rejected: #fb7185;
@@ -179,27 +160,6 @@
   --shadow-lg: 0 24px 48px -12px rgb(0 0 0 / 60%);
 
   color-scheme: dark;
-}
-
-/* Dark theme: accents glow instead of casting a shadow. */
-[data-theme='dark'] .sidebar-link.active {
-  box-shadow: 0 0 22px -4px color-mix(in srgb, var(--brand-2) 65%, transparent);
-}
-
-[data-theme='dark'] .stat-icon {
-  box-shadow: 0 0 20px -4px var(--stat-color);
-}
-
-[data-theme='dark'] .donut-arc {
-  filter: drop-shadow(0 0 3px rgb(167 139 250 / 35%));
-}
-
-[data-theme='dark'] .app-main {
-  background: radial-gradient(
-    ellipse 60rem 28rem at 75% -8rem,
-    color-mix(in srgb, var(--brand-2) 13%, transparent),
-    transparent
-  );
 }
 
 * {
@@ -413,11 +373,7 @@ a {
   height: 100vh;
   padding: var(--page-gutter) var(--space-3) var(--space-3);
   overflow-y: auto;
-  /* A gradient line and a soft tint at the top. */
-  background:
-    var(--gradient-brand) top / 100% 3px no-repeat,
-    linear-gradient(color-mix(in srgb, var(--brand-2) 12%, transparent), transparent 14rem),
-    var(--surface);
+  background: var(--surface);
   border-right: 1px solid var(--border);
 }
 
@@ -437,6 +393,7 @@ a {
 }
 
 .sidebar-link {
+  position: relative;
   display: flex;
   align-items: center;
   gap: var(--space-2);
@@ -455,9 +412,18 @@ a {
 
 .sidebar-link.active {
   font-weight: 600;
-  color: var(--on-gradient);
-  background: var(--gradient-action);
-  box-shadow: 0 8px 18px -8px color-mix(in srgb, var(--action-2) 75%, transparent);
+  color: var(--primary-ink);
+  background: var(--primary-soft);
+}
+
+/* The accent bar on the left of the current page's link */
+.sidebar-link.active::before {
+  content: '';
+  position: absolute;
+  inset: 0.5rem auto 0.5rem 0;
+  width: 3px;
+  background: var(--primary);
+  border-radius: 0 3px 3px 0;
 }
 
 .sidebar-foot {
@@ -495,8 +461,8 @@ a {
   place-items: center;
   font-size: 0.8125rem;
   font-weight: 700;
-  color: var(--on-gradient);
-  background: var(--gradient-action);
+  color: var(--primary-ink);
+  background: var(--primary-soft);
   border-radius: var(--radius-full);
 }
 
@@ -758,7 +724,7 @@ textarea {
     color var(--transition),
     box-shadow var(--transition),
     transform var(--duration-fast) var(--ease);
-  --glow: color-mix(in srgb, var(--action-2) 65%, transparent);
+  --glow: color-mix(in srgb, var(--action-1) 40%, transparent);
 
   color: var(--on-gradient);
   background: var(--gradient-action) border-box;
@@ -768,7 +734,7 @@ textarea {
 }
 
 .button:hover:not(:disabled) {
-  box-shadow: 0 6px 20px -4px var(--glow);
+  box-shadow: 0 4px 12px -4px var(--glow);
 }
 
 .button:active:not(:disabled) {
@@ -825,17 +791,8 @@ textarea {
 
 :root [data-sonner-toast][data-styled='true'] {
   font-size: 0.875rem;
-  background: linear-gradient(
-      100deg,
-      color-mix(in srgb, var(--toast-accent, var(--primary)) 13%, transparent),
-      transparent 65%
-    )
-    var(--surface);
-  border-color: color-mix(in srgb, var(--toast-accent, var(--primary)) 35%, var(--border));
   border-left: 4px solid var(--toast-accent, var(--primary));
-  box-shadow:
-    var(--shadow-lg),
-    0 10px 28px -14px var(--toast-accent, var(--primary));
+  box-shadow: var(--shadow-lg);
 }
 
 :root [data-sonner-toast][data-styled='true'] [data-description] {
@@ -886,18 +843,21 @@ textarea {
 }
 
 .badge-pending {
-  color: var(--badge-pending-ink);
-  background: var(--badge-pending);
+  color: var(--warning-ink);
+  background: var(--warning-soft);
+  border-color: color-mix(in srgb, currentcolor 25%, transparent);
 }
 
 .badge-approved {
-  color: var(--badge-approved-ink);
-  background: var(--badge-approved);
+  color: var(--success-ink);
+  background: var(--success-soft);
+  border-color: color-mix(in srgb, currentcolor 25%, transparent);
 }
 
 .badge-rejected {
-  color: var(--badge-rejected-ink);
-  background: var(--badge-rejected);
+  color: var(--danger-ink);
+  background: var(--danger-soft);
+  border-color: color-mix(in srgb, currentcolor 25%, transparent);
 }
 
 /* Dashboard building blocks */
@@ -925,6 +885,7 @@ textarea {
 
 .stat {
   --stat-color: var(--primary);
+  --stat-soft: var(--primary-soft);
 
   position: relative;
   display: grid;
@@ -933,12 +894,8 @@ textarea {
   column-gap: 0.75rem;
   align-items: center;
   padding: var(--card-padding);
-  background: linear-gradient(
-    135deg,
-    color-mix(in srgb, var(--stat-color) 18%, var(--surface)),
-    color-mix(in srgb, var(--stat-color) 4%, var(--surface))
-  );
-  border: 1px solid color-mix(in srgb, var(--stat-color) 28%, var(--border));
+  background: var(--surface);
+  border: 1px solid var(--border);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-sm);
   transition:
@@ -948,9 +905,8 @@ textarea {
 }
 
 .stat:hover {
-  border-color: color-mix(in srgb, var(--stat-color) 55%, var(--border));
-  box-shadow: 0 14px 30px -14px color-mix(in srgb, var(--stat-color) 65%, transparent);
-  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
 }
 
 .stat-icon {
@@ -959,10 +915,9 @@ textarea {
   width: 2.75rem;
   height: 2.75rem;
   place-items: center;
-  color: var(--on-solid);
-  background: var(--stat-color);
+  color: var(--stat-color);
+  background: var(--stat-soft);
   border-radius: 50%;
-  box-shadow: 0 6px 14px -6px var(--stat-color);
 }
 
 .stat dt {
@@ -982,15 +937,18 @@ textarea {
 }
 
 .stat-pending {
-  --stat-color: var(--chart-pending);
+  --stat-color: var(--warning);
+  --stat-soft: var(--warning-soft);
 }
 
 .stat-approved {
-  --stat-color: var(--chart-approved);
+  --stat-color: var(--success);
+  --stat-soft: var(--success-soft);
 }
 
 .stat-rejected {
-  --stat-color: var(--chart-rejected);
+  --stat-color: var(--danger);
+  --stat-soft: var(--danger-soft);
 }
 
 /* Status donut */
@@ -1023,21 +981,13 @@ textarea {
 .donut-total {
   font-size: 1.5rem;
   font-family: var(--font-display);
-  font-weight: 800;
+  font-weight: 700;
+  fill: var(--text);
 }
 
 .donut-caption {
   font-size: 0.6875rem;
   fill: var(--text-muted);
-}
-
-.donut-card {
-  transition: box-shadow var(--transition), border-color var(--transition);
-}
-
-.donut-card:hover {
-  border-color: color-mix(in srgb, var(--brand-2) 40%, var(--border));
-  box-shadow: 0 14px 30px -16px color-mix(in srgb, var(--brand-2) 55%, transparent);
 }
 
 @keyframes donut-in {
@@ -1047,9 +997,57 @@ textarea {
   }
 }
 
+/* Legend beside the donut, then the bar takes all the remaining width (or
+   its own line when there is no room). */
 .donut-card figcaption {
+  display: contents;
+}
+
+.donut-summary {
   flex: 0 1 15rem;
   min-width: 0;
+}
+
+.status-bar-block {
+  flex: 1 1 20rem;
+  min-width: 0;
+}
+
+.status-bar {
+  display: flex;
+  gap: 3px;
+  height: 0.75rem;
+  overflow: hidden;
+  background: var(--surface-2);
+  border-radius: var(--radius-full);
+}
+
+.status-bar > span {
+  flex: 1 1 0;
+  min-width: 3px;
+  transition: flex-grow var(--duration-slow) var(--ease);
+}
+
+/* Each label starts under its own segment. */
+.status-bar-labels {
+  display: flex;
+  gap: 3px;
+  margin-top: var(--space-2);
+  font-size: 0.75rem;
+  line-height: 1.35;
+  color: var(--text-muted);
+}
+
+.status-bar-labels > span {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.status-bar-labels strong {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text);
 }
 
 .donut-title {
@@ -1183,14 +1181,14 @@ textarea {
   transition: background-color var(--duration-slow) var(--ease);
 }
 
-/* Green to amber, then amber to rose on the last one. */
 .counter-segment.is-used {
-  background: linear-gradient(90deg, var(--chart-approved), var(--chart-pending)) border-box;
-  border-color: transparent;
+  background: var(--chart-pending);
+  border-color: var(--chart-pending);
 }
 
-.counter-segment.is-used:last-child {
-  background-image: linear-gradient(90deg, var(--chart-pending), var(--chart-rejected));
+.counter-at-limit .counter-segment.is-used {
+  background: var(--chart-rejected);
+  border-color: var(--chart-rejected);
 }
 
 .counter-compact {
@@ -1529,7 +1527,7 @@ textarea {
 
 .page-name {
   font-weight: 600;
-  color: var(--violet-ink);
+  color: var(--text);
 }
 
 .page-header-actions {
@@ -1586,9 +1584,9 @@ textarea {
 }
 
 .submission-card:hover {
-  border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
-  box-shadow: 0 14px 30px -16px color-mix(in srgb, var(--accent) 60%, transparent);
-  transform: translateY(-2px);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-1px);
 }
 
 .submission-card-head {
@@ -1810,7 +1808,7 @@ textarea {
 }
 
 .button-approve {
-  --glow: color-mix(in srgb, var(--success-solid) 70%, transparent);
+  --glow: color-mix(in srgb, var(--success-solid) 40%, transparent);
 
   color: var(--on-solid);
   background: var(--success-solid);
@@ -1823,7 +1821,7 @@ textarea {
 }
 
 .button-reject {
-  --glow: color-mix(in srgb, var(--danger-solid) 70%, transparent);
+  --glow: color-mix(in srgb, var(--danger-solid) 40%, transparent);
 
   color: var(--on-solid);
   background: var(--danger-solid);
@@ -1833,6 +1831,24 @@ textarea {
 .button-reject:hover:not(:disabled) {
   background: var(--danger-solid-hover);
   border-color: var(--danger-solid-hover);
+}
+
+/* In the list the two decisions are soft tints; the confirm button in the
+   dialog stays solid. */
+.row-actions .button-approve {
+  color: var(--success-ink);
+  background: var(--success-soft);
+  border-color: color-mix(in srgb, currentcolor 25%, transparent);
+}
+
+.row-actions .button-reject {
+  color: var(--danger-ink);
+  background: var(--danger-soft);
+  border-color: color-mix(in srgb, currentcolor 25%, transparent);
+}
+
+.row-actions :is(.button-approve, .button-reject):hover:not(:disabled) {
+  color: var(--on-solid);
 }
 
 /* With the sidebar beside it the table needs about 1200px of window; below
@@ -1932,9 +1948,13 @@ textarea {
     justify-content: center;
   }
 
-  .donut-card figcaption {
+  .donut-summary {
     flex: 1 1 100%;
     max-width: 18rem;
+  }
+
+  .status-bar-block {
+    flex-basis: 100%;
   }
 
   .stat-icon {
@@ -2091,16 +2111,14 @@ textarea {
   border-radius: var(--radius-full);
 }
 
-/* The main call to action: a resting glow and a slight lift */
+/* The main call to action: a small soft shadow and a slight lift */
 .button-cta {
-  box-shadow: 0 8px 20px -8px color-mix(in srgb, var(--action-2) 70%, transparent);
+  box-shadow: 0 2px 6px -2px rgb(15 23 42 / 20%);
 }
 
 .button-cta:hover:not(:disabled) {
-  box-shadow:
-    0 12px 28px -8px color-mix(in srgb, var(--action-2) 75%, transparent),
-    0 0 24px -4px color-mix(in srgb, var(--brand-3) 60%, transparent);
-  transform: translateY(-2px);
+  box-shadow: 0 6px 14px -6px var(--glow);
+  transform: translateY(-1px);
 }
 
 .button-cta:active:not(:disabled) {
@@ -2148,7 +2166,7 @@ textarea {
   inset: 0;
   background: radial-gradient(
       circle,
-      color-mix(in srgb, var(--border-strong) 45%, transparent) 1px,
+      color-mix(in srgb, var(--border-strong) 20%, transparent) 1px,
       transparent 1.5px
     )
     0 0 / 26px 26px;
@@ -2160,7 +2178,7 @@ textarea {
   width: 30rem;
   height: 30rem;
   border-radius: 50%;
-  opacity: 0.22;
+  opacity: 0.11;
   filter: blur(80px);
   animation: drift 20s ease-in-out infinite alternate;
 }
@@ -2183,7 +2201,7 @@ textarea {
   top: 16rem;
   left: 42%;
   background: var(--cyan);
-  opacity: 0.16;
+  opacity: 0.08;
   animation-duration: 23s;
   animation-delay: -14s;
 }
@@ -2204,9 +2222,9 @@ textarea {
   font-weight: 600;
   white-space: nowrap;
   background: var(--surface);
-  border: 1px solid color-mix(in srgb, currentcolor 35%, transparent);
+  border: 1px solid var(--border);
   border-radius: var(--radius-full);
-  box-shadow: 0 10px 24px -10px color-mix(in srgb, currentcolor 55%, transparent);
+  box-shadow: var(--shadow-md);
   animation: float 5s ease-in-out infinite;
 }
 
@@ -2219,15 +2237,8 @@ textarea {
 .hero-chip-resubmitted {
   bottom: 14%;
   left: 2%;
-  color: var(--pink-ink);
+  color: var(--primary-ink);
   animation-delay: -1.6s;
-}
-
-.hero-chip-pending {
-  right: 5%;
-  bottom: 20%;
-  color: var(--warning);
-  animation-delay: -3.2s;
 }
 
 .hero {
@@ -2360,30 +2371,16 @@ textarea {
   color: var(--text-muted);
 }
 
-/* Numbered cards, each in its own colour. --step fills the number (white on
-   it is at least 4.5:1); --step-ink colours the icon. */
+/* Numbered cards: neutral, with the number in brand indigo */
 .step {
-  --step: #0e7490;
-  --step-ink: var(--cyan-ink);
-
   position: relative;
-  background: linear-gradient(160deg, color-mix(in srgb, var(--step) 14%, var(--surface)), var(--surface) 60%);
-  border: 1px solid color-mix(in srgb, var(--step) 30%, var(--border));
+  background: var(--surface);
+  border: 1px solid var(--border);
   box-shadow: var(--shadow-sm);
 }
 
-.step:nth-child(2) {
-  --step: #7c3aed;
-  --step-ink: var(--violet-ink);
-}
-
-.step:nth-child(3) {
-  --step: #db2777;
-  --step-ink: var(--pink-ink);
-}
-
 .step:hover {
-  box-shadow: 0 16px 32px -16px color-mix(in srgb, var(--step) 60%, transparent);
+  box-shadow: var(--shadow-md);
 }
 
 .step-number {
@@ -2395,10 +2392,9 @@ textarea {
   font-family: var(--font-display);
   font-size: 1.25rem;
   font-weight: 800;
-  color: #fff;
-  background: var(--step);
+  color: var(--on-gradient);
+  background: var(--action-1);
   border-radius: 50%;
-  box-shadow: 0 8px 18px -8px var(--step);
 }
 
 .step h3 {
@@ -2408,7 +2404,7 @@ textarea {
 }
 
 .step h3 svg {
-  color: var(--step-ink);
+  color: var(--primary);
 }
 
 /* The dashed connector runs from this number to the next card's. */
@@ -2419,7 +2415,7 @@ textarea {
   top: calc(var(--space-4) + 1.5rem - 1px);
   right: calc(-1 * (var(--space-3) + var(--space-4)) + 0.75rem);
   left: calc(var(--space-4) + 3rem + 0.75rem);
-  border-top: 2px dashed color-mix(in srgb, var(--brand-2) 55%, transparent);
+  border-top: 2px dashed color-mix(in srgb, var(--primary) 40%, transparent);
 }
 
 .step-icon {
@@ -2428,25 +2424,32 @@ textarea {
   height: 2.75rem;
   place-items: center;
   margin-bottom: var(--space-3);
-  color: var(--on-gradient);
-  background: var(--role-gradient);
+  color: var(--role-color);
+  background: color-mix(in srgb, var(--role-color) 12%, transparent);
   border-radius: var(--radius-md);
 }
 
-/* Gradient borders: the surface fills the padding box, the gradient shows
-   through the transparent border. */
+/* Neutral cards with a thin accent line along the top */
 .role-card {
-  --role-gradient: linear-gradient(135deg, #0e7490, var(--action-1));
+  --role-color: var(--primary);
 
-  background:
-    linear-gradient(var(--surface), var(--surface)) padding-box,
-    var(--role-gradient) border-box;
-  border: 2px solid transparent;
-  box-shadow: var(--shadow-md);
+  position: relative;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+}
+
+.role-card::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: var(--role-color);
 }
 
 .role-card:nth-child(2) {
-  --role-gradient: linear-gradient(135deg, var(--action-2), var(--action-3));
+  --role-color: var(--violet-ink);
 }
 
 .roles {
@@ -2624,7 +2627,7 @@ textarea {
     left: calc(var(--space-4) + 1.5rem);
     height: var(--space-3);
     border-top: 0;
-    border-left: 2px dashed color-mix(in srgb, var(--brand-2) 55%, transparent);
+    border-left: 2px dashed color-mix(in srgb, var(--primary) 40%, transparent);
   }
 }
 
@@ -2634,7 +2637,7 @@ textarea {
   }
 
   .blob {
-    opacity: 0.14;
+    opacity: 0.07;
   }
 
   .hero-chip {
@@ -2644,10 +2647,6 @@ textarea {
 
   .hero-chip-resubmitted {
     bottom: 6%;
-  }
-
-  .hero-chip-pending {
-    bottom: 10%;
   }
 }
 
@@ -2717,8 +2716,7 @@ textarea {
   text-align: center;
 }
 
-/* White text on the action gradient is at least 4.5:1; the pink glow stays in
-   the top corner, behind the illustration only. */
+/* A muted brand gradient; white text on it is at least 4.5:1. */
 .auth-panel {
   display: flex;
   flex-direction: column;
@@ -2726,9 +2724,7 @@ textarea {
   gap: var(--space-3);
   padding: var(--space-6) var(--space-5);
   color: #fff;
-  background:
-    radial-gradient(circle at 100% 0%, color-mix(in srgb, #ec4899 75%, transparent), transparent 32%),
-    linear-gradient(150deg, #4f46e5, #7c3aed 55%, #db2777 115%);
+  background: linear-gradient(150deg, #4f46e5, #6746d6 55%, #9a4b9f 115%);
 }
 
 .auth-panel h2 {
@@ -2810,19 +2806,6 @@ textarea:focus-visible {
   /* Transparent, not none: it still shows in forced-colors mode. */
   outline: 2px solid transparent;
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--focus-ring) 35%, transparent);
-}
-
-/* Form fields: the border itself becomes the brand gradient. An invalid field
-   keeps its red border, an autofilled one (whose background the browser owns)
-   the plain focus style. */
-.field :is(input, select, textarea):focus-visible:not([aria-invalid='true'], :autofill) {
-  padding: calc(0.55rem - 1px) calc(0.75rem - 1px);
-  background:
-    linear-gradient(var(--surface), var(--surface)) padding-box,
-    var(--gradient-brand) border-box;
-  border: 2px solid transparent;
-  box-shadow: 0 0 0 4px color-mix(in srgb, var(--brand-2) 25%, transparent);
-  transition: none;
 }
 
 /* A light sweep across a submit button while its request is running. */

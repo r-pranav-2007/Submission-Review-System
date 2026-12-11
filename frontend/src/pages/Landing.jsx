@@ -2,7 +2,6 @@ import {
   ArrowRight,
   Check,
   ClipboardCheck,
-  Clock,
   ExternalLink,
   FilePen,
   Lock,
@@ -77,7 +76,9 @@ export default function Landing() {
       <section className="hero" aria-labelledby="hero-title">
         <div className="hero-text">
           <p className="eyebrow">Submission review, made simple</p>
-          <h1 id="hero-title">Submit, review, and track — <span className="gradient-text">with clear rules.</span></h1>
+          <h1 id="hero-title">
+            Submit, review, and track — with <span className="gradient-text">clear rules</span>.
+          </h1>
           <p className="hero-subtitle">
             Contributors submit their work, reviewers approve or reject it with feedback, and every
             rejected entry can be improved and sent again. Every version and every decision is kept.
@@ -101,9 +102,6 @@ export default function Landing() {
             </span>
             <span className="hero-chip hero-chip-resubmitted">
               <RotateCcw size={15} strokeWidth={2.5} /> Resubmitted 1/{MAX_RESUBMISSIONS}
-            </span>
-            <span className="hero-chip hero-chip-pending">
-              <Clock size={15} strokeWidth={2.5} /> Pending review
             </span>
           </div>
         </div>
