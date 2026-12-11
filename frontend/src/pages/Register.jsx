@@ -6,6 +6,8 @@ import AuthLayout from '../components/AuthLayout.jsx'
 import Field from '../components/Field.jsx'
 import InputWithIcon from '../components/InputWithIcon.jsx'
 import PasswordInput from '../components/PasswordInput.jsx'
+import PasswordStrength from '../components/PasswordStrength.jsx'
+import RoleOptions from '../components/RoleOptions.jsx'
 import SubmitButton from '../components/SubmitButton.jsx'
 import { useAuth } from '../context/useAuth.js'
 import { dashboardPath } from '../routes/paths.js'
@@ -68,7 +70,14 @@ export default function Register() {
     }
   }
 
-  const inputProps = (name) => ({ id: name, name, value: form[name], onChange: handleChange })
+  const inputProps = (name) => ({
+    id: name,
+    name,
+    value: form[name],
+    onChange: handleChange,
+    'aria-invalid': fieldErrors[name] ? true : undefined,
+    'aria-describedby': fieldErrors[name] ? `${name}-error` : undefined,
+  })
 
   return (
     <AuthLayout
@@ -93,22 +102,20 @@ export default function Register() {
         </Field>
         <Field id="password" label="Password" error={fieldErrors.password}>
           <PasswordInput {...inputProps('password')} autoComplete="new-password" />
+          <PasswordStrength password={form.password} />
         </Field>
         <Field id="confirmPassword" label="Confirm password" error={fieldErrors.confirmPassword}>
           <PasswordInput {...inputProps('confirmPassword')} autoComplete="new-password" />
         </Field>
-        <Field id="role" label="Role" error={fieldErrors.role}>
-          <select {...inputProps('role')}>
-            <option value="CONTRIBUTOR">Contributor</option>
-            <option value="REVIEWER">Reviewer</option>
-          </select>
-        </Field>
+        <RoleOptions value={form.role} onChange={handleChange} error={fieldErrors.role} />
         {isReviewer && (
-          <Field id="inviteCode" label="Invite code" error={fieldErrors.inviteCode}>
-            <InputWithIcon icon={KeyRound}>
-              <input {...inputProps('inviteCode')} autoComplete="off" />
-            </InputWithIcon>
-          </Field>
+          <div className="slide-in">
+            <Field id="inviteCode" label="Invite code" error={fieldErrors.inviteCode}>
+              <InputWithIcon icon={KeyRound}>
+                <input {...inputProps('inviteCode')} autoComplete="off" />
+              </InputWithIcon>
+            </Field>
+          </div>
         )}
         <SubmitButton busy={submitting}>
           {submitting ? (slow ? 'Connecting to server…' : 'Creating account…') : 'Create account'}

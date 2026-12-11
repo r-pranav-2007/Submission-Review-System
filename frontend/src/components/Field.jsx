@@ -3,7 +3,7 @@ export default function Field({ id, label, error, children }) {
     <div className="field">
       <label htmlFor={id}>{label}</label>
       {children}
-      {error && <p className="field-error">{error}</p>}
+      {error && <p id={`${id}-error`} className="field-error">{error}</p>}
     </div>
   )
 }

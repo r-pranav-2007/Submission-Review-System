@@ -795,24 +795,6 @@ a:focus-visible {
   outline-offset: 2px;
 }
 
-.password-input {
-  display: flex;
-  align-items: stretch;
-  gap: var(--space-2);
-}
-
-.password-input input {
-  flex: 1 1 auto;
-}
-
-/* Fixed-size toggle: never wraps or shrinks, and takes its height from the input. */
-.password-input .password-toggle {
-  flex: 0 0 auto;
-  min-width: 4.5rem;
-  padding-block: 0;
-  white-space: nowrap;
-}
-
 textarea {
   resize: vertical;
 }
@@ -3042,6 +3024,172 @@ textarea {
 
 .input-icon input {
   padding-left: 2.6rem;
+}
+
+/* The eye button sits inside the field; Edge's own one is hidden. */
+.input-icon .password-field {
+  padding-right: 2.9rem;
+}
+
+.password-field::-ms-reveal {
+  display: none;
+}
+
+.password-toggle {
+  position: absolute;
+  top: 50%;
+  right: 0.25rem;
+  transform: translateY(-50%);
+}
+
+.strength {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 1.25rem;
+  margin-top: 0.4rem;
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+}
+
+.strength-bars {
+  display: grid;
+  flex: 1 1 auto;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+}
+
+.strength-bars span {
+  height: 4px;
+  background: var(--border);
+  border-radius: var(--radius-full);
+  transition: background-color var(--transition);
+}
+
+.strength-text {
+  min-width: 7rem;
+  text-align: right;
+}
+
+.strength-1 .is-on {
+  background: var(--chart-rejected);
+}
+
+.strength-2 .is-on {
+  background: var(--chart-pending);
+}
+
+.strength-3 .is-on {
+  background: var(--chart-approved);
+}
+
+/* Role cards: a label around a visually hidden radio button */
+.role-field {
+  min-width: 0;
+  margin-inline: 0;
+  padding: 0;
+  border: 0;
+}
+
+.role-field legend {
+  margin-bottom: 0.4rem;
+  padding: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.role-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.auth-card .role-field .role-option {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0.75rem;
+  font-size: 0.8125rem;
+  font-weight: 400;
+  line-height: 1.4;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition:
+    border-color var(--transition),
+    background-color var(--transition),
+    box-shadow var(--transition);
+}
+
+.auth-card .role-field .role-option:hover {
+  border-color: var(--primary);
+}
+
+.auth-card .role-option input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  padding: 0;
+  opacity: 0;
+}
+
+.auth-card .role-field .role-option:has(:checked) {
+  background: var(--primary-soft);
+  border-color: var(--primary);
+  box-shadow: inset 0 0 0 1px var(--primary);
+}
+
+.auth-card .role-field .role-option:has(:focus-visible) {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.role-option-icon,
+.role-option-text {
+  color: var(--text-muted);
+}
+
+.role-option:has(:checked) .role-option-icon {
+  color: var(--primary-ink);
+}
+
+.role-option-label {
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.role-option-check {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  color: var(--primary-ink);
+  visibility: hidden;
+}
+
+.role-option:has(:checked) .role-option-check {
+  visibility: visible;
+}
+
+/* Clipped only while it opens, so the field's focus ring is not cut off. */
+.slide-in {
+  animation: slide-in var(--duration-slow) var(--ease);
+}
+
+@keyframes slide-in {
+  from {
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+
+  to {
+    max-height: 8rem;
+    overflow: hidden;
+  }
 }
 
 .button-submit {
