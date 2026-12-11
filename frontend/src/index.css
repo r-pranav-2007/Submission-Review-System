@@ -1048,7 +1048,7 @@ textarea {
 }
 
 .donut-card figcaption {
-  flex: 0 1 18rem;
+  flex: 0 1 15rem;
   min-width: 0;
 }
 
@@ -1895,6 +1895,12 @@ textarea {
   .review-table .cell-actions {
     width: auto;
     min-width: 0;
+  }
+
+  /* Under the title, not under its label. */
+  .review-table .cell-title-meta {
+    grid-column: 2;
+    margin-top: 0;
   }
 
   /* Grid items stretch by default; keep the badge a compact pill. */
