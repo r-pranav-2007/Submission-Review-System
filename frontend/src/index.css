@@ -316,6 +316,9 @@ a {
 
 /* Public frame (signed out) */
 .public-layout {
+  /* Clips the landing page's full-width background; unlike hidden, clip keeps
+     the header sticky. */
+  overflow-x: clip;
   display: flex;
   flex-direction: column;
   min-height: 100vh;
@@ -559,7 +562,7 @@ a {
 
 @media (max-width: 480px) {
   .brand span {
-    font-size: 0.9375rem;
+    font-size: 0.875rem;
   }
 
   .public-nav .button-ghost {
@@ -2009,14 +2012,150 @@ textarea {
   border-radius: var(--radius-full);
 }
 
+/* Gradient button with a glow and a slight lift */
+.button-cta {
+  color: var(--on-gradient);
+  background: var(--gradient-action) border-box;
+  border-color: transparent;
+  box-shadow: 0 8px 20px -8px color-mix(in srgb, var(--action-2) 70%, transparent);
+  transition:
+    transform var(--transition),
+    box-shadow var(--transition),
+    filter var(--transition);
+}
+
+.button-cta:hover:not(:disabled) {
+  background: var(--gradient-action) border-box;
+  box-shadow:
+    0 12px 28px -8px color-mix(in srgb, var(--action-2) 75%, transparent),
+    0 0 24px -4px color-mix(in srgb, var(--brand-3) 60%, transparent);
+  transform: translateY(-2px);
+}
+
+.button-glass {
+  color: var(--text);
+  background: color-mix(in srgb, var(--surface) 65%, transparent);
+  border-color: var(--border-strong);
+  backdrop-filter: blur(8px);
+}
+
+.button-glass:hover:not(:disabled) {
+  background: var(--surface);
+  border-color: var(--brand-2);
+}
+
 .landing {
+  position: relative;
+  isolation: isolate;
   display: grid;
   gap: var(--space-7);
 }
 
+/* Full-width backdrop behind the hero: dots plus slow, blurred colour blobs. */
+.hero-bg {
+  position: absolute;
+  top: calc(-1 * var(--page-gutter));
+  left: 50%;
+  z-index: -1;
+  width: 100vw;
+  height: 46rem;
+  overflow: hidden;
+  pointer-events: none;
+  transform: translateX(-50%);
+  mask-image: linear-gradient(#000 60%, transparent);
+}
+
+.hero-bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+      circle,
+      color-mix(in srgb, var(--border-strong) 45%, transparent) 1px,
+      transparent 1.5px
+    )
+    0 0 / 26px 26px;
+  mask-image: radial-gradient(ellipse at 60% 35%, #000 10%, transparent 70%);
+}
+
+.blob {
+  position: absolute;
+  width: 30rem;
+  height: 30rem;
+  border-radius: 50%;
+  opacity: 0.22;
+  filter: blur(80px);
+  animation: drift 20s ease-in-out infinite alternate;
+}
+
+.blob-1 {
+  top: -10rem;
+  left: -6rem;
+  background: var(--brand-1);
+}
+
+.blob-2 {
+  top: -6rem;
+  right: 4%;
+  background: var(--brand-3);
+  animation-duration: 26s;
+  animation-delay: -8s;
+}
+
+.blob-3 {
+  top: 16rem;
+  left: 42%;
+  background: var(--cyan);
+  opacity: 0.16;
+  animation-duration: 23s;
+  animation-delay: -14s;
+}
+
+@keyframes drift {
+  to {
+    transform: translate(5rem, 3rem) scale(1.15);
+  }
+}
+
+.hero-chip {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 0.85rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  white-space: nowrap;
+  background: var(--surface);
+  border: 1px solid color-mix(in srgb, currentcolor 35%, transparent);
+  border-radius: var(--radius-full);
+  box-shadow: 0 10px 24px -10px color-mix(in srgb, currentcolor 55%, transparent);
+  animation: float 5s ease-in-out infinite;
+}
+
+.hero-chip-approved {
+  top: 4%;
+  right: 2%;
+  color: var(--success);
+}
+
+.hero-chip-resubmitted {
+  bottom: 14%;
+  left: 2%;
+  color: var(--pink-ink);
+  animation-delay: -1.6s;
+}
+
+.hero-chip-pending {
+  right: 5%;
+  bottom: 20%;
+  color: var(--warning);
+  animation-delay: -3.2s;
+}
+
 .hero {
   display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
   align-items: center;
   gap: var(--space-5);
   padding-top: var(--space-4);
@@ -2048,6 +2187,7 @@ textarea {
 }
 
 .hero-visual {
+  position: relative;
   animation: fade-in 0.8s var(--ease) 0.15s both;
 }
 
@@ -2108,6 +2248,7 @@ textarea {
 
 .section-head h2,
 .rule-card h2 {
+  line-height: 1.25;
   margin: 0;
   font-size: clamp(1.5rem, 3vw, 2rem);
   font-weight: 700;
@@ -2127,10 +2268,7 @@ textarea {
 .step,
 .role-card {
   padding: var(--space-4);
-  background: var(--surface);
-  border: 1px solid var(--border);
   border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-sm);
 }
 
 .step h3,
@@ -2145,23 +2283,93 @@ textarea {
   color: var(--text-muted);
 }
 
-.step-icon,
-.rule-icon {
+/* Numbered cards, each in its own colour. --step fills the number (white on
+   it is at least 4.5:1); --step-ink colours the icon. */
+.step {
+  --step: #0e7490;
+  --step-ink: var(--cyan-ink);
+
+  position: relative;
+  background: linear-gradient(160deg, color-mix(in srgb, var(--step) 14%, var(--surface)), var(--surface) 60%);
+  border: 1px solid color-mix(in srgb, var(--step) 30%, var(--border));
+  box-shadow: var(--shadow-sm);
+}
+
+.step:nth-child(2) {
+  --step: #7c3aed;
+  --step-ink: var(--violet-ink);
+}
+
+.step:nth-child(3) {
+  --step: #db2777;
+  --step-ink: var(--pink-ink);
+}
+
+.step:hover {
+  box-shadow: 0 16px 32px -16px color-mix(in srgb, var(--step) 60%, transparent);
+}
+
+.step-number {
+  display: grid;
+  width: 3rem;
+  height: 3rem;
+  place-items: center;
+  margin-bottom: var(--space-3);
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #fff;
+  background: var(--step);
+  border-radius: 50%;
+  box-shadow: 0 8px 18px -8px var(--step);
+}
+
+.step h3 {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.step h3 svg {
+  color: var(--step-ink);
+}
+
+/* The dashed connector runs from this number to the next card's. */
+.step:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  top: calc(var(--space-4) + 1.5rem - 1px);
+  right: calc(-1 * (var(--space-3) + var(--space-4)) + 0.75rem);
+  left: calc(var(--space-4) + 3rem + 0.75rem);
+  border-top: 2px dashed color-mix(in srgb, var(--brand-2) 55%, transparent);
+}
+
+.step-icon {
   display: inline-grid;
   width: 2.75rem;
   height: 2.75rem;
   place-items: center;
   margin-bottom: var(--space-3);
-  color: var(--primary-ink);
-  background: var(--primary-soft);
+  color: var(--on-gradient);
+  background: var(--role-gradient);
   border-radius: var(--radius-md);
 }
 
-.step-number {
-  display: block;
-  font-size: 0.8125rem;
-  font-weight: 600;
-  color: var(--text-muted);
+/* Gradient borders: the surface fills the padding box, the gradient shows
+   through the transparent border. */
+.role-card {
+  --role-gradient: linear-gradient(135deg, #0e7490, var(--action-1));
+
+  background:
+    linear-gradient(var(--surface), var(--surface)) padding-box,
+    var(--role-gradient) border-box;
+  border: 2px solid transparent;
+  box-shadow: var(--shadow-md);
+}
+
+.role-card:nth-child(2) {
+  --role-gradient: linear-gradient(135deg, var(--action-2), var(--action-3));
 }
 
 .roles {
@@ -2200,23 +2408,34 @@ textarea {
   color: var(--success);
 }
 
+/* A bold gradient banner; all its text is white on the action gradient. */
 .rule-card {
   display: grid;
   grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
   align-items: center;
   gap: var(--space-5);
   padding: var(--space-5);
-  background:
-    radial-gradient(circle at 100% 0%, var(--primary-soft), transparent 60%),
-    var(--surface);
-  border: 1px solid var(--border);
+  color: var(--on-gradient);
+  background: var(--gradient-action);
   border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-md);
+  box-shadow: 0 24px 48px -20px color-mix(in srgb, var(--action-2) 70%, transparent);
+}
+
+.rule-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: var(--space-3);
+  padding: 0.35rem 0.85rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: #5b21b6;
+  background: #fff;
+  border-radius: var(--radius-full);
 }
 
 .rule-text p {
   margin: var(--space-3) 0 0;
-  color: var(--text-muted);
 }
 
 .rule-versions {
@@ -2227,14 +2446,15 @@ textarea {
   list-style: none;
 }
 
+/* Dark glass, so white text gains contrast. */
 .rule-versions li {
   display: flex;
   align-items: center;
   gap: var(--space-3);
   padding: var(--space-2) var(--space-3);
-  font-weight: 500;
-  background: var(--surface);
-  border: 1px solid var(--border);
+  font-weight: 600;
+  background: rgb(15 23 42 / 25%);
+  border: 1px solid rgb(255 255 255 / 25%);
   border-radius: var(--radius-md);
 }
 
@@ -2245,19 +2465,17 @@ textarea {
   place-items: center;
   font-size: 0.8125rem;
   font-weight: 700;
-  color: var(--primary-ink);
-  background: var(--primary-soft);
+  color: #5b21b6;
+  background: #fff;
   border-radius: var(--radius-full);
 }
 
-.rule-blocked {
-  color: var(--danger-ink);
-  border-style: dashed !important;
+.rule-versions .rule-blocked {
+  border-style: dashed;
 }
 
 .rule-blocked .rule-version {
-  color: var(--danger-ink);
-  background: var(--danger-soft);
+  color: #be123c;
 }
 
 .landing-footer {
@@ -2300,7 +2518,6 @@ textarea {
   }
 
   .hero-visual {
-    max-width: 480px;
     width: 100%;
     margin: 0 auto;
   }
@@ -2318,11 +2535,42 @@ textarea {
   .rule-card {
     padding: var(--space-4);
   }
+
+  .hero-visual {
+    max-width: 560px;
+  }
+
+  /* Stacked steps: the connector joins one card to the next. */
+  .step:not(:last-child)::after {
+    top: 100%;
+    right: auto;
+    left: calc(var(--space-4) + 1.5rem);
+    height: var(--space-3);
+    border-top: 0;
+    border-left: 2px dashed color-mix(in srgb, var(--brand-2) 55%, transparent);
+  }
 }
 
 @media (max-width: 480px) {
   .hero-actions .button {
     flex: 1 1 auto;
+  }
+
+  .blob {
+    opacity: 0.14;
+  }
+
+  .hero-chip {
+    padding: 0.25rem 0.55rem;
+    font-size: 0.6875rem;
+  }
+
+  .hero-chip-resubmitted {
+    bottom: 6%;
+  }
+
+  .hero-chip-pending {
+    bottom: 10%;
   }
 }
 
@@ -2333,7 +2581,9 @@ textarea {
   }
 
   .hero-float,
-  .hero-flow {
+  .hero-flow,
+  .hero-chip,
+  .blob {
     animation: none !important;
   }
 }
