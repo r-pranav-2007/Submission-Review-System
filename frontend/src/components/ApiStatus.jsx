@@ -8,16 +8,31 @@ const LABELS = {
   down: 'Unavailable',
 }
 
-// A dot and a label for the backend's state, checked once when it appears.
+const RECHECK_MS = 30000
+
+// A dot and a label for the backend's state, checked when it appears and, if
+// the server was still waking up, once more after 30 seconds.
 export default function ApiStatus() {
   const [status, setStatus] = useState('checking')
 
   useEffect(() => {
     const controller = new AbortController()
-    checkHealth(controller.signal).then((result) => {
+    let timer
+
+    const check = async () => {
+      const result = await checkHealth(controller.signal)
       if (result) setStatus(result)
+      return result
+    }
+
+    check().then((result) => {
+      if (result === 'waking') timer = setTimeout(check, RECHECK_MS)
     })
-    return () => controller.abort()
+
+    return () => {
+      clearTimeout(timer)
+      controller.abort()
+    }
   }, [])
 
   return (
