@@ -2261,6 +2261,10 @@ textarea {
   .submission-card:hover {
     transform: none;
   }
+
+  .role-card:is(:hover, :focus-visible) {
+    translate: none !important;
+  }
 }
 
 /* Landing page */
@@ -2608,6 +2612,28 @@ textarea {
   background: var(--surface);
   border: 1px solid var(--border);
   box-shadow: var(--shadow-sm);
+}
+
+/* The lift uses translate, because the scroll reveal owns transform and its
+   slower, delayed transition. */
+.role-card.reveal {
+  transition:
+    opacity 0.6s var(--ease) var(--reveal-delay, 0ms),
+    transform 0.6s var(--ease) var(--reveal-delay, 0ms),
+    translate var(--transition),
+    box-shadow var(--transition),
+    border-color var(--transition);
+}
+
+.role-card:is(:hover, :focus-visible) {
+  translate: 0 -2px;
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-md);
+}
+
+.role-card:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
 }
 
 .role-card::before {
