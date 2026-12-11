@@ -2256,8 +2256,12 @@ textarea {
     transform: none;
   }
 
-  .role-card:is(:hover, :focus-visible) {
+  :is(.step, .role-card):hover {
     translate: none !important;
+  }
+
+  .banner-glow {
+    display: none;
   }
 }
 
@@ -2547,9 +2551,6 @@ textarea {
   box-shadow: var(--shadow-sm);
 }
 
-.step:hover {
-  box-shadow: var(--shadow-md);
-}
 
 .step-number {
   display: grid;
@@ -2597,6 +2598,21 @@ textarea {
   border-radius: var(--radius-md);
 }
 
+/* Step and role cards lift the same way. The lift uses translate, because the
+   scroll reveal owns transform and its slower, delayed transition. */
+:is(.step, .role-card).reveal {
+  transition:
+    opacity 0.6s var(--ease) var(--reveal-delay, 0ms),
+    transform 0.6s var(--ease) var(--reveal-delay, 0ms),
+    translate var(--transition),
+    box-shadow var(--transition);
+}
+
+:is(.step, .role-card):hover {
+  box-shadow: var(--shadow-md);
+  translate: 0 -2px;
+}
+
 /* Neutral cards with a thin accent line along the top */
 .role-card {
   --role-color: var(--primary);
@@ -2606,23 +2622,6 @@ textarea {
   background: var(--surface);
   border: 1px solid var(--border);
   box-shadow: var(--shadow-sm);
-}
-
-/* The lift uses translate, because the scroll reveal owns transform and its
-   slower, delayed transition. */
-.role-card.reveal {
-  transition:
-    opacity 0.6s var(--ease) var(--reveal-delay, 0ms),
-    transform 0.6s var(--ease) var(--reveal-delay, 0ms),
-    translate var(--transition),
-    box-shadow var(--transition),
-    border-color var(--transition);
-}
-
-.role-card:is(:hover, :focus-visible) {
-  translate: 0 -2px;
-  border-color: var(--border-strong);
-  box-shadow: var(--shadow-md);
 }
 
 .role-card:focus-visible {
@@ -2693,6 +2692,81 @@ textarea {
   border: 1px solid var(--panel-border);
   border-radius: 20px;
   box-shadow: var(--shadow-md);
+}
+
+/* Light on the banner (see BannerGlow). It lies over the panel and its border
+   but under the content, and is invisible until the mouse is over it. */
+.rule-card {
+  position: relative;
+  isolation: isolate;
+}
+
+.rule-card > :not(.banner-glow) {
+  position: relative;
+  z-index: 1;
+}
+
+.banner-glow {
+  --mx: 50%;
+  --my: 50%;
+
+  position: absolute;
+  inset: -1px;
+  overflow: hidden;
+  border-radius: 20px;
+  pointer-events: none;
+}
+
+.banner-glow::before,
+.banner-glow::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 300ms ease-out;
+}
+
+.banner-glow::before {
+  background: radial-gradient(600px circle at var(--mx) var(--my), rgb(139 92 246 / 18%), transparent 75%);
+}
+
+/* Only a 1px ring of this shows: the mask cuts out everything inside it. */
+.banner-glow::after {
+  padding: 1px;
+  background: radial-gradient(280px circle at var(--mx) var(--my), rgb(221 214 254 / 55%), transparent);
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+}
+
+.banner-glow.is-lit::before,
+.banner-glow.is-lit::after {
+  opacity: 1;
+}
+
+.banner-sheen {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 40%, rgb(255 255 255 / 5%) 50%, transparent 60%);
+  transform: translateX(-100%);
+}
+
+.rule-card.is-visible .banner-sheen {
+  animation: sheen 2.6s ease-in-out 0.6s;
+}
+
+@keyframes sheen {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .banner-glow::before,
+  .banner-glow::after {
+    display: none;
+  }
 }
 
 .rule-badge {

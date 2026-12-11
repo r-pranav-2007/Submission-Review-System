@@ -12,6 +12,7 @@ import {
   UserRound,
 } from 'lucide-react'
 import { Link } from 'react-router-dom'
+import BannerGlow from '../components/BannerGlow.jsx'
 import HeroIllustration from '../components/illustrations/HeroIllustration.jsx'
 import Reveal from '../components/Reveal.jsx'
 import { useHashScroll } from '../hooks/useHashScroll.js'
@@ -182,6 +183,7 @@ export default function Landing() {
         className="rule-card"
         aria-labelledby="rule-title"
       >
+        <BannerGlow />
         <div className="rule-text">
           <span className="rule-badge">
             <Lock size={15} aria-hidden="true" />
