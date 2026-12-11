@@ -1,9 +1,12 @@
+import { Mail } from 'lucide-react'
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { getErrorMessage } from '../api/axios.js'
 import AuthLayout from '../components/AuthLayout.jsx'
 import Field from '../components/Field.jsx'
+import InputWithIcon from '../components/InputWithIcon.jsx'
 import PasswordInput from '../components/PasswordInput.jsx'
+import SubmitButton from '../components/SubmitButton.jsx'
 import { useAuth } from '../context/useAuth.js'
 import { dashboardPath } from '../routes/paths.js'
 import { usePageTitle } from '../hooks/usePageTitle.js'
@@ -42,15 +45,17 @@ export default function Login() {
       )}
       <form onSubmit={handleSubmit}>
         <Field id="email" label="Email">
-          <input
-            id="email"
-            name="email"
-            type="email"
-            autoComplete="email"
-            value={form.email}
-            onChange={handleChange}
-            required
-          />
+          <InputWithIcon icon={Mail}>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              autoComplete="email"
+              value={form.email}
+              onChange={handleChange}
+              required
+            />
+          </InputWithIcon>
         </Field>
         <Field id="password" label="Password">
           <PasswordInput
@@ -62,15 +67,11 @@ export default function Login() {
             required
           />
         </Field>
-        <button
-          type="submit"
-          className={`button button-block button-cta${submitting ? ' is-loading' : ''}`}
-          disabled={submitting}
-        >
-          {submitting ? (slow ? 'Connecting to server…' : 'Signing in...') : 'Sign in'}
-        </button>
+        <SubmitButton busy={submitting}>
+          {submitting ? (slow ? 'Connecting to server…' : 'Signing in…') : 'Sign in'}
+        </SubmitButton>
       </form>
-      <p className="muted">
+      <p className="auth-switch">
         New here? <Link to="/register">Create an account</Link>
       </p>
     </AuthLayout>

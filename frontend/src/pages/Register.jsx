@@ -1,9 +1,12 @@
+import { KeyRound, Mail, UserRound } from 'lucide-react'
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { getErrorMessage } from '../api/axios.js'
 import AuthLayout from '../components/AuthLayout.jsx'
 import Field from '../components/Field.jsx'
+import InputWithIcon from '../components/InputWithIcon.jsx'
 import PasswordInput from '../components/PasswordInput.jsx'
+import SubmitButton from '../components/SubmitButton.jsx'
 import { useAuth } from '../context/useAuth.js'
 import { dashboardPath } from '../routes/paths.js'
 import { validateRegistration } from './registerValidation.js'
@@ -79,10 +82,14 @@ export default function Register() {
       )}
       <form onSubmit={handleSubmit} noValidate>
         <Field id="name" label="Name" error={fieldErrors.name}>
-          <input {...inputProps('name')} autoComplete="name" />
+          <InputWithIcon icon={UserRound}>
+            <input {...inputProps('name')} autoComplete="name" />
+          </InputWithIcon>
         </Field>
         <Field id="email" label="Email" error={fieldErrors.email}>
-          <input {...inputProps('email')} type="email" autoComplete="email" />
+          <InputWithIcon icon={Mail}>
+            <input {...inputProps('email')} type="email" autoComplete="email" />
+          </InputWithIcon>
         </Field>
         <Field id="password" label="Password" error={fieldErrors.password}>
           <PasswordInput {...inputProps('password')} autoComplete="new-password" />
@@ -98,19 +105,17 @@ export default function Register() {
         </Field>
         {isReviewer && (
           <Field id="inviteCode" label="Invite code" error={fieldErrors.inviteCode}>
-            <input {...inputProps('inviteCode')} autoComplete="off" />
+            <InputWithIcon icon={KeyRound}>
+              <input {...inputProps('inviteCode')} autoComplete="off" />
+            </InputWithIcon>
           </Field>
         )}
-        <button
-          type="submit"
-          className={`button button-block button-cta${submitting ? ' is-loading' : ''}`}
-          disabled={submitting}
-        >
-          {submitting ? (slow ? 'Connecting to server…' : 'Creating account...') : 'Create account'}
-        </button>
+        <SubmitButton busy={submitting}>
+          {submitting ? (slow ? 'Connecting to server…' : 'Creating account…') : 'Create account'}
+        </SubmitButton>
       </form>
-      <p className="muted">
-        Already registered? <Link to="/login">Sign in</Link>
+      <p className="auth-switch">
+        Already have an account? <Link to="/login">Sign in</Link>
       </p>
     </AuthLayout>
   )

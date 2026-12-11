@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { Link, NavLink, useLocation, useNavigationType } from 'react-router-dom'
 import { SECTIONS, sectionPath } from '../utils/sections.js'
+import AuthFrame from './AuthFrame.jsx'
 import LogoMark from './LogoMark.jsx'
 import PublicFooter from './PublicFooter.jsx'
 import ThemeToggle from './ThemeToggle.jsx'
@@ -11,8 +12,10 @@ const NAV_SECTIONS = [
   { ...SECTIONS.rule, label: 'The rule' },
 ]
 
-// The frame for visitors who are not signed in: the landing, sign-in and
-// register pages.
+const AUTH_PATH = /^\/(login|register)\/?$/
+
+// The frame for visitors who are not signed in. The sign-in and register pages
+// have a frame of their own.
 export default function PublicLayout({ children }) {
   const { pathname, hash } = useLocation()
   const navigationType = useNavigationType()
@@ -22,6 +25,8 @@ export default function PublicLayout({ children }) {
   useEffect(() => {
     if (!hash && navigationType !== 'POP') window.scrollTo(0, 0)
   }, [pathname, hash, navigationType])
+
+  if (AUTH_PATH.test(pathname)) return <AuthFrame>{children}</AuthFrame>
 
   return (
     <div className="public-layout">
