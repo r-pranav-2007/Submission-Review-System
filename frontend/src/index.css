@@ -3071,6 +3071,11 @@ textarea {
   text-align: right;
 }
 
+/* Nothing to show until a password is typed. */
+.strength-0 {
+  display: none;
+}
+
 .strength-1 .is-on {
   background: var(--chart-rejected);
 }
