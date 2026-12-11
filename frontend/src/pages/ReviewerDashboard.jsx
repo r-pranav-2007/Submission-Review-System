@@ -20,6 +20,7 @@ import SubmissionDetails from '../components/SubmissionDetails.jsx'
 import { useAuth } from '../context/useAuth.js'
 import { useListQuery } from '../hooks/useListQuery.js'
 import { useSubmissions } from '../hooks/useSubmissions.js'
+import { celebrate } from '../utils/celebrate.js'
 import { formatDay, formatTime } from '../utils/format.js'
 import { currentVersion, isFinalRejection, STATUS_LABELS } from '../utils/submissions.js'
 import { usePageTitle } from '../hooks/usePageTitle.js'
@@ -86,6 +87,7 @@ export default function ReviewerDashboard() {
     setReviewing(false)
     setReview(null)
     toast.success(`"${submission.title}" was ${decision === 'APPROVED' ? 'approved' : 'rejected'}.`)
+    if (decision === 'APPROVED') celebrate()
     reload()
   }
 

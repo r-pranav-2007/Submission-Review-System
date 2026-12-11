@@ -22,6 +22,7 @@ import SubmissionForm from '../components/SubmissionForm.jsx'
 import { useAuth } from '../context/useAuth.js'
 import { useListQuery } from '../hooks/useListQuery.js'
 import { useSubmissions } from '../hooks/useSubmissions.js'
+import { celebrate } from '../utils/celebrate.js'
 import { isFinalRejection, MAX_RESUBMISSIONS, STATUS_LABELS } from '../utils/submissions.js'
 import { usePageTitle } from '../hooks/usePageTitle.js'
 
@@ -42,9 +43,11 @@ export default function ContributorDashboard() {
   const openDialog = setDialog
 
   const handleCreate = async (data) => {
+    const isFirst = hasData && !error && all.length === 0
     await createSubmission(data)
     setDialog(null)
     toast.success('Submission created', { description: 'It is now waiting for review.' })
+    if (isFirst) celebrate()
     reload()
   }
 
