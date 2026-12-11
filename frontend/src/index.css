@@ -119,14 +119,15 @@
 }
 
 :root[data-theme='dark'] {
-  --bg: #020617;
-  --surface: #0f172a;
-  --surface-2: #1e293b;
-  --border: #253047;
-  --border-strong: #6b7a90;
+  /* Deep navy */
+  --bg: #0b1020;
+  --surface: #141a2e;
+  --surface-2: #1e2642;
+  --border: #2a3354;
+  --border-strong: #7480a0;
   --text: #f1f5f9;
-  --text-muted: #94a3b8;
-  --overlay: rgb(2 6 23 / 65%);
+  --text-muted: #a3aed0;
+  --overlay: rgb(5 8 18 / 70%);
 
   --primary: #818cf8;
   --primary-hover: #a5b4fc;
@@ -178,6 +179,27 @@
   --shadow-lg: 0 24px 48px -12px rgb(0 0 0 / 60%);
 
   color-scheme: dark;
+}
+
+/* Dark theme: accents glow instead of casting a shadow. */
+[data-theme='dark'] .sidebar-link.active {
+  box-shadow: 0 0 22px -4px color-mix(in srgb, var(--brand-2) 65%, transparent);
+}
+
+[data-theme='dark'] .stat-icon {
+  box-shadow: 0 0 20px -4px var(--stat-color);
+}
+
+[data-theme='dark'] .donut-arc {
+  filter: drop-shadow(0 0 3px rgb(167 139 250 / 35%));
+}
+
+[data-theme='dark'] .app-main {
+  background: radial-gradient(
+    ellipse 60rem 28rem at 75% -8rem,
+    color-mix(in srgb, var(--brand-2) 13%, transparent),
+    transparent
+  );
 }
 
 * {
