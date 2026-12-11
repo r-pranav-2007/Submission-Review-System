@@ -3,7 +3,6 @@ import {
   Check,
   ClipboardCheck,
   Database,
-  ExternalLink,
   FilePen,
   GitCompareArrows,
   Lock,
@@ -15,10 +14,10 @@ import {
 import { Link } from 'react-router-dom'
 import HeroIllustration from '../components/illustrations/HeroIllustration.jsx'
 import Reveal from '../components/Reveal.jsx'
+import { useHashScroll } from '../hooks/useHashScroll.js'
 import { usePageTitle } from '../hooks/usePageTitle.js'
+import { SECTIONS } from '../utils/sections.js'
 import { MAX_RESUBMISSIONS } from '../utils/submissions.js'
-
-const REPO_URL = 'https://github.com/r-pranav-2007/Submission-Review-System'
 
 const STEPS = [
   {
@@ -80,6 +79,7 @@ const PROOFS = [
 
 export default function Landing() {
   usePageTitle()
+  useHashScroll()
 
   return (
     <div className="landing">
@@ -89,7 +89,7 @@ export default function Landing() {
         <span className="blob blob-3" />
       </div>
 
-      <section className="hero" aria-labelledby="hero-title">
+      <section id={SECTIONS.features.id} tabIndex={-1} className="hero" aria-labelledby="hero-title">
         <div className="hero-text">
           <p className="eyebrow">Submission review, made simple</p>
           <h1 id="hero-title">
@@ -123,7 +123,7 @@ export default function Landing() {
         </div>
       </section>
 
-      <section className="landing-section" aria-labelledby="how-title">
+      <section id={SECTIONS.how.id} tabIndex={-1} className="landing-section" aria-labelledby="how-title">
         <Reveal className="section-head">
           <p className="eyebrow">How it works</p>
           <h2 id="how-title">Three steps from draft to decision</h2>
@@ -145,7 +145,7 @@ export default function Landing() {
         </ol>
       </section>
 
-      <section className="landing-section" aria-labelledby="roles-title">
+      <section id={SECTIONS.roles.id} tabIndex={-1} className="landing-section" aria-labelledby="roles-title">
         <Reveal className="section-head">
           <p className="eyebrow">Roles</p>
           <h2 id="roles-title">Two roles, clear permissions</h2>
@@ -175,7 +175,13 @@ export default function Landing() {
         </div>
       </section>
 
-      <Reveal as="section" className="rule-card" aria-labelledby="rule-title">
+      <Reveal
+        as="section"
+        id={SECTIONS.rule.id}
+        tabIndex={-1}
+        className="rule-card"
+        aria-labelledby="rule-title"
+      >
         <div className="rule-text">
           <span className="rule-badge">
             <Lock size={15} aria-hidden="true" />
@@ -217,15 +223,6 @@ export default function Landing() {
           ))}
         </ol>
       </Reveal>
-
-      <footer className="landing-footer">
-        <span>Submission Review Management System</span>
-        <a href={REPO_URL} target="_blank" rel="noreferrer">
-          Source on GitHub
-          <ExternalLink size={14} aria-hidden="true" />
-          <span className="sr-only">(opens in a new tab)</span>
-        </a>
-      </footer>
     </div>
   )
 }

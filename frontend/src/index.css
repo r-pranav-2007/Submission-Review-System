@@ -359,6 +359,170 @@ a {
   place-items: center;
 }
 
+/* Links to the landing page's sections, in its header */
+.section-nav {
+  display: flex;
+  gap: var(--space-4);
+  margin-inline: auto;
+}
+
+.section-nav a,
+.public-footer li a {
+  color: var(--text-muted);
+  text-decoration: none;
+  text-underline-offset: 0.25em;
+  border-radius: 2px;
+  transition: color var(--transition);
+}
+
+.section-nav a {
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+.section-nav a:hover,
+.public-footer li a:hover {
+  color: var(--primary-ink);
+  text-decoration: underline;
+}
+
+/* Footer (signed out) */
+.public-footer {
+  margin-top: var(--space-5);
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  background: color-mix(in srgb, var(--surface-2) 60%, var(--bg));
+  border-top: 1px solid var(--border);
+}
+
+.public-footer-inner {
+  max-width: calc(var(--content-max) + 2 * var(--page-gutter));
+  margin: 0 auto;
+  padding: 0 var(--page-gutter);
+}
+
+.footer-top {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr));
+  gap: var(--space-5);
+  padding: var(--space-6) 0;
+}
+
+.footer-brand p {
+  max-width: 22rem;
+  margin: var(--space-3) 0 0;
+}
+
+.footer-top .brand {
+  font-size: 1rem;
+}
+
+.footer-top h2 {
+  margin: 0 0 var(--space-3);
+  font-size: 0.875rem;
+  color: var(--text);
+  letter-spacing: 0;
+}
+
+.footer-top ul {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.public-footer li a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.api-status {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.api-status-dot {
+  --dot: var(--border-strong);
+
+  flex: 0 0 auto;
+  width: 0.5rem;
+  height: 0.5rem;
+  background: var(--dot);
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--dot) 22%, transparent);
+}
+
+.api-status-up .api-status-dot {
+  --dot: var(--chart-approved);
+}
+
+.api-status-waking .api-status-dot {
+  --dot: var(--warning);
+}
+
+.api-status-down .api-status-dot {
+  --dot: var(--chart-rejected);
+}
+
+.footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-4) 0;
+  font-size: 0.8125rem;
+  border-top: 1px solid var(--border);
+}
+
+.footer-bottom p {
+  margin: 0;
+}
+
+.footer-tech,
+.footer-tech ul {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.footer-tech li {
+  padding: 0.1rem 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+@media (max-width: 900px) {
+  .section-nav {
+    display: none;
+  }
+
+  .footer-top {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .footer-brand {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 640px) {
+  .footer-top {
+    grid-template-columns: minmax(0, 1fr);
+    padding: var(--space-5) 0;
+  }
+}
+
 /* App frame (signed in) */
 .app-shell {
   display: grid;
@@ -2640,23 +2804,14 @@ textarea {
   border-radius: var(--radius-sm);
 }
 
-.landing-footer {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-2);
-  padding: var(--space-4) 0 var(--space-2);
-  font-size: 0.875rem;
-  color: var(--text-muted);
-  border-top: 1px solid var(--border);
+/* Link targets: they stop below the sticky header. Focus moves here from an
+   anchor link, so it needs no ring. */
+.landing [tabindex='-1'] {
+  scroll-margin-top: 6rem;
 }
 
-.landing-footer a {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-1);
-  font-weight: 600;
+.landing [tabindex='-1']:focus {
+  outline: none;
 }
 
 /* Scroll reveal */
