@@ -8,8 +8,12 @@ const RADIUS = 46
 const CIRCUMFERENCE = 2 * Math.PI * RADIUS
 const GAP = 3
 
-// A small donut chart of the status breakdown, with a legend. The chart has
-// one text alternative; the legend repeats the numbers as text.
+// A segment narrower than this has no room for its label; the legend has it.
+const MIN_LABEL_PERCENT = 20
+
+// The status breakdown: a donut, a legend, and a stacked bar of proportions.
+// The donut has one text alternative and the legend repeats the numbers as
+// text, so the bar is hidden from assistive technology.
 export default function StatusDonut({ submissions }) {
   const total = submissions.length
   const parts = SEGMENTS.map((segment) => ({
@@ -36,13 +40,6 @@ export default function StatusDonut({ submissions }) {
         role="img"
         aria-label={total ? `Status breakdown of ${total} submissions: ${summary}` : 'No submissions yet'}
       >
-        <defs>
-          <linearGradient id="donut-brand" x1="0" y1="0" x2="1" y2="0.4">
-            <stop offset="0" stopColor="var(--brand-1)" />
-            <stop offset="0.5" stopColor="var(--brand-2)" />
-            <stop offset="1" stopColor="var(--brand-3)" />
-          </linearGradient>
-        </defs>
         <circle cx="60" cy="60" r={RADIUS} fill="none" stroke="var(--surface-2)" strokeWidth="14" />
         <g transform="rotate(-90 60 60)">
           {arcs.map((arc) => (
@@ -60,7 +57,7 @@ export default function StatusDonut({ submissions }) {
             />
           ))}
         </g>
-        <text x="60" y="58" textAnchor="middle" className="donut-total" fill="url(#donut-brand)">
+        <text x="60" y="58" textAnchor="middle" className="donut-total">
           {total}
         </text>
         <text x="60" y="75" textAnchor="middle" className="donut-caption">
@@ -68,19 +65,43 @@ export default function StatusDonut({ submissions }) {
         </text>
       </svg>
       <figcaption>
-        <span className="donut-title">Status breakdown</span>
-        <ul className="donut-legend">
-          {parts.map((part) => (
-            <li key={part.status}>
-              <span className="legend-name">
-                <span className="legend-dot" style={{ background: part.color }} aria-hidden="true" />
-                {part.label}
+        <div className="donut-summary">
+          <span className="donut-title">Status breakdown</span>
+          <ul className="donut-legend">
+            {parts.map((part) => (
+              <li key={part.status}>
+                <span className="legend-name">
+                  <span className="legend-dot" style={{ background: part.color }} aria-hidden="true" />
+                  {part.label}
+                </span>
+                <span className="legend-count">{part.count}</span>
+                <span className="legend-percent">{percent(part.count)}%</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className="status-bar-block" aria-hidden="true">
+          <span className="donut-title">Proportions</span>
+          <div className="status-bar">
+            {visible.map((part) => (
+              <span
+                key={part.status}
+                style={{ flexGrow: part.count, background: part.color }}
+              />
+            ))}
+          </div>
+          <div className="status-bar-labels">
+            {visible.map((part) => (
+              <span key={part.status} style={{ flexGrow: part.count }}>
+                {percent(part.count) >= MIN_LABEL_PERCENT && (
+                  <>
+                    <strong>{percent(part.count)}%</strong> {part.label}
+                  </>
+                )}
               </span>
-              <span className="legend-count">{part.count}</span>
-              <span className="legend-percent">{percent(part.count)}%</span>
-            </li>
-          ))}
-        </ul>
+            ))}
+          </div>
+        </div>
       </figcaption>
     </figure>
   )
