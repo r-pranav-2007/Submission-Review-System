@@ -62,7 +62,11 @@ export default function Login() {
             required
           />
         </Field>
-        <button type="submit" className="button button-block" disabled={submitting}>
+        <button
+          type="submit"
+          className={`button button-block button-cta${submitting ? ' is-loading' : ''}`}
+          disabled={submitting}
+        >
           {submitting ? (slow ? 'Connecting to server…' : 'Signing in...') : 'Sign in'}
         </button>
       </form>

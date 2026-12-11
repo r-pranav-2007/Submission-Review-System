@@ -2583,8 +2583,13 @@ textarea {
   .hero-float,
   .hero-flow,
   .hero-chip,
-  .blob {
+  .blob,
+  .is-loading::after {
     animation: none !important;
+  }
+
+  .is-loading::after {
+    content: none;
   }
 }
 
@@ -2635,7 +2640,8 @@ textarea {
   text-align: center;
 }
 
-/* Fixed indigo in both themes; white text on it is at least 6.3:1. */
+/* White text on the action gradient is at least 4.5:1; the pink glow stays in
+   the top corner, behind the illustration only. */
 .auth-panel {
   display: flex;
   flex-direction: column;
@@ -2644,8 +2650,8 @@ textarea {
   padding: var(--space-6) var(--space-5);
   color: #fff;
   background:
-    radial-gradient(circle at 85% 10%, rgb(255 255 255 / 14%), transparent 45%),
-    linear-gradient(150deg, #4f46e5 0%, #4338ca 50%, #312e81 100%);
+    radial-gradient(circle at 100% 0%, color-mix(in srgb, #ec4899 75%, transparent), transparent 32%),
+    linear-gradient(150deg, #4f46e5, #7c3aed 55%, #db2777 115%);
 }
 
 .auth-panel h2 {
@@ -2665,16 +2671,19 @@ textarea {
 .auth-panel li {
   display: flex;
   align-items: center;
-  gap: var(--space-2);
-  color: #e0e7ff;
+  gap: 0.75rem;
+  font-weight: 500;
 }
 
-.auth-panel li svg {
+.auth-point-icon {
+  display: inline-grid;
   flex: 0 0 auto;
-  padding: 2px;
-  color: #312e81;
-  background: #c7d2fe;
-  border-radius: var(--radius-full);
+  width: 2.25rem;
+  height: 2.25rem;
+  place-items: center;
+  background: rgb(255 255 255 / 18%);
+  border: 1px solid rgb(255 255 255 / 30%);
+  border-radius: var(--radius-sm);
 }
 
 .auth-art {
@@ -2724,6 +2733,44 @@ textarea:focus-visible {
   /* Transparent, not none: it still shows in forced-colors mode. */
   outline: 2px solid transparent;
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--focus-ring) 35%, transparent);
+}
+
+/* Form fields: the border itself becomes the brand gradient. An invalid field
+   keeps its red border, an autofilled one (whose background the browser owns)
+   the plain focus style. */
+.field :is(input, select, textarea):focus-visible:not([aria-invalid='true'], :autofill) {
+  padding: calc(0.55rem - 1px) calc(0.75rem - 1px);
+  background:
+    linear-gradient(var(--surface), var(--surface)) padding-box,
+    var(--gradient-brand) border-box;
+  border: 2px solid transparent;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--brand-2) 25%, transparent);
+  transition: none;
+}
+
+/* A light sweep across a submit button while its request is running. */
+.button.is-loading {
+  position: relative;
+  overflow: hidden;
+  opacity: 0.9;
+}
+
+.button.is-loading::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 30%, rgb(255 255 255 / 30%) 50%, transparent 70%);
+  animation: sweep 1.3s ease-in-out infinite;
+}
+
+@keyframes sweep {
+  from {
+    transform: translateX(-100%);
+  }
+
+  to {
+    transform: translateX(100%);
+  }
 }
 
 .field label {

@@ -101,7 +101,11 @@ export default function Register() {
             <input {...inputProps('inviteCode')} autoComplete="off" />
           </Field>
         )}
-        <button type="submit" className="button button-block" disabled={submitting}>
+        <button
+          type="submit"
+          className={`button button-block button-cta${submitting ? ' is-loading' : ''}`}
+          disabled={submitting}
+        >
           {submitting ? (slow ? 'Connecting to server…' : 'Creating account...') : 'Create account'}
         </button>
       </form>

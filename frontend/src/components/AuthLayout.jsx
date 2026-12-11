@@ -1,10 +1,10 @@
-import { Check } from 'lucide-react'
+import { History, MessageSquareText, ShieldCheck } from 'lucide-react'
 import AuthIllustration from './illustrations/AuthIllustration.jsx'
 
 const POINTS = [
-  'Every version of an entry is kept',
-  'Rejections always come with a comment',
-  'Up to 2 resubmissions, enforced on the server',
+  { icon: History, text: 'Every version of an entry is kept' },
+  { icon: MessageSquareText, text: 'Rejections always come with a comment' },
+  { icon: ShieldCheck, text: 'Up to 2 resubmissions, enforced on the server' },
 ]
 
 // Sign-in and register: the form on one side, a branded panel on the other.
@@ -24,9 +24,11 @@ export default function AuthLayout({ title, subtitle, children }) {
         <h2>Clear decisions, every time.</h2>
         <ul>
           {POINTS.map((point) => (
-            <li key={point}>
-              <Check size={16} aria-hidden="true" />
-              {point}
+            <li key={point.text}>
+              <span className="auth-point-icon">
+                <point.icon size={18} aria-hidden="true" />
+              </span>
+              {point.text}
             </li>
           ))}
         </ul>

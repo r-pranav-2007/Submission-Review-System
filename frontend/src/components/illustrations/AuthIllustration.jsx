@@ -1,5 +1,5 @@
 // Original artwork for the sign-in panel: a review card with a comment and
-// the two decisions. Drawn for the indigo panel in both themes.
+// the two decisions. Drawn for the gradient panel in both themes.
 export default function AuthIllustration() {
   return (
     <svg className="auth-art" viewBox="0 0 360 240" aria-hidden="true" focusable="false">
@@ -12,7 +12,7 @@ export default function AuthIllustration() {
       <rect x="62" y="114" width="196" height="7" rx="3.5" fill="#fff" fillOpacity="0.3" />
 
       <g className="auth-art-pop">
-        <rect x="62" y="140" width="104" height="32" rx="10" fill="#22c55e" />
+        <rect x="62" y="140" width="104" height="32" rx="10" fill="#10b981" />
         <path d="m78 156 5 5 9-10" fill="none" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
         <rect x="100" y="152" width="50" height="8" rx="4" fill="#fff" fillOpacity="0.9" />
       </g>
