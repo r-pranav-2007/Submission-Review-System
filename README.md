@@ -351,6 +351,17 @@ With `NODE_ENV=production` the server trusts Render's proxy (so rate limiting se
 2. If you change `VITE_API_URL` later, redeploy the frontend on Vercel, because the value is built into the bundle.
 3. Open `https://submission-review-frontend.vercel.app`, log in as the reviewer and register a contributor to check the full flow.
 
+## Testing with Postman
+
+[`docs/postman/`](docs/postman) holds an end-to-end API test collection and two environments. No passwords are stored in them.
+
+1. In Postman, import all three files: `Submission-Review-API.postman_collection.json`, `Local.postman_environment.json` and `Live.postman_environment.json`.
+2. Pick the **Submission Review - Local** environment (`http://localhost:5000/api`, with the backend running) or **Submission Review - Live** (the Render backend).
+3. In that environment, set `reviewerPassword` to the reviewer account's password.
+4. Run the whole collection, in order, with the Collection Runner. All **82 tests** should pass.
+
+Each run registers a new `postman.<timestamp>@test.com` contributor and creates test submissions and audit entries in the database the environment points to.
+
 ## Testing checklist
 
 These scenarios were verified manually in Chrome and through the API before release. Run them again after each deployment.
