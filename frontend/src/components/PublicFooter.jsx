@@ -23,7 +23,7 @@ export default function PublicFooter() {
         <div className="footer-top">
           <div className="footer-brand">
             <Link to="/" className="brand">
-              <LogoMark size={28} />
+              <LogoMark size={32} />
               <span>Submission Review</span>
             </Link>
             <p>

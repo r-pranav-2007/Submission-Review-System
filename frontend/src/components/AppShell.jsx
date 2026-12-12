@@ -101,7 +101,7 @@ export default function AppShell({ children }) {
           <Menu size={20} aria-hidden="true" />
         </button>
         <Link to={dashboardPath(user.role)} className="brand">
-          <LogoMark size={32} />
+          <LogoMark size={36} />
           <span>Submission Review</span>
         </Link>
         <ThemeToggle />
@@ -121,7 +121,7 @@ export default function AppShell({ children }) {
       >
         <div className="sidebar-head">
           <Link to={dashboardPath(user.role)} className="brand" onClick={closeDrawer}>
-            <LogoMark size={32} />
+            <LogoMark size={36} />
             <span>Submission Review</span>
           </Link>
           {isMobile && (
