@@ -275,6 +275,17 @@ a {
 
 .logo-mark {
   flex: 0 0 auto;
+  box-sizing: border-box;
+  width: var(--logo-size);
+  height: var(--logo-size);
+  object-fit: contain;
+}
+
+/* The logo is dark indigo, so on dark backgrounds it sits on a light tile. */
+:root[data-theme='dark'] .logo-mark {
+  padding: calc(var(--logo-size) * 0.15);
+  background: #f5f3ff;
+  border-radius: 25%;
 }
 
 .skip-link {
