@@ -25,7 +25,7 @@ export default function AuthFrame({ children }) {
       {/* Spans both halves: the logo over the form, the links over the panel. */}
       <header className="auth-header">
         <Link to="/" className="brand">
-          <LogoMark size={30} />
+          <LogoMark size={36} />
           <span>Submission Review</span>
         </Link>
         <div className="auth-header-actions">
