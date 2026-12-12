@@ -36,7 +36,7 @@ export default function PublicLayout({ children }) {
       <header className="public-header">
         <div className="public-header-inner">
           <Link to="/" className="brand">
-            <LogoMark size={28} />
+            <LogoMark size={36} />
             <span>Submission Review</span>
           </Link>
           {pathname === '/' && (

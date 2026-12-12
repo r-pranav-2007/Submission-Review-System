@@ -275,6 +275,12 @@ a {
 
 .logo-mark {
   flex: 0 0 auto;
+  width: var(--logo-size);
+  height: var(--logo-size);
+  max-width: 512px;
+  max-height: 512px;
+  object-fit: contain;
+  image-rendering: auto;
 }
 
 .skip-link {
