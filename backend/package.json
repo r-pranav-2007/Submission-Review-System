@@ -22,7 +22,11 @@
     "express-validator": "^7.3.2",
     "jsonwebtoken": "^9.0.3",
     "mongoose": "^9.13.2",
-    "morgan": "^1.12.1"
+    "morgan": "^1.12.1",
+    "swagger-ui-express": "^5.0.1"
+  },
+  "scarfSettings": {
+    "enabled": false
   },
   "devDependencies": {
     "nodemon": "^3.1.14"
