@@ -49,7 +49,16 @@ if (process.env.NODE_ENV === 'development') {
   app.use(morgan('dev'));
 }
 
-app.get('/api/health', (req, res) => {
+app.get('/', (req, res) => {
+  res.json({
+    name: 'Submission Review System API',
+    status: 'ok',
+    docs: '/api/docs',
+    health: '/api/health',
+  });
+});
+
+app.get('/api/health',(req, res) => {
   res.json({ status: 'ok', db: mongoose.STATES[mongoose.connection.readyState] });
 });
 
