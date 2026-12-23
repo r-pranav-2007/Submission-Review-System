@@ -9,6 +9,7 @@ A MERN web application for reviewing submitted work. **Contributors** submit ent
 | Frontend | [submission-review-frontend.vercel.app](https://submission-review-frontend.vercel.app) |
 | Backend | [submission-review-backend.onrender.com](https://submission-review-backend.onrender.com) |
 | Health check | [submission-review-backend.onrender.com/api/health](https://submission-review-backend.onrender.com/api/health) |
+| API docs (Swagger) | [submission-review-backend.onrender.com/api/docs](https://submission-review-backend.onrender.com/api/docs) |
 
 > The backend runs on a free plan and sleeps when idle, so the first request after a quiet period can take up to a minute to answer. The app starts waking it up as soon as the page loads; if a request still times out, wait a moment and try again.
 
@@ -134,6 +135,18 @@ Base URL: `https://submission-review-backend.onrender.com/api` (locally `http://
 
 Login and register each allow 20 requests per 15 minutes per IP. Unknown routes return `404`; a browser request from an origin not listed in `CLIENT_URL` returns `403`. Submission responses include the virtuals `canResubmit` and `remainingResubmissions`.
 
+## API docs
+
+Interactive Swagger UI: [submission-review-backend.onrender.com/api/docs](https://submission-review-backend.onrender.com/api/docs) (locally http://localhost:5000/api/docs). The raw OpenAPI 3.0 document is at `/api/docs.json`; its source is `backend/docs/openapi.js`.
+
+To call a protected endpoint from the page:
+
+1. Open **POST /api/auth/login**, click **Try it out**, enter your email and password, and click **Execute**.
+2. Copy the `token` value from the response.
+3. Click **Authorize** at the top, paste the token (without the word `Bearer`), and click **Authorize**.
+
+The token decides which endpoints you may call: contributor and reviewer endpoints need an account with that role.
+
 ## Database schema
 
 ```mermaid
@@ -217,6 +230,7 @@ See [docs/collection-diagram.md](docs/collection-diagram.md) for every field, re
 ├── backend/
 │   ├── config/db.js              # MongoDB connection
 │   ├── controllers/              # authController, submissionController
+│   ├── docs/openapi.js           # OpenAPI spec behind /api/docs
 │   ├── middleware/               # auth (JWT), role, validate, rateLimit, error
 │   ├── models/                   # User, Submission, AuditLog
 │   ├── routes/                   # authRoutes, submissionRoutes

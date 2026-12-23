@@ -3,7 +3,9 @@ import cors from 'cors';
 import express from 'express';
 import mongoose from 'mongoose';
 import morgan from 'morgan';
+import swaggerUi from 'swagger-ui-express';
 import connectDB from './config/db.js';
+import openapi from './docs/openapi.js';
 import { errorHandler, notFound } from './middleware/error.js';
 import authRoutes from './routes/authRoutes.js';
 import submissionRoutes from './routes/submissionRoutes.js';
@@ -25,15 +27,21 @@ const allowedOrigins = (process.env.CLIENT_URL || '')
   .filter(Boolean);
 
 app.use(
-  cors({
-    origin(origin, callback) {
-      // No Origin header: same-origin, curl or a health check, not a browser on another site.
-      if (!origin || allowedOrigins.includes(origin)) return callback(null, true);
-      const error = new Error('Origin not allowed by CORS');
-      error.statusCode = 403;
-      return callback(error);
-    },
-    credentials: true,
+  cors((req, done) => {
+    // Swagger UI at /api/docs calls the API from the server's own origin.
+    const ownOrigin = `${req.protocol}://${req.get('host')}`;
+    done(null, {
+      origin(origin, callback) {
+        // No Origin header: same-origin, curl or a health check, not a browser on another site.
+        if (!origin || origin === ownOrigin || allowedOrigins.includes(origin)) {
+          return callback(null, true);
+        }
+        const error = new Error('Origin not allowed by CORS');
+        error.statusCode = 403;
+        return callback(error);
+      },
+      credentials: true,
+    });
   })
 );
 app.use(express.json());
@@ -41,9 +49,23 @@ if (process.env.NODE_ENV === 'development') {
   app.use(morgan('dev'));
 }
 
-app.get('/api/health', (req, res) => {
+app.get('/', (req, res) => {
+  res.json({
+    name: 'Submission Review System API',
+    status: 'ok',
+    docs: '/api/docs',
+    health: '/api/health',
+  });
+});
+
+app.get('/api/health',(req, res) => {
   res.json({ status: 'ok', db: mongoose.STATES[mongoose.connection.readyState] });
 });
+
+app.get('/api/docs.json', (req, res) => {
+  res.json(openapi);
+});
+app.use('/api/docs', swaggerUi.serve, swaggerUi.setup(openapi));
 
 app.use('/api/auth', authRoutes);
 app.use('/api/submissions', submissionRoutes);

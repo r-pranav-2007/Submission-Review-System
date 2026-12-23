@@ -3,6 +3,7 @@
 REST API for the Submission Review Management System. Contributors submit entries, reviewers approve or reject them with a comment, and a rejected entry can be resubmitted **at most twice**.
 
 - **Live API:** https://submission-review-backend.onrender.com/api/health
+- **API docs (Swagger):** https://submission-review-backend.onrender.com/api/docs
 - **Live app (frontend):** https://submission-review-frontend.vercel.app
 - **Main repository (frontend, backend and full docs):** https://github.com/r-pranav-2007/Submission-Review-System
 
@@ -77,6 +78,18 @@ Base URL: `https://submission-review-backend.onrender.com/api` (locally `http://
 
 `status` is optional and one of `PENDING`, `APPROVED` or `REJECTED`. Common errors: `400` validation, `401` missing or invalid token, `403` wrong role or not the owner, `404` not found, `409` conflict, `429` too many login or register attempts (20 per 15 minutes per IP). Submission responses include `canResubmit` and `remainingResubmissions`.
 
+## API docs
+
+Interactive Swagger UI: [submission-review-backend.onrender.com/api/docs](https://submission-review-backend.onrender.com/api/docs) (locally http://localhost:5000/api/docs). The raw OpenAPI 3.0 document is at `/api/docs.json`; its source is `docs/openapi.js`.
+
+To call a protected endpoint from the page:
+
+1. Open **POST /api/auth/login**, click **Try it out**, enter your email and password, and click **Execute**.
+2. Copy the `token` value from the response.
+3. Click **Authorize** at the top, paste the token (without the word `Bearer`), and click **Authorize**.
+
+The token decides which endpoints you may call: contributor and reviewer endpoints need an account with that role.
+
 ## Environment variables
 
 Copy `.env.example` to `.env` and fill it in. Never commit `.env`.
@@ -119,6 +132,7 @@ Check http://localhost:5000/api/health; it should return `{"status":"ok","db":"c
 ```
 config/        database connection
 controllers/   request handlers for auth and submissions
+docs/          OpenAPI spec behind /api/docs
 middleware/    auth, role checks, validation and error handling
 models/        Mongoose models: User, Submission, AuditLog
 routes/        Express routers
